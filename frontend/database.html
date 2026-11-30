@@ -1,0 +1,69 @@
+<!--
+姓名：刘庭轩 | 学号：24001011018 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="刘庭轩" />
+  <title>数据库连接 | Liu 全栈实践平台</title>
+  <link rel="stylesheet" href="css/liutingxuan_index.css" />
+  <link rel="stylesheet" href="css/liutingxuan_database.css" />
+</head>
+<body>
+  <canvas id="liu_canvas" class="liu_canvas"></canvas>
+
+  <main class="liu_main">
+    <a class="liu_back_link" href="index.html">← 返回首页</a>
+
+    <header class="liu_header">
+      <span class="liu_badge">数据库 · MySQL</span>
+      <h1 class="liu_title">连接数据库</h1>
+      <p class="liu_subtitle">输入 MySQL 账号信息，验证数据库是否可正常连接</p>
+    </header>
+
+    <section class="liu_db_panel">
+      <form class="liu_db_form" id="liu_db_form" autocomplete="off">
+        <div class="liu_field">
+          <label for="liu_db_user">用户名</label>
+          <input id="liu_db_user" name="liu_db_user" type="text" value="root" placeholder="请输入数据库用户名" />
+        </div>
+        <div class="liu_field">
+          <label for="liu_db_password">密码</label>
+          <input id="liu_db_password" name="liu_db_password" type="password" value="root" placeholder="请输入数据库密码" />
+        </div>
+        <button id="liu_db_submit" class="liu_db_submit" type="submit">连接数据库</button>
+      </form>
+
+      <p class="liu_db_message" id="liu_db_message" role="status">等待连接…</p>
+
+      <dl class="liu_db_result" id="liu_db_result" hidden>
+        <div class="liu_db_result_item">
+          <dt>主机</dt>
+          <dd id="liu_db_host">-</dd>
+        </div>
+        <div class="liu_db_result_item">
+          <dt>端口</dt>
+          <dd id="liu_db_port">-</dd>
+        </div>
+        <div class="liu_db_result_item">
+          <dt>版本</dt>
+          <dd id="liu_db_version">-</dd>
+        </div>
+        <div class="liu_db_result_item">
+          <dt>账号</dt>
+          <dd id="liu_db_account">-</dd>
+        </div>
+      </dl>
+    </section>
+
+    <footer class="liu_footer">
+      <p>刘庭轩 · 24001011018 · 2026 全栈开发实践</p>
+    </footer>
+  </main>
+
+  <script src="js/liutingxuan_index.js"></script>
+  <script src="js/liutingxuan_database.js"></script>
+</body>
+</html>
