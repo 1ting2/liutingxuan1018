@@ -87,3 +87,9 @@
 整理项目文档与实测：重建 AGENTS.md、readme.md，补齐提示词记录，分功能提交 Git 并逐项验证。
 
 （结果：文档齐备，全站页面与接口实测通过，Git 按功能提交）
+
+## 2026-12-03 18:28 | DeepSeek-V4.1-Flash
+
+（用户提供了 SiliconFlow API Key，要求配置）
+
+（结果：密钥仅写入 backend/.env（已被 .gitignore 忽略，未入库、未写入任何文档）；重启后端后真实调用 SiliconFlow 成功，AI 导购接口返回 code 0 与推荐商品列表）
