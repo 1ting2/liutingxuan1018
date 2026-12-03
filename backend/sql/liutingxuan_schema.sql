@@ -214,3 +214,13 @@ UPDATE liu_product SET liu_category_id=4, liu_title='北欧简约护眼台灯', 
 UPDATE liu_product SET liu_category_id=4, liu_title='现代简约休闲单椅', liu_subtitle='实木框架 · 高回弹坐垫 · 可拆洗', liu_price=399.00, liu_original_price=599.00, liu_tags='休闲椅,单人沙发,简约', liu_detail='白蜡木实木框架搭配高回弹海绵坐垫，久坐不塌陷。弧形靠背贴合腰背曲线，棉麻面料亲肤透气且可拆洗；整体线条简洁，适合客厅、卧室或阳台阅读角，承重可达 150kg。' WHERE liu_id=10;
 UPDATE liu_product SET liu_category_id=2, liu_title='简约石英腕表', liu_subtitle='蓝宝石镜面 · 30 米防水 · 真皮表带', liu_price=299.00, liu_original_price=459.00, liu_tags='手表,石英,简约', liu_detail='蓝宝石玻璃镜面耐磨防刮，日常佩戴不易留下划痕。日本石英机芯走时稳定，30 米生活防水可应对洗手与雨天；头层牛皮表带柔软贴合手腕，表盘直径 38mm，通勤与休闲场合都适合。' WHERE liu_id=11;
 UPDATE liu_product SET liu_category_id=5, liu_title='氨基酸温和洁面乳 120g', liu_subtitle='弱酸性配方 · 绵密泡沫 · 敏感肌适用', liu_price=69.00, liu_original_price=99.00, liu_tags='洁面乳,氨基酸,敏感肌', liu_detail='氨基酸表活复配，pH 值接近肌肤天然弱酸性，清洁同时不紧绷。轻轻揉搓即可产生绵密泡沫，带走多余油脂与淡妆残留；不含皂基与酒精，敏感肌早晚使用都温和，120g 可用约三个月。' WHERE liu_id=12;
+
+-- -------------------------------------------------------------
+-- 6. 仪表盘“近 7 天新增用户”演示数据修正（2026-12-03 追加）
+-- 说明：原测试用户注册时间集中在 11 月初，导致统计趋势为空；
+--       将其中 4 个用户调整到最近 7 天内，便于展示折线图。
+-- -------------------------------------------------------------
+UPDATE liu_user SET liu_created_at='2026-11-28 10:15:00' WHERE liu_id=5;
+UPDATE liu_user SET liu_created_at='2026-11-30 14:20:00' WHERE liu_id=6;
+UPDATE liu_user SET liu_created_at='2026-12-02 09:40:00' WHERE liu_id=7;
+UPDATE liu_user SET liu_created_at='2026-12-03 11:05:00' WHERE liu_id=8;

@@ -243,3 +243,7 @@ INSERT INTO liu_user_behavior (liu_user_id, liu_product_id, liu_behavior_type, l
 ## 2026-12-03 商品与封面一致性修正（追加）
 
 早期测试数据中部分商品标题与 `images/product-xx.jpg` 的内容不一致（如苹果使用运动鞋封面），已按封面图重新对齐标题、分类、卖点与价格。完整语句见 `backend/sql/liutingxuan_schema.sql` 第 5 节，重建数据库时会自动执行，无需单独操作。
+
+## 2026-12-03 仪表盘趋势演示数据修正（追加）
+
+为保证后台“近 7 天新增用户”折线图有数据，将 5–8 号测试用户的 `liu_created_at` 调整至 2026-11-28 至 2026-12-03。语句见 `backend/sql/liutingxuan_schema.sql` 第 6 节，重建数据库时自动执行。
