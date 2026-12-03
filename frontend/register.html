@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ff5000">
+<title>注册 - 淘宝移动端模仿</title>
+<!--
+  姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：注册页（手机号、昵称、密码、确认密码），注册成功自动登录并跳转个人中心
+-->
+<link rel="stylesheet" href="fonts/remixicon.css">
+<link rel="stylesheet" href="css/liutingxuan.css">
+<link rel="stylesheet" href="css/liutingxuan_user.css">
+</head>
+<body>
+<div class="liu_app liu_user_app liu_user_app--no_tab liu_auth_page">
+  <section class="liu_auth_hero">
+    <a class="liu_auth_back" href="login.html" aria-label="返回登录"><i class="ri-arrow-left-s-line"></i></a>
+    <div class="liu_auth_brand">
+      <span class="liu_auth_mark"><i class="ri-shopping-bag-3-line"></i></span>
+      <span>淘宝</span>
+    </div>
+    <h1 class="liu_auth_brand_title">创建你的淘宝账号</h1>
+    <p class="liu_auth_slogan">注册即享收藏同步与 AI 导购</p>
+    <i class="ri-gift-line liu_auth_deco"></i>
+  </section>
+
+  <main class="liu_auth_main">
+    <form class="liu_auth_card" id="liu_register_form" novalidate>
+      <h2 class="liu_auth_card_title">新用户注册</h2>
+      <p class="liu_auth_card_sub">请填写手机号与昵称，密码 6-20 位</p>
+
+      <div class="liu_auth_field">
+        <label class="liu_form_label" for="liu_register_phone">手机号</label>
+        <div class="liu_user_field">
+          <i class="ri-smartphone-line liu_user_field_icon"></i>
+          <input class="liu_input" id="liu_register_phone" name="liu_phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" autocomplete="tel">
+        </div>
+        <p class="liu_form_error liu_user_error" id="liu_register_phone_error"></p>
+      </div>
+
+      <div class="liu_auth_field">
+        <label class="liu_form_label" for="liu_register_nickname">昵称</label>
+        <div class="liu_user_field">
+          <i class="ri-user-smile-line liu_user_field_icon"></i>
+          <input class="liu_input" id="liu_register_nickname" name="liu_nickname" type="text" maxlength="16" placeholder="请输入 1-16 位昵称" autocomplete="nickname">
+        </div>
+        <p class="liu_form_error liu_user_error" id="liu_register_nickname_error"></p>
+      </div>
+
+      <div class="liu_auth_field">
+        <label class="liu_form_label" for="liu_register_password">密码</label>
+        <div class="liu_user_field">
+          <i class="ri-lock-2-line liu_user_field_icon"></i>
+          <input class="liu_input" id="liu_register_password" name="liu_password" type="password" maxlength="20" placeholder="请输入 6-20 位密码" autocomplete="new-password">
+          <button class="liu_user_eye" type="button" data-liu_eye="liu_register_password" aria-label="显示密码"><i class="ri-eye-off-line"></i></button>
+        </div>
+        <p class="liu_form_error liu_user_error" id="liu_register_password_error"></p>
+      </div>
+
+      <div class="liu_auth_field">
+        <label class="liu_form_label" for="liu_register_confirm">确认密码</label>
+        <div class="liu_user_field">
+          <i class="ri-lock-2-line liu_user_field_icon"></i>
+          <input class="liu_input" id="liu_register_confirm" name="liu_confirm" type="password" maxlength="20" placeholder="请再次输入密码" autocomplete="new-password">
+        </div>
+        <p class="liu_form_error liu_user_error" id="liu_register_confirm_error"></p>
+      </div>
+
+      <div class="liu_auth_alert" id="liu_register_alert" role="alert" hidden></div>
+
+      <button class="liu_btn liu_btn--block liu_auth_submit" id="liu_register_submit" type="submit">注册并登录</button>
+      <p class="liu_auth_switch">已有账号？<a href="login.html">去登录</a></p>
+    </form>
+  </main>
+</div>
+
+<script src="js/liutingxuan_common.js"></script>
+<script src="js/liutingxuan_auth.js"></script>
+</body>
+</html>

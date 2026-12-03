@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03
+说明：淘宝移动端模仿 - 商品列表页（返回、分类 tab、排序、双列列表、分页、URL 参数筛选）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ff5000">
+  <title>淘宝 - 商品列表</title>
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <link rel="stylesheet" href="css/liutingxuan.css">
+  <link rel="stylesheet" href="css/liutingxuan_shop.css">
+</head>
+<body>
+  <div class="liu_app">
+    <header class="liu_topbar">
+      <button class="liu_topbar_icon" id="liu_list_back" type="button" aria-label="返回">
+        <i class="ri-arrow-left-s-line"></i>
+      </button>
+      <h1 class="liu_topbar_title liu_list_title" id="liu_list_title">商品列表</h1>
+      <a class="liu_topbar_icon" href="search.html" aria-label="搜索">
+        <i class="ri-search-line"></i>
+      </a>
+    </header>
+
+    <main class="liu_list_main">
+      <div class="liu_cat_tabs" id="liu_cat_tabs" aria-label="商品分类"></div>
+
+      <div class="liu_sortbar" id="liu_sort_bar">
+        <button class="liu_sort_btn liu_sort_btn--active" type="button" data-sort="">综合</button>
+        <button class="liu_sort_btn" type="button" data-sort="sales">销量</button>
+        <button class="liu_sort_btn" type="button" data-sort="price_asc">
+          价格升<i class="ri-arrow-up-line"></i>
+        </button>
+        <button class="liu_sort_btn" type="button" data-sort="price_desc">
+          价格降<i class="ri-arrow-down-line"></i>
+        </button>
+      </div>
+
+      <p class="liu_list_summary" id="liu_list_summary"></p>
+
+      <div class="liu_goods_grid" id="liu_list_grid"></div>
+      <div class="liu_pager" id="liu_list_pager"></div>
+    </main>
+
+    <nav class="liu_tabbar" aria-label="底部导航"></nav>
+  </div>
+
+  <script src="js/liutingxuan_common.js"></script>
+  <script src="js/liutingxuan_list.js"></script>
+</body>
+</html>

@@ -1,58 +1,97 @@
-<!--
-姓名：刘庭轩 | 学号：24001011018 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
--->
 <!DOCTYPE html>
+<!--
+姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03
+说明：淘宝移动端模仿 - 首页（吸顶搜索、轮播 Banner、分类金刚区、双列瀑布流、猜你喜欢、AI 悬浮入口）
+-->
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="author" content="刘庭轩" />
-  <title>Liu 全栈实践平台 | 首页</title>
-  <link rel="stylesheet" href="css/liutingxuan_index.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ff5000">
+  <title>淘宝 - 首页</title>
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <link rel="stylesheet" href="css/liutingxuan.css">
+  <link rel="stylesheet" href="css/liutingxuan_shop.css">
 </head>
-<body>
-  <canvas id="liu_canvas" class="liu_canvas"></canvas>
+<body class="liu_body_index">
+  <div class="liu_app liu_index_app">
+    <canvas id="liu_index_canvas" class="liu_index_canvas" aria-hidden="true"></canvas>
 
-  <main class="liu_main">
-    <header class="liu_header">
-      <span class="liu_badge">项目类别 · 自选</span>
-      <h1 class="liu_title">Liu 全栈实践平台</h1>
-      <p class="liu_subtitle">原生 HTML / CSS / JavaScript · Node.js + Express · MySQL</p>
-      <ul class="liu_meta">
-        <li><span>姓名</span><strong>刘庭轩</strong></li>
-        <li><span>学号</span><strong>24001011018</strong></li>
-        <li><span>服务端口</span><strong>9325</strong></li>
-      </ul>
+    <header class="liu_topbar">
+      <a class="liu_shop_logo" href="index.html" aria-label="淘宝首页">
+        <i class="ri-taobao-fill"></i>
+        <span>淘宝</span>
+      </a>
+      <div class="liu_search">
+        <i class="ri-search-line"></i>
+        <input id="liu_index_kw" class="liu_search_input" type="search" placeholder="搜索宝贝 / 品牌 / 分类" autocomplete="off">
+        <button id="liu_index_search_btn" class="liu_search_btn" type="button">搜索</button>
+      </div>
     </header>
 
-    <section class="liu_nav">
-      <div class="liu_nav_head">
-        <h2>页面导航</h2>
-        <p>已完成的页面都会在这里展示</p>
-      </div>
+    <main class="liu_index_main">
+      <section class="liu_banner" id="liu_index_banner" aria-label="活动轮播">
+        <span class="liu_banner_badge"><i class="ri-flashlight-fill"></i> 淘宝精选</span>
+        <div class="liu_banner_track" id="liu_banner_track">
+          <div class="liu_banner_item">
+            <img src="images/server-room.jpg" alt="数码焕新季">
+            <div class="liu_banner_caption">
+              <strong>数码焕新季</strong>
+              <span>爆款直降 · 低至 5 折</span>
+            </div>
+          </div>
+          <div class="liu_banner_item">
+            <img src="images/circuit-board.jpg" alt="智能生活馆">
+            <div class="liu_banner_caption">
+              <strong>智能生活馆</strong>
+              <span>好物新品 · 限时尝鲜</span>
+            </div>
+          </div>
+          <div class="liu_banner_item">
+            <img src="images/network-globe.jpg" alt="全球好物节">
+            <div class="liu_banner_caption">
+              <strong>全球好物节</strong>
+              <span>产地直发 · 品质保障</span>
+            </div>
+          </div>
+        </div>
+        <div class="liu_banner_dots" id="liu_banner_dots">
+          <button class="liu_banner_dot liu_banner_dot--active" type="button" data-index="0" aria-label="第 1 张"></button>
+          <button class="liu_banner_dot" type="button" data-index="1" aria-label="第 2 张"></button>
+          <button class="liu_banner_dot" type="button" data-index="2" aria-label="第 3 张"></button>
+        </div>
+      </section>
 
-      <div class="liu_nav_grid" id="liu_nav_grid">
-        <!-- 新建 HTML 页面后，在此追加对应的链接卡片 -->
-        <a class="liu_nav_card" href="index.html">
-          <span class="liu_nav_index">01</span>
-          <h3>首页</h3>
-          <p>项目概览与所有页面的入口</p>
-          <span class="liu_nav_arrow">→</span>
-        </a>
-        <a class="liu_nav_card" href="database.html">
-          <span class="liu_nav_index">02</span>
-          <h3>数据库连接</h3>
-          <p>输入 MySQL 账号密码，验证数据库连接</p>
-          <span class="liu_nav_arrow">→</span>
-        </a>
-      </div>
-    </section>
+      <nav class="liu_grid_nav" id="liu_category_nav" aria-label="商品分类"></nav>
 
-    <footer class="liu_footer">
-      <p>刘庭轩 · 24001011018 · 2026 全栈开发实践</p>
-    </footer>
-  </main>
+      <section class="liu_shop_section">
+        <div class="liu_shop_section_head">
+          <h2>淘宝好物</h2>
+          <a class="liu_shop_section_more" href="list.html">查看全部 <i class="ri-arrow-right-s-line"></i></a>
+        </div>
+        <div class="liu_goods_grid" id="liu_goods_grid"></div>
+      </section>
 
+      <section class="liu_shop_section">
+        <div class="liu_shop_section_head">
+          <h2>猜你喜欢</h2>
+          <span class="liu_shop_section_tag" id="liu_recommend_tag">为你精选</span>
+        </div>
+        <div class="liu_goods_grid" id="liu_recommend_grid"></div>
+      </section>
+    </main>
+
+    <button class="liu_fab" id="liu_ai_fab" type="button" aria-label="AI 购物助手">
+      <i class="ri-robot-2-line"></i>
+    </button>
+    <button class="liu_backtop" id="liu_backtop" type="button" aria-label="返回顶部">
+      <i class="ri-arrow-up-line"></i>
+    </button>
+
+    <nav class="liu_tabbar" aria-label="底部导航"></nav>
+  </div>
+
+  <script src="js/liutingxuan_common.js"></script>
   <script src="js/liutingxuan_index.js"></script>
 </body>
 </html>

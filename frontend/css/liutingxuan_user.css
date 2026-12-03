@@ -1,0 +1,1280 @@
+/*
+姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+说明：淘宝移动端模仿 - 账号、个人中心、购物车、AI 导购页面专属样式
+约束：依赖 liutingxuan.css 中的全局变量与基础组件，不引用任何 CDN；类名统一 liu_ 前缀
+*/
+
+[hidden] {
+  display: none !important;
+}
+
+/* ============================================================
+   登录 / 注册
+   ============================================================ */
+.liu_user_app--no_tab {
+  padding-bottom: 32px;
+}
+
+.liu_auth_page {
+  background: #f5f5f5;
+}
+
+.liu_auth_hero {
+  position: relative;
+  padding: 24px 20px 76px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, #ff5000 0%, #ff7f1a 58%, #ffa14d 100%);
+  border-bottom-right-radius: 30px;
+  border-bottom-left-radius: 30px;
+}
+
+.liu_auth_hero::before {
+  position: absolute;
+  top: -60px;
+  right: -50px;
+  width: 190px;
+  height: 190px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  content: "";
+}
+
+.liu_auth_hero::after {
+  position: absolute;
+  bottom: -70px;
+  left: -50px;
+  width: 170px;
+  height: 170px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  content: "";
+}
+
+.liu_auth_back {
+  position: absolute;
+  top: 10px;
+  left: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  font-size: 21px;
+  border-radius: 50%;
+  transition: background 0.25s ease;
+}
+
+.liu_auth_back:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.liu_auth_brand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.liu_auth_mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 23px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+}
+
+.liu_auth_brand_title {
+  position: relative;
+  z-index: 2;
+  margin-top: 16px;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.liu_auth_slogan {
+  position: relative;
+  z-index: 2;
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  opacity: 0.92;
+}
+
+.liu_auth_deco {
+  position: absolute;
+  right: 16px;
+  bottom: 30px;
+  z-index: 1;
+  font-size: 84px;
+  line-height: 1;
+  opacity: 0.16;
+}
+
+.liu_auth_main {
+  position: relative;
+  z-index: 3;
+  padding: 0 14px;
+  margin-top: -54px;
+}
+
+.liu_auth_card {
+  padding: 20px 16px 18px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(255, 80, 0, 0.12);
+}
+
+.liu_auth_card_title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.liu_auth_card_sub {
+  margin-top: 5px;
+  color: var(--liu_text_muted);
+  font-size: 12px;
+}
+
+.liu_auth_field {
+  margin-top: 15px;
+}
+
+.liu_user_field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.liu_user_field_icon {
+  position: absolute;
+  left: 13px;
+  color: var(--liu_main_light);
+  font-size: 17px;
+  pointer-events: none;
+}
+
+.liu_user_field .liu_input {
+  height: 46px;
+  padding-left: 40px;
+  padding-right: 42px;
+  background: #fafafa;
+}
+
+.liu_user_eye {
+  position: absolute;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--liu_text_muted);
+  font-size: 17px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.liu_user_eye:active {
+  background: #f0f0f0;
+}
+
+.liu_user_error {
+  min-height: 16px;
+  margin-top: 4px;
+}
+
+.liu_auth_alert {
+  padding: 9px 12px;
+  margin-top: 12px;
+  color: #d4380d;
+  font-size: 12px;
+  line-height: 1.5;
+  background: #fff2e8;
+  border: 1px solid #ffd6b0;
+  border-radius: 8px;
+}
+
+.liu_auth_submit {
+  height: 46px;
+  margin-top: 16px;
+  font-size: 16px;
+  letter-spacing: 4px;
+}
+
+.liu_auth_switch {
+  margin-top: 15px;
+  color: var(--liu_text_sub);
+  font-size: 13px;
+  text-align: center;
+}
+
+.liu_auth_switch a {
+  margin-left: 3px;
+  color: var(--liu_main);
+  font-weight: 600;
+}
+
+.liu_auth_demo {
+  padding: 8px 10px;
+  margin-top: 12px;
+  color: var(--liu_text_muted);
+  font-size: 11px;
+  text-align: center;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+/* ============================================================
+   个人中心
+   ============================================================ */
+.liu_profile_page {
+  padding-bottom: 56px;
+}
+
+.liu_topbar_right {
+  margin-left: auto;
+}
+
+.liu_profile_guest {
+  padding: 34px 22px 30px;
+  margin: 28px 10px 10px;
+  text-align: center;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: var(--liu_shadow);
+}
+
+.liu_profile_guest_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 16px;
+  color: var(--liu_main);
+  font-size: 36px;
+  background: var(--liu_orange_soft);
+  border-radius: 50%;
+}
+
+.liu_profile_guest h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.liu_profile_guest p {
+  margin-top: 8px;
+  color: var(--liu_text_muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.liu_profile_guest_actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.liu_profile_guest_actions .liu_btn {
+  flex: 1;
+}
+
+.liu_profile_hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 16px 26px;
+  margin: 10px 10px 0;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6a00 0%, #ff922b 100%);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(255, 90, 0, 0.22);
+}
+
+.liu_profile_hero::after {
+  position: absolute;
+  top: -58px;
+  right: -42px;
+  width: 148px;
+  height: 148px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  content: "";
+}
+
+.liu_profile_avatar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 0 0 64px;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  color: var(--liu_main);
+  font-size: 28px;
+  font-weight: 700;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.liu_profile_meta {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.liu_profile_nickname {
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.liu_profile_phone {
+  margin-top: 5px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  opacity: 0.92;
+}
+
+.liu_profile_tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  padding: 3px 9px;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+}
+
+.liu_profile_card {
+  padding: 14px;
+  margin: 10px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--liu_shadow);
+}
+
+.liu_profile_section_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.liu_profile_section_head h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.liu_profile_section_head h3 i {
+  color: var(--liu_main);
+  font-size: 17px;
+}
+
+.liu_profile_fav_count {
+  height: 22px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.liu_profile_fav_scroll {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.liu_profile_fav_scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.liu_profile_fav_card {
+  position: relative;
+  flex: 0 0 132px;
+  width: 132px;
+  overflow: hidden;
+  background: #fafafa;
+  border-radius: 12px;
+  scroll-snap-align: start;
+}
+
+.liu_profile_fav_link {
+  display: block;
+  padding-bottom: 8px;
+}
+
+.liu_profile_fav_cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  color: #ccc;
+  font-size: 26px;
+  background: #f0f0f0;
+  aspect-ratio: 1 / 1;
+}
+
+.liu_profile_fav_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.liu_profile_fav_title {
+  display: -webkit-box;
+  height: 34px;
+  padding: 6px 8px 0;
+  overflow: hidden;
+  color: #333;
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.liu_profile_fav_price {
+  padding: 4px 8px 0;
+  font-size: 15px;
+}
+
+.liu_profile_fav_remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: var(--liu_danger);
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+
+.liu_profile_fav_remove:active {
+  transform: scale(0.92);
+}
+
+.liu_profile_fav_tip {
+  padding: 14px 4px;
+  color: var(--liu_text_muted);
+  font-size: 12px;
+}
+
+.liu_profile_fav_tip--error {
+  color: #d4380d;
+}
+
+.liu_profile_fav_empty {
+  padding: 16px 6px 8px;
+  color: var(--liu_text_muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.liu_profile_fav_empty i {
+  display: block;
+  margin-bottom: 6px;
+  color: #e0e0e0;
+  font-size: 32px;
+}
+
+.liu_profile_fav_empty a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--liu_main);
+  font-weight: 600;
+}
+
+.liu_profile_actions {
+  padding: 4px 14px;
+}
+
+.liu_profile_row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 2px;
+  color: var(--liu_text);
+  font-size: 14px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #f2f2f2;
+  cursor: pointer;
+}
+
+.liu_profile_row:last-child {
+  border-bottom: 0;
+}
+
+.liu_profile_row > i:first-child {
+  color: var(--liu_main_light);
+  font-size: 19px;
+}
+
+.liu_profile_row_arrow {
+  margin-left: auto;
+  color: #c8c8c8;
+  font-size: 18px;
+}
+
+.liu_profile_row--danger {
+  color: var(--liu_danger);
+}
+
+.liu_profile_row--danger > i:first-child {
+  color: var(--liu_danger);
+}
+
+.liu_db_head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.liu_db_head > i {
+  color: var(--liu_main_light);
+  font-size: 18px;
+}
+
+.liu_db_head h3 {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.liu_db_refresh {
+  padding: 4px 10px;
+  color: var(--liu_main);
+  font-size: 11px;
+  background: #fff7f2;
+  border: 1px solid #ffd6b0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.liu_db_row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.liu_db_dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  background: #ccc;
+  border-radius: 50%;
+}
+
+.liu_db_dot--ok {
+  background: var(--liu_success);
+  box-shadow: 0 0 0 3px rgba(7, 193, 96, 0.15);
+}
+
+.liu_db_dot--error {
+  background: var(--liu_danger);
+  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.14);
+}
+
+.liu_db_dot--loading {
+  background: #ffa940;
+  animation: liu_user_pulse 1s ease-in-out infinite;
+}
+
+.liu_db_text {
+  color: var(--liu_text);
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.liu_db_meta {
+  margin-top: 6px;
+  color: var(--liu_text_muted);
+  font-size: 11px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+@keyframes liu_user_pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ============================================================
+   购物车
+   ============================================================ */
+.liu_cart_page {
+  padding-bottom: 136px;
+}
+
+.liu_cart_top_count {
+  margin-left: auto;
+  font-size: 12px;
+  opacity: 0.92;
+}
+
+.liu_cart_list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 10px 0;
+}
+
+.liu_cart_item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--liu_shadow);
+}
+
+.liu_user_check {
+  display: inline-flex;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  color: #fff;
+  font-size: 14px;
+  background: #fff;
+  border: 1.5px solid #cfcfcf;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.liu_user_check i {
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.liu_user_check.liu_user_check--on {
+  background: linear-gradient(135deg, #ff7a1a, #ff5000);
+  border-color: var(--liu_main);
+}
+
+.liu_user_check.liu_user_check--on i {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.liu_user_check:active {
+  transform: scale(0.9);
+}
+
+.liu_cart_cover {
+  display: flex;
+  flex: 0 0 84px;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  color: #ccc;
+  font-size: 24px;
+  background: #f2f2f2;
+  border-radius: 10px;
+}
+
+.liu_cart_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.liu_cart_info {
+  flex: 1;
+  min-width: 0;
+}
+
+.liu_cart_title_row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.liu_cart_title {
+  display: -webkit-box;
+  flex: 1;
+  overflow: hidden;
+  color: #222;
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.liu_cart_remove {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: var(--liu_text_muted);
+  font-size: 16px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.liu_cart_remove:active {
+  color: var(--liu_danger);
+  background: #fff1f0;
+}
+
+.liu_cart_price_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.liu_cart_price {
+  font-size: 16px;
+}
+
+.liu_cart_stepper {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #fafafa;
+  border: 1px solid #ececec;
+  border-radius: 8px;
+}
+
+.liu_cart_step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  color: #555;
+  font-size: 15px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.liu_cart_step:disabled {
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+.liu_cart_step:not(:disabled):active {
+  background: #f0f0f0;
+}
+
+.liu_cart_qty {
+  min-width: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.liu_cart_empty {
+  padding-top: 70px;
+}
+
+.liu_cart_empty .liu_btn {
+  margin-top: 8px;
+}
+
+.liu_cart_bar {
+  position: fixed;
+  bottom: 56px;
+  left: 50%;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+  padding: 10px 12px;
+  background: #fff;
+  border-top: 1px solid var(--liu_border);
+  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.05);
+  transform: translateX(-50%);
+}
+
+.liu_cart_all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  color: var(--liu_text_sub);
+  font-size: 12px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.liu_cart_total_box {
+  flex: 1;
+  text-align: right;
+}
+
+.liu_cart_total_label {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 3px;
+  color: var(--liu_text_sub);
+  font-size: 12px;
+}
+
+.liu_cart_total_label .liu_price {
+  font-size: 19px;
+}
+
+.liu_cart_total_tip {
+  color: var(--liu_text_muted);
+  font-size: 10px;
+}
+
+.liu_cart_checkout {
+  height: 38px;
+  padding: 0 20px;
+}
+
+.liu_cart_modal_line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 6px 0;
+  color: var(--liu_text_sub);
+  font-size: 13px;
+}
+
+.liu_cart_modal_line strong {
+  color: var(--liu_main);
+  font-size: 18px;
+}
+
+.liu_cart_modal_note {
+  padding: 9px 10px;
+  margin-top: 10px;
+  color: var(--liu_text_muted);
+  font-size: 11px;
+  line-height: 1.6;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+/* ============================================================
+   AI 导购
+   ============================================================ */
+body.liu_ai_body {
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff4ea 0%, #f7f7f7 46%, #f4f4f4 100%);
+}
+
+.liu_ai_canvas {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 0;
+  width: 100%;
+  max-width: 480px;
+  height: 100dvh;
+  transform: translateX(-50%);
+}
+
+.liu_ai_page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.liu_ai_topbar {
+  flex: 0 0 auto;
+}
+
+.liu_ai_title_box {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.liu_ai_title_box strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.liu_ai_title_box small {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.liu_ai_clear {
+  margin-left: auto;
+}
+
+.liu_ai_notice {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 38px 10px 12px;
+  color: #b4340b;
+  font-size: 12px;
+  line-height: 1.5;
+  background: #fff1e6;
+  border-bottom: 1px solid #ffd8b8;
+}
+
+.liu_ai_notice > i {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--liu_main);
+  font-size: 15px;
+}
+
+.liu_ai_notice_text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.liu_ai_notice_close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: #c2410c;
+  font-size: 16px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.liu_ai_chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 14px 12px 18px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.liu_ai_welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.liu_ai_quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-left: 40px;
+}
+
+.liu_ai_quick_item {
+  padding: 7px 12px;
+  color: var(--liu_main);
+  font-size: 12px;
+  line-height: 1.2;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #ffd0b0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.liu_ai_quick_item:active {
+  background: #fff2e8;
+  transform: scale(0.96);
+}
+
+.liu_ai_answer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: calc(100% - 40px);
+}
+
+.liu_ai_answer .liu_bubble {
+  max-width: 100%;
+  white-space: pre-wrap;
+}
+
+.liu_ai_cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.liu_ai_card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #ffe7d6;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(255, 80, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.liu_ai_card:active {
+  box-shadow: 0 4px 14px rgba(255, 80, 0, 0.14);
+  transform: scale(0.98);
+}
+
+.liu_ai_card_cover {
+  display: flex;
+  flex: 0 0 64px;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  color: #ccc;
+  font-size: 20px;
+  background: #f2f2f2;
+  border-radius: 10px;
+}
+
+.liu_ai_card_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.liu_ai_card_info {
+  flex: 1;
+  min-width: 0;
+}
+
+.liu_ai_card_title {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #222;
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.liu_ai_card_price {
+  margin-top: 5px;
+  font-size: 15px;
+}
+
+.liu_ai_card_reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 3px;
+  margin-top: 4px;
+  color: var(--liu_text_muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.liu_ai_card_reason i {
+  flex: 0 0 auto;
+  color: #ffa940;
+  font-size: 13px;
+}
+
+.liu_ai_card_arrow {
+  flex: 0 0 auto;
+  color: #d0d0d0;
+  font-size: 18px;
+}
+
+.liu_ai_typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 20px;
+}
+
+.liu_ai_typing_dot {
+  width: 6px;
+  height: 6px;
+  background: var(--liu_main_light);
+  border-radius: 50%;
+  animation: liu_ai_bounce 1.1s ease-in-out infinite;
+}
+
+.liu_ai_typing_dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.liu_ai_typing_dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.liu_ai_typing_text {
+  margin-left: 6px;
+  color: var(--liu_text_muted);
+  font-size: 12px;
+}
+
+@keyframes liu_ai_bounce {
+  0%,
+  80%,
+  100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.liu_ai_composer {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.94);
+  border-top: 1px solid #f0e5dc;
+  backdrop-filter: blur(8px);
+}
+
+.liu_ai_input {
+  flex: 1;
+  height: 42px;
+  padding: 0 16px;
+  font-size: 13px;
+  background: #f6f6f6;
+  border: 1px solid #eee;
+  border-radius: 999px;
+  outline: 0;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.liu_ai_input:focus {
+  background: #fff;
+  border-color: #ffb27a;
+  box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.12);
+}
+
+.liu_ai_input::placeholder {
+  color: #b5b5b5;
+}
+
+.liu_ai_send {
+  display: flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: #fff;
+  font-size: 19px;
+  background: linear-gradient(135deg, #ff8a3d, #ff5000);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(255, 80, 0, 0.3);
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.liu_ai_send:active {
+  transform: scale(0.92);
+}
+
+.liu_ai_send:disabled {
+  box-shadow: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- 小屏适配 ---------- */
+@media (max-width: 374px) {
+  .liu_auth_brand_title {
+    font-size: 22px;
+  }
+
+  .liu_profile_fav_card {
+    flex-basis: 120px;
+    width: 120px;
+  }
+
+  .liu_cart_cover {
+    flex-basis: 72px;
+    width: 72px;
+    height: 72px;
+  }
+
+  .liu_cart_checkout {
+    padding: 0 14px;
+  }
+}

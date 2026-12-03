@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03
+说明：淘宝移动端模仿 - 搜索页（关键词搜索、搜索历史、结果列表、分页、无结果空状态）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ff5000">
+  <title>淘宝 - 搜索</title>
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <link rel="stylesheet" href="css/liutingxuan.css">
+  <link rel="stylesheet" href="css/liutingxuan_shop.css">
+</head>
+<body>
+  <div class="liu_app">
+    <header class="liu_topbar">
+      <button class="liu_topbar_icon" id="liu_search_back" type="button" aria-label="返回">
+        <i class="ri-arrow-left-s-line"></i>
+      </button>
+      <div class="liu_search">
+        <i class="ri-search-line"></i>
+        <input id="liu_search_input" class="liu_search_input" type="search" placeholder="搜索宝贝 / 品牌 / 分类" autocomplete="off">
+        <button id="liu_search_btn" class="liu_search_btn" type="button">搜索</button>
+      </div>
+    </header>
+
+    <main class="liu_search_main">
+      <section class="liu_search_panel" id="liu_search_history_box" hidden>
+        <div class="liu_search_panel_head">
+          <h2>搜索历史</h2>
+          <button class="liu_search_clear" id="liu_search_clear" type="button">
+            <i class="ri-delete-bin-6-line"></i>清空
+          </button>
+        </div>
+        <div class="liu_search_tags" id="liu_search_history"></div>
+      </section>
+
+      <div class="liu_search_hint" id="liu_search_hint">
+        <i class="ri-search-eye-line"></i>
+        输入关键词，发现淘宝好物
+      </div>
+
+      <p class="liu_list_summary liu_list_summary--hide" id="liu_search_summary"></p>
+
+      <div class="liu_goods_grid" id="liu_search_grid"></div>
+      <div class="liu_pager liu_search_pager" id="liu_search_pager"></div>
+    </main>
+
+    <nav class="liu_tabbar" aria-label="底部导航"></nav>
+  </div>
+
+  <script src="js/liutingxuan_common.js"></script>
+  <script src="js/liutingxuan_search.js"></script>
+</body>
+</html>

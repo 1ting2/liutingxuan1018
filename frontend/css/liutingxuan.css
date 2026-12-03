@@ -1,0 +1,983 @@
+/*
+姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+说明：淘宝移动端模仿 - 全局公共样式（淘宝橙主题、移动端外壳、通用组件、动画）
+约束：纯本地资源，不引用任何 CDN；类名统一 liu_ 前缀
+*/
+
+:root {
+  --liu_main: #ff5000;
+  --liu_main_dark: #e04600;
+  --liu_main_light: #ff8a3d;
+  --liu_orange: #ff7a1a;
+  --liu_orange_soft: #fff2e8;
+  --liu_text: #1a1a1a;
+  --liu_text_sub: #666666;
+  --liu_text_muted: #999999;
+  --liu_border: #ebebeb;
+  --liu_bg: #f5f5f5;
+  --liu_bg_page: #e8e8e8;
+  --liu_card: #ffffff;
+  --liu_danger: #ff3b30;
+  --liu_success: #07c160;
+  --liu_radius: 10px;
+  --liu_radius_lg: 14px;
+  --liu_shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --liu_shadow_hover: 0 8px 20px rgba(255, 80, 0, 0.16);
+  --liu_tabbar_h: 56px;
+  --liu_transition: 0.3s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--liu_bg_page);
+  color: var(--liu_text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  border: 0;
+  vertical-align: middle;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ---------- 移动端外壳 ---------- */
+.liu_app {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 56px;
+  overflow-x: hidden;
+  background: var(--liu_bg);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- 顶部栏 ---------- */
+.liu_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 12px;
+  color: #fff;
+  background: linear-gradient(90deg, #ff5000, #ff7f1a);
+  box-shadow: 0 2px 8px rgba(255, 80, 0, 0.18);
+  transition: box-shadow var(--liu_transition);
+}
+
+.liu_topbar_title {
+  flex: 0 0 auto;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.liu_topbar_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: #fff;
+  font-size: 20px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background var(--liu_transition);
+}
+
+.liu_topbar_icon:active {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- 搜索框 ---------- */
+.liu_search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  height: 32px;
+  padding: 0 12px;
+  color: var(--liu_text_muted);
+  background: #fff;
+  border-radius: 999px;
+  transition: box-shadow var(--liu_transition);
+}
+
+.liu_search:focus-within {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+
+.liu_search i {
+  margin-right: 6px;
+  color: var(--liu_main);
+  font-size: 15px;
+}
+
+.liu_search input,
+.liu_search_input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  font-size: 13px;
+  color: var(--liu_text);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.liu_search input::placeholder,
+.liu_search_input::placeholder {
+  color: #b5b5b5;
+}
+
+.liu_search_btn {
+  flex: 0 0 auto;
+  padding: 0;
+  color: var(--liu_main);
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ---------- 轮播 ---------- */
+.liu_banner {
+  position: relative;
+  height: 150px;
+  margin: 10px;
+  overflow: hidden;
+  background: #ffe6d6;
+  border-radius: var(--liu_radius_lg);
+}
+
+.liu_banner_track {
+  display: flex;
+  height: 100%;
+  transition: transform var(--liu_transition);
+  will-change: transform;
+}
+
+.liu_banner_item {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.liu_banner_item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.liu_banner_caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 20px 12px 10px;
+  color: #fff;
+  font-size: 13px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.45));
+}
+
+.liu_banner_dots {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  animation: liu_breath 2.4s ease-in-out infinite;
+}
+
+.liu_banner_dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.55);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all var(--liu_transition);
+}
+
+.liu_banner_dot.liu_banner_dot--active,
+.liu_banner_dot.liu_active {
+  width: 16px;
+  background: #fff;
+}
+
+/* ---------- 金刚区（5 列） ---------- */
+.liu_grid_nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px 4px;
+  margin: 0 10px 10px;
+  padding: 14px 6px;
+  background: #fff;
+  border-radius: var(--liu_radius_lg);
+}
+
+.liu_grid_nav a,
+.liu_grid_nav_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--liu_text_sub);
+  font-size: 11px;
+  text-align: center;
+  transition: transform var(--liu_transition);
+}
+
+.liu_grid_nav a:active,
+.liu_grid_nav_item:active {
+  transform: scale(0.94);
+}
+
+.liu_grid_nav i {
+  color: var(--liu_main);
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* ---------- 商品双列瀑布流 ---------- */
+.liu_goods_grid {
+  column-count: 2;
+  column-gap: 8px;
+  padding: 0 10px;
+}
+
+.liu_goods_card {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 8px;
+  overflow: hidden;
+  background: #fff;
+  border-radius: var(--liu_radius);
+  box-shadow: var(--liu_shadow);
+  break-inside: avoid;
+  transition: transform var(--liu_transition), box-shadow var(--liu_transition);
+}
+
+.liu_goods_card:hover,
+.liu_goods_card:focus-within {
+  box-shadow: var(--liu_shadow_hover);
+  transform: translateY(-2px) scale(1.01);
+}
+
+.liu_goods_cover {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #f2f2f2;
+}
+
+.liu_goods_cover img,
+.liu_goods_img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform var(--liu_transition);
+}
+
+.liu_goods_card:hover .liu_goods_cover img {
+  transform: scale(1.04);
+}
+
+.liu_goods_info {
+  padding: 8px 10px 10px;
+}
+
+.liu_goods_title {
+  display: -webkit-box;
+  min-height: 36px;
+  overflow: hidden;
+  color: var(--liu_text);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.liu_goods_meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.liu_price {
+  color: var(--liu_main);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.liu_price::before {
+  content: "¥";
+  margin-right: 1px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.liu_price_suffix {
+  margin-left: 2px;
+  color: var(--liu_text_muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.liu_price--origin {
+  color: #b5b5b5;
+  font-size: 11px;
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.liu_price--origin::before {
+  content: "¥";
+}
+
+/* ---------- 底部导航 ---------- */
+.liu_tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  z-index: 200;
+  display: flex;
+  width: 100%;
+  max-width: 480px;
+  height: 56px;
+  background: #fff;
+  border-top: 1px solid var(--liu_border);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  transform: translateX(-50%);
+}
+
+.liu_tabbar_item {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--liu_text_muted);
+  font-size: 11px;
+  transition: color var(--liu_transition);
+}
+
+.liu_tabbar_item i {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.liu_tabbar_item:active {
+  opacity: 0.75;
+}
+
+.liu_tabbar_item.liu_tabbar_active {
+  color: var(--liu_main);
+  font-weight: 600;
+}
+
+.liu_tabbar_item .liu_badge {
+  position: absolute;
+  top: 4px;
+  left: calc(50% + 4px);
+}
+
+/* ---------- 按钮 ---------- */
+.liu_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  background: linear-gradient(90deg, #ff5000, #ff7f1a);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(255, 80, 0, 0.24);
+  cursor: pointer;
+  transition: transform var(--liu_transition), box-shadow var(--liu_transition), opacity var(--liu_transition);
+}
+
+.liu_btn:active {
+  box-shadow: 0 2px 6px rgba(255, 80, 0, 0.2);
+  transform: scale(0.97);
+}
+
+.liu_btn:disabled {
+  box-shadow: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.liu_btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.liu_btn--ghost {
+  color: var(--liu_main);
+  background: #fff;
+  border: 1px solid var(--liu_main);
+  box-shadow: none;
+}
+
+.liu_btn--plain {
+  color: var(--liu_main);
+  background: var(--liu_orange_soft);
+  box-shadow: none;
+}
+
+.liu_btn--sm {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+/* ---------- 表单 ---------- */
+.liu_form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 12px;
+}
+
+.liu_form_item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.liu_form_label {
+  color: var(--liu_text_sub);
+  font-size: 13px;
+}
+
+.liu_input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  color: var(--liu_text);
+  font-size: 14px;
+  background: #fff;
+  border: 1px solid var(--liu_border);
+  border-radius: 8px;
+  outline: 0;
+  transition: border-color var(--liu_transition), box-shadow var(--liu_transition);
+}
+
+.liu_input:focus {
+  border-color: var(--liu_main);
+  box-shadow: 0 0 0 3px rgba(255, 80, 0, 0.12);
+}
+
+.liu_input::placeholder {
+  color: #b5b5b5;
+}
+
+textarea.liu_input {
+  height: 96px;
+  padding: 10px 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.liu_form_hint {
+  color: var(--liu_text_muted);
+  font-size: 12px;
+}
+
+.liu_form_error {
+  color: var(--liu_danger);
+  font-size: 12px;
+}
+
+/* ---------- 弹窗 ---------- */
+.liu_modal {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--liu_transition), visibility var(--liu_transition);
+}
+
+.liu_modal.liu_modal--show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.liu_modal_box {
+  width: 100%;
+  max-width: 320px;
+  max-height: 80vh;
+  padding: 20px;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: var(--liu_radius_lg);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  transform: translateY(14px) scale(0.96);
+  transition: transform var(--liu_transition);
+}
+
+.liu_modal.liu_modal--show .liu_modal_box {
+  transform: translateY(0) scale(1);
+}
+
+.liu_modal_title {
+  margin-bottom: 12px;
+  color: var(--liu_text);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.liu_modal_body {
+  color: var(--liu_text_sub);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.liu_modal_actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.liu_modal_actions .liu_btn {
+  flex: 1;
+}
+
+/* ---------- 轻提示 ---------- */
+.liu_toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 500;
+  max-width: 78%;
+  padding: 10px 18px;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 8px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: liu_fadeIn var(--liu_transition);
+}
+
+.liu_toast--success {
+  background: rgba(7, 193, 96, 0.94);
+}
+
+.liu_toast--error {
+  background: rgba(255, 59, 48, 0.94);
+}
+
+.liu_toast--warning {
+  background: rgba(250, 140, 22, 0.95);
+}
+
+/* ---------- 骨架屏 ---------- */
+.liu_skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #ececec;
+  border-radius: 6px;
+}
+
+.liu_skeleton::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  transform: translateX(-100%);
+  content: "";
+  animation: liu_shimmer 1.4s infinite;
+}
+
+.liu_skeleton--img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+
+.liu_skeleton--title {
+  width: 86%;
+  height: 14px;
+  margin-bottom: 8px;
+}
+
+.liu_skeleton--text {
+  width: 64%;
+  height: 12px;
+  margin-bottom: 10px;
+}
+
+.liu_skeleton--price {
+  width: 40%;
+  height: 16px;
+}
+
+.liu_skeleton_card {
+  pointer-events: none;
+}
+
+/* ---------- 空状态 ---------- */
+.liu_empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 56px 24px;
+  color: var(--liu_text_muted);
+  text-align: center;
+}
+
+.liu_empty i {
+  color: #d0d0d0;
+  font-size: 52px;
+  line-height: 1;
+}
+
+.liu_empty p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ---------- 角标 ---------- */
+.liu_badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--liu_danger);
+  border-radius: 999px;
+}
+
+.liu_badge--dot {
+  width: 8px;
+  min-width: 8px;
+  height: 8px;
+  padding: 0;
+}
+
+.liu_badge--main {
+  background: var(--liu_main);
+}
+
+/* ---------- 标签 ---------- */
+.liu_chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 12px;
+  color: var(--liu_text_sub);
+  font-size: 12px;
+  line-height: 1;
+  background: #fff;
+  border: 1px solid var(--liu_border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all var(--liu_transition);
+}
+
+.liu_chip:active {
+  transform: scale(0.96);
+}
+
+.liu_chip.liu_chip--active,
+.liu_chip.liu_active {
+  color: var(--liu_main);
+  font-weight: 600;
+  background: var(--liu_orange_soft);
+  border-color: var(--liu_main);
+}
+
+/* ---------- 聊天气泡 ---------- */
+.liu_chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.liu_chat_row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.liu_chat_row--me {
+  flex-direction: row-reverse;
+}
+
+.liu_chat_avatar {
+  display: inline-flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  color: var(--liu_main);
+  font-size: 18px;
+  background: var(--liu_orange_soft);
+  border-radius: 50%;
+}
+
+.liu_chat_avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.liu_bubble {
+  position: relative;
+  max-width: 76%;
+  padding: 9px 12px;
+  color: var(--liu_text);
+  font-size: 13px;
+  line-height: 1.55;
+  word-break: break-word;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--liu_shadow);
+  animation: liu_fadeIn var(--liu_transition);
+}
+
+.liu_chat_row--me .liu_bubble {
+  color: #fff;
+  background: linear-gradient(135deg, #ff6a1a, #ff5000);
+}
+
+.liu_bubble--tip {
+  color: var(--liu_main);
+  font-size: 12px;
+  background: var(--liu_orange_soft);
+  box-shadow: none;
+}
+
+/* ---------- 悬浮按钮（AI 助手） ---------- */
+.liu_fab {
+  position: fixed;
+  right: max(16px, calc(50% - 224px));
+  bottom: 72px;
+  z-index: 210;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  color: #fff;
+  font-size: 24px;
+  background: linear-gradient(135deg, #ff8a3d, #ff5000);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(255, 80, 0, 0.42);
+  cursor: pointer;
+  transition: transform var(--liu_transition), box-shadow var(--liu_transition);
+}
+
+.liu_fab:hover {
+  box-shadow: 0 10px 24px rgba(255, 80, 0, 0.5);
+}
+
+.liu_fab:active {
+  transform: scale(0.92);
+}
+
+/* ---------- 分页 ---------- */
+.liu_pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 12px 20px;
+}
+
+.liu_pager_item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  color: var(--liu_text_sub);
+  font-size: 13px;
+  background: #fff;
+  border: 1px solid var(--liu_border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all var(--liu_transition);
+}
+
+.liu_pager_item.liu_pager_item--active,
+.liu_pager_item.liu_active {
+  color: #fff;
+  font-weight: 600;
+  background: var(--liu_main);
+  border-color: var(--liu_main);
+}
+
+.liu_pager_item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.liu_pager_info {
+  color: var(--liu_text_muted);
+  font-size: 12px;
+}
+
+/* ---------- 动画 ---------- */
+@keyframes liu_breath {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes liu_shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes liu_fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- 小屏适配 ---------- */
+@media (max-width: 374px) {
+  .liu_topbar {
+    height: 46px;
+  }
+
+  .liu_grid_nav {
+    gap: 12px 2px;
+    padding: 12px 4px;
+  }
+
+  .liu_grid_nav a,
+  .liu_grid_nav_item {
+    font-size: 10px;
+  }
+
+  .liu_grid_nav i {
+    font-size: 22px;
+  }
+
+  .liu_goods_grid {
+    column-gap: 6px;
+    padding: 0 8px;
+  }
+
+  .liu_price {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 480px) {
+  .liu_app {
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
+  }
+}

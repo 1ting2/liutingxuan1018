@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!--
+  姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03
+  页面：后台管理 - 商品管理（搜索、分页、新增、编辑、删除）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品管理 - 淘宝商城后台</title>
+  <link rel="stylesheet" href="../fonts/remixicon.css">
+  <link rel="stylesheet" href="../css/liutingxuan_admin.css">
+</head>
+<body class="liu_admin_body">
+  <div class="liu_admin_layout">
+    <aside class="liu_admin_sidebar" id="liu_adminSidebar"></aside>
+
+    <div class="liu_admin_main">
+      <header class="liu_admin_topbar" id="liu_adminTopbar"></header>
+
+      <main class="liu_admin_content">
+        <section class="liu_admin_page_card">
+          <div class="liu_admin_page_card_head">
+            <div>
+              <h2><i class="ri-shopping-bag-3-line"></i>商品列表</h2>
+              <p id="liuAdminProductSummary">共 0 条商品</p>
+            </div>
+            <button type="button" class="liu_admin_btn liu_admin_btn_primary" id="liuAdminProductAdd">
+              <i class="ri-add-line"></i>新增商品
+            </button>
+          </div>
+
+          <div class="liu_admin_toolbar">
+            <div class="liu_admin_search">
+              <i class="ri-search-line"></i>
+              <input class="liu_admin_input" id="liuAdminProductKw" type="text" placeholder="输入商品标题关键词">
+            </div>
+            <button type="button" class="liu_admin_btn liu_admin_btn_primary" id="liuAdminProductSearch">
+              <i class="ri-search-line"></i>查询
+            </button>
+            <button type="button" class="liu_admin_btn liu_admin_btn_ghost" id="liuAdminProductReset">
+              <i class="ri-refresh-line"></i>重置
+            </button>
+            <span class="liu_admin_muted">支持按标题或标签模糊搜索</span>
+          </div>
+
+          <div class="liu_admin_table_wrap">
+            <table class="liu_admin_table">
+              <thead>
+                <tr>
+                  <th>封面</th>
+                  <th>标题</th>
+                  <th>分类</th>
+                  <th>价格</th>
+                  <th>库存</th>
+                  <th>销量</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="liuAdminProductTbody">
+                <tr><td class="liu_admin_table_empty" colspan="8">加载中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="liu_admin_pager" id="liuAdminProductPager"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑商品模态框 -->
+  <div class="liu_admin_modal" id="liuAdminProductModal" hidden>
+    <div class="liu_admin_modal_dialog" role="dialog" aria-modal="true" aria-labelledby="liuAdminProductModalTitle">
+      <div class="liu_admin_modal_head">
+        <h3 id="liuAdminProductModalTitle">新增商品</h3>
+        <button type="button" class="liu_admin_modal_close" data-liu-close="1" aria-label="关闭">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <form id="liuAdminProductForm">
+        <div class="liu_admin_modal_body">
+          <input type="hidden" id="liuAdminProductId">
+          <div class="liu_admin_form_grid">
+            <div class="liu_admin_field liu_admin_field_full">
+              <label for="liuAdminProductTitle">商品标题<span class="liu_admin_required">*</span></label>
+              <input class="liu_admin_input" id="liuAdminProductTitle" type="text" maxlength="120" placeholder="请输入商品标题">
+            </div>
+
+            <div class="liu_admin_field">
+              <label for="liuAdminProductCategory">所属分类<span class="liu_admin_required">*</span></label>
+              <select class="liu_admin_select" id="liuAdminProductCategory"></select>
+            </div>
+
+            <div class="liu_admin_field">
+              <label for="liuAdminProductStatus">商品状态</label>
+              <select class="liu_admin_select" id="liuAdminProductStatus">
+                <option value="1">上架</option>
+                <option value="0">下架</option>
+              </select>
+            </div>
+
+            <div class="liu_admin_field liu_admin_field_full">
+              <label for="liuAdminProductSubtitle">副标题</label>
+              <input class="liu_admin_input" id="liuAdminProductSubtitle" type="text" maxlength="200" placeholder="如：主动降噪 长续航 蓝牙5.3">
+            </div>
+
+            <div class="liu_admin_field">
+              <label for="liuAdminProductPrice">售价（元）<span class="liu_admin_required">*</span></label>
+              <input class="liu_admin_input" id="liuAdminProductPrice" type="number" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="liu_admin_field">
+              <label for="liuAdminProductOriginalPrice">原价（元）</label>
+              <input class="liu_admin_input" id="liuAdminProductOriginalPrice" type="number" min="0" step="0.01" placeholder="选填">
+            </div>
+
+            <div class="liu_admin_field">
+              <label for="liuAdminProductStock">库存</label>
+              <input class="liu_admin_input" id="liuAdminProductStock" type="number" min="0" step="1" placeholder="默认 999">
+            </div>
+
+            <div class="liu_admin_field">
+              <label for="liuAdminProductSales">销量</label>
+              <input class="liu_admin_input" id="liuAdminProductSales" type="number" min="0" step="1" placeholder="默认 0">
+            </div>
+
+            <div class="liu_admin_field liu_admin_field_full">
+              <label for="liuAdminProductTags">标签</label>
+              <input class="liu_admin_input" id="liuAdminProductTags" type="text" maxlength="200" placeholder="多个标签用英文逗号分隔，如：蓝牙耳机,主动降噪">
+            </div>
+
+            <div class="liu_admin_field liu_admin_field_full">
+              <label for="liuAdminProductCover">封面路径</label>
+              <input class="liu_admin_input" id="liuAdminProductCover" type="text" maxlength="255" placeholder="如：images/product-01.jpg">
+              <span class="liu_admin_field_hint">相对于 frontend 目录的图片路径，后台展示时会自动补全 ../ 前缀</span>
+            </div>
+
+            <div class="liu_admin_field liu_admin_field_full">
+              <label for="liuAdminProductDetail">商品详情</label>
+              <textarea class="liu_admin_textarea" id="liuAdminProductDetail" placeholder="请输入商品详情描述"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="liu_admin_modal_foot">
+          <button type="button" class="liu_admin_btn liu_admin_btn_ghost" data-liu-close="1">取消</button>
+          <button type="submit" class="liu_admin_btn liu_admin_btn_primary" id="liuAdminProductSubmit">
+            <i class="ri-save-3-line"></i>保存
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/liutingxuan_admin_common.js"></script>
+  <script src="js/liutingxuan_admin_product.js"></script>
+</body>
+</html>

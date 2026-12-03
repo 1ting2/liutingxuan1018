@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!--
+姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03
+说明：淘宝移动端模仿 - 商品详情页（图片轮播、价格/销量/库存、标签、图文详情、收藏、加购、立即购买、热销推荐）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ff5000">
+  <title>淘宝 - 商品详情</title>
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <link rel="stylesheet" href="css/liutingxuan.css">
+  <link rel="stylesheet" href="css/liutingxuan_shop.css">
+</head>
+<body>
+  <div class="liu_app liu_detail_app">
+    <header class="liu_topbar">
+      <button class="liu_topbar_icon" id="liu_detail_back" type="button" aria-label="返回">
+        <i class="ri-arrow-left-s-line"></i>
+      </button>
+      <h1 class="liu_topbar_title liu_list_title">商品详情</h1>
+      <a class="liu_topbar_icon" href="index.html" aria-label="回到首页">
+        <i class="ri-home-5-line"></i>
+      </a>
+    </header>
+
+    <main class="liu_detail_main">
+      <div id="liu_detail_skeleton">
+        <div class="liu_skeleton liu_detail_sk_gallery"></div>
+        <div class="liu_detail_sk_block">
+          <div class="liu_skeleton liu_skeleton--price" style="width:34%;height:24px;"></div>
+          <div class="liu_skeleton liu_skeleton--title" style="width:92%;margin-top:14px;"></div>
+          <div class="liu_skeleton liu_skeleton--text" style="width:60%;"></div>
+          <div class="liu_skeleton liu_skeleton--text" style="width:44%;"></div>
+        </div>
+        <div class="liu_detail_sk_block">
+          <div class="liu_skeleton liu_skeleton--title" style="width:30%;"></div>
+          <div class="liu_skeleton liu_skeleton--text" style="width:90%;"></div>
+          <div class="liu_skeleton liu_skeleton--text" style="width:76%;"></div>
+        </div>
+      </div>
+
+      <div id="liu_detail_content" hidden>
+        <section class="liu_detail_gallery" id="liu_detail_gallery" aria-label="商品图片">
+          <div class="liu_detail_track" id="liu_detail_track"></div>
+          <button class="liu_detail_arrow liu_detail_arrow--prev" id="liu_detail_prev" type="button" aria-label="上一张">
+            <i class="ri-arrow-left-s-line"></i>
+          </button>
+          <button class="liu_detail_arrow liu_detail_arrow--next" id="liu_detail_next" type="button" aria-label="下一张">
+            <i class="ri-arrow-right-s-line"></i>
+          </button>
+          <div class="liu_detail_dots" id="liu_detail_dots"></div>
+          <span class="liu_detail_counter" id="liu_detail_counter">1/1</span>
+        </section>
+
+        <section class="liu_detail_price_card">
+          <div class="liu_detail_price_row">
+            <span class="liu_price" id="liu_detail_price">0.00</span>
+            <span class="liu_price--origin" id="liu_detail_origin" style="display:none;">0.00</span>
+            <span class="liu_detail_discount" id="liu_detail_discount" style="display:none;">限时优惠</span>
+          </div>
+          <h2 class="liu_detail_title" id="liu_detail_title"></h2>
+          <p class="liu_detail_subtitle" id="liu_detail_subtitle"></p>
+          <div class="liu_detail_stats">
+            <span>已售 <strong id="liu_detail_sales">0</strong></span>
+            <span>库存 <strong id="liu_detail_stock">0</strong></span>
+            <span>分类 <strong id="liu_detail_category">—</strong></span>
+          </div>
+          <div class="liu_detail_chips" id="liu_detail_chips"></div>
+        </section>
+
+        <section class="liu_detail_section">
+          <h2 class="liu_detail_section_head">商品详情</h2>
+          <p class="liu_detail_desc" id="liu_detail_desc"></p>
+          <div class="liu_detail_service">
+            <span><i class="ri-shield-check-line"></i>正品保障</span>
+            <span><i class="ri-truck-line"></i>极速发货</span>
+            <span><i class="ri-refund-2-line"></i>七天无理由</span>
+            <span><i class="ri-money-cny-circle-line"></i>货到付款</span>
+          </div>
+        </section>
+
+        <section class="liu_detail_section liu_detail_rec">
+          <div class="liu_shop_section_head">
+            <h2>热销推荐</h2>
+            <a class="liu_shop_section_more" href="list.html?sort=sales">更多 <i class="ri-arrow-right-s-line"></i></a>
+          </div>
+          <div class="liu_goods_grid" id="liu_detail_recommend"></div>
+        </section>
+      </div>
+
+      <div id="liu_detail_empty" class="liu_empty" hidden>
+        <i class="ri-error-warning-line"></i>
+        <p>商品不存在或已下架</p>
+      </div>
+    </main>
+
+    <div class="liu_detail_actionbar">
+      <button class="liu_detail_action" id="liu_detail_fav" type="button">
+        <i class="ri-star-line" id="liu_fav_icon"></i>
+        <span id="liu_fav_text">收藏</span>
+      </button>
+      <button class="liu_detail_action" id="liu_detail_service" type="button">
+        <i class="ri-customer-service-2-line"></i>
+        <span>客服</span>
+      </button>
+      <button class="liu_btn liu_btn--plain" id="liu_detail_add_cart" type="button">加入购物车</button>
+      <button class="liu_btn" id="liu_detail_buy" type="button">立即购买</button>
+    </div>
+
+    <nav class="liu_tabbar" aria-label="底部导航"></nav>
+  </div>
+
+  <script src="js/liutingxuan_common.js"></script>
+  <script src="js/liutingxuan_detail.js"></script>
+</body>
+</html>

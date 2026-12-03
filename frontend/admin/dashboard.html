@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+  姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03
+  页面：后台管理 - 数据仪表盘（统计卡片 + 分类商品数柱状图 + 近 7 天新增用户折线图）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 - 淘宝商城后台</title>
+  <link rel="stylesheet" href="../fonts/remixicon.css">
+  <link rel="stylesheet" href="../css/liutingxuan_admin.css">
+</head>
+<body class="liu_admin_body">
+  <div class="liu_admin_layout">
+    <aside class="liu_admin_sidebar" id="liu_adminSidebar"></aside>
+
+    <div class="liu_admin_main">
+      <header class="liu_admin_topbar" id="liu_adminTopbar"></header>
+
+      <main class="liu_admin_content">
+        <section class="liu_admin_stats_grid">
+          <article class="liu_admin_stat_card">
+            <span class="liu_admin_stat_icon"><i class="ri-shopping-bag-3-line"></i></span>
+            <div class="liu_admin_stat_info">
+              <span>商品总数</span>
+              <strong id="liuAdminProductTotal">--</strong>
+              <small>全部商品分类汇总</small>
+            </div>
+          </article>
+          <article class="liu_admin_stat_card">
+            <span class="liu_admin_stat_icon liu_admin_stat_icon_cool"><i class="ri-user-3-line"></i></span>
+            <div class="liu_admin_stat_info">
+              <span>用户总数</span>
+              <strong id="liuAdminUserTotal">--</strong>
+              <small>近 7 天新增用户汇总</small>
+            </div>
+          </article>
+        </section>
+
+        <section class="liu_admin_charts_grid">
+          <div class="liu_admin_card">
+            <div class="liu_admin_card_head">
+              <h2><i class="ri-bar-chart-2-line"></i>分类商品数</h2>
+              <p>按分类统计在库商品数量</p>
+            </div>
+            <div class="liu_admin_chart" id="liuAdminCategoryChart"></div>
+            <div class="liu_admin_empty" id="liuAdminCategoryEmpty" hidden>
+              <i class="ri-bar-chart-box-line"></i>
+              <span>暂无分类商品数据</span>
+            </div>
+          </div>
+
+          <div class="liu_admin_card">
+            <div class="liu_admin_card_head">
+              <h2><i class="ri-line-chart-line"></i>近 7 天新增用户</h2>
+              <p>每日新注册用户趋势</p>
+            </div>
+            <div class="liu_admin_chart" id="liuAdminUserChart"></div>
+            <div class="liu_admin_empty" id="liuAdminUserEmpty" hidden>
+              <i class="ri-line-chart-line"></i>
+              <span>暂无用户增长数据</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/echarts.min.js"></script>
+  <script src="../js/liutingxuan_admin_common.js"></script>
+  <script src="js/liutingxuan_admin_dashboard.js"></script>
+</body>
+</html>

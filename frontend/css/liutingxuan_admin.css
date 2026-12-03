@@ -1,0 +1,1369 @@
+/**
+ * 姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03
+ * 说明：淘宝移动端模仿 - 后台管理界面样式（侧边栏 + 顶栏 + 表格/卡片/模态框/分页/登录页）
+ * 约束：配色与前台橙色主色调呼应；全部类名使用 liu_admin_ 前缀
+ */
+
+:root {
+  --liu_admin_main: #ff5000;
+  --liu_admin_main_dark: #e04600;
+  --liu_admin_main_light: #ff8a3d;
+  --liu_admin_soft: #fff2e8;
+  --liu_admin_bg: #f2f3f5;
+  --liu_admin_card: #ffffff;
+  --liu_admin_text: #1f2329;
+  --liu_admin_sub: #646a73;
+  --liu_admin_muted: #8f959e;
+  --liu_admin_border: #e5e6eb;
+  --liu_admin_border_soft: #f0f1f3;
+  --liu_admin_sidebar: #1c2230;
+  --liu_admin_sidebar_hover: #2a3244;
+  --liu_admin_success: #07c160;
+  --liu_admin_danger: #f53f3f;
+  --liu_admin_warning: #ff9a2e;
+  --liu_admin_blue: #2f6bff;
+  --liu_admin_radius: 12px;
+  --liu_admin_radius_lg: 16px;
+  --liu_admin_shadow: 0 1px 3px rgba(31, 35, 41, 0.08);
+  --liu_admin_shadow_card: 0 8px 24px rgba(31, 35, 41, 0.08);
+  --liu_admin_transition: 0.22s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body.liu_admin_body {
+  min-height: 100vh;
+  background: var(--liu_admin_bg);
+  color: var(--liu_admin_text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.liu_admin_muted {
+  color: var(--liu_admin_muted);
+  font-size: 12px;
+}
+
+.liu_admin_nowrap {
+  white-space: nowrap;
+}
+
+/* ============================== 后台整体布局 ============================== */
+.liu_admin_layout {
+  min-height: 100vh;
+  display: flex;
+}
+
+.liu_admin_sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 232px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--liu_admin_sidebar);
+  color: #c9ced8;
+  box-shadow: 4px 0 18px rgba(15, 20, 30, 0.08);
+}
+
+.liu_admin_logo {
+  height: 64px;
+  flex: 0 0 64px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.liu_admin_logo_badge {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff8a3d, #ff5000);
+  box-shadow: 0 6px 14px rgba(255, 80, 0, 0.35);
+}
+
+.liu_admin_logo_text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.liu_admin_logo_text strong {
+  color: #ffffff;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.liu_admin_logo_text span {
+  color: #7d8595;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.liu_admin_nav {
+  flex: 1;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+}
+
+.liu_admin_nav_group {
+  padding: 10px 12px 6px;
+  color: #6b7484;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.liu_admin_nav_item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  color: #b8bec9;
+  font-size: 14px;
+  transition: background var(--liu_admin_transition), color var(--liu_admin_transition), transform var(--liu_admin_transition);
+}
+
+.liu_admin_nav_item i {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.liu_admin_nav_item:hover {
+  background: var(--liu_admin_sidebar_hover);
+  color: #ffffff;
+}
+
+.liu_admin_nav_item_active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff7a1a, #ff5000);
+  box-shadow: 0 8px 18px rgba(255, 80, 0, 0.3);
+}
+
+.liu_admin_nav_item_active:hover {
+  background: linear-gradient(135deg, #ff7a1a, #ff5000);
+}
+
+.liu_admin_sidebar_footer {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #6b7484;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.liu_admin_main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 232px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.liu_admin_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 64px;
+  flex: 0 0 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 28px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--liu_admin_border);
+  backdrop-filter: blur(8px);
+}
+
+.liu_admin_topbar_title h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.liu_admin_topbar_title p {
+  margin: 2px 0 0;
+  color: var(--liu_admin_muted);
+  font-size: 12px;
+}
+
+.liu_admin_topbar_user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.liu_admin_avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-size: 16px;
+  background: linear-gradient(135deg, #ff8a3d, #ff5000);
+  box-shadow: 0 4px 10px rgba(255, 80, 0, 0.25);
+}
+
+.liu_admin_user_meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.liu_admin_user_meta strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.liu_admin_user_meta span {
+  color: var(--liu_admin_muted);
+  font-size: 11px;
+}
+
+.liu_admin_logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--liu_admin_border);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--liu_admin_sub);
+  font-size: 13px;
+  transition: all var(--liu_admin_transition);
+}
+
+.liu_admin_logout:hover {
+  color: var(--liu_admin_main);
+  border-color: #ffd0b3;
+  background: var(--liu_admin_soft);
+}
+
+.liu_admin_content {
+  flex: 1;
+  padding: 24px 28px 40px;
+  width: 100%;
+  max-width: 1600px;
+}
+
+/* ============================== 统计卡片 ============================== */
+.liu_admin_stats_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.liu_admin_stat_card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  background: var(--liu_admin_card);
+  border: 1px solid var(--liu_admin_border_soft);
+  border-radius: var(--liu_admin_radius);
+  box-shadow: var(--liu_admin_shadow);
+  transition: transform var(--liu_admin_transition), box-shadow var(--liu_admin_transition);
+}
+
+.liu_admin_stat_card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--liu_admin_shadow_card);
+}
+
+.liu_admin_stat_icon {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  color: var(--liu_admin_main);
+  background: var(--liu_admin_soft);
+}
+
+.liu_admin_stat_icon_cool {
+  color: var(--liu_admin_blue);
+  background: #eef3ff;
+}
+
+.liu_admin_stat_info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.liu_admin_stat_info span {
+  color: var(--liu_admin_sub);
+  font-size: 13px;
+}
+
+.liu_admin_stat_info strong {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.5px;
+}
+
+.liu_admin_stat_info small {
+  color: var(--liu_admin_muted);
+  font-size: 11px;
+}
+
+/* ============================== 通用卡片 ============================== */
+.liu_admin_card {
+  background: var(--liu_admin_card);
+  border: 1px solid var(--liu_admin_border_soft);
+  border-radius: var(--liu_admin_radius);
+  box-shadow: var(--liu_admin_shadow);
+  overflow: hidden;
+}
+
+.liu_admin_card_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--liu_admin_border_soft);
+}
+
+.liu_admin_card_head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.liu_admin_card_head h2 i {
+  color: var(--liu_admin_main);
+  font-size: 18px;
+}
+
+.liu_admin_card_head p {
+  margin: 0;
+  color: var(--liu_admin_muted);
+  font-size: 12px;
+}
+
+.liu_admin_charts_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.liu_admin_chart {
+  width: 100%;
+  height: 340px;
+  padding: 6px 8px 4px;
+}
+
+.liu_admin_empty {
+  height: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--liu_admin_muted);
+  font-size: 13px;
+}
+
+.liu_admin_empty i {
+  font-size: 42px;
+  color: #c9cdd4;
+}
+
+/* ============================== 列表页与工具栏 ============================== */
+.liu_admin_page_card {
+  background: var(--liu_admin_card);
+  border: 1px solid var(--liu_admin_border_soft);
+  border-radius: var(--liu_admin_radius);
+  box-shadow: var(--liu_admin_shadow);
+  overflow: hidden;
+}
+
+.liu_admin_page_card_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--liu_admin_border_soft);
+}
+
+.liu_admin_page_card_head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.liu_admin_page_card_head h2 i {
+  color: var(--liu_admin_main);
+  font-size: 19px;
+}
+
+.liu_admin_page_card_head p {
+  margin: 4px 0 0;
+  color: var(--liu_admin_muted);
+  font-size: 12px;
+}
+
+.liu_admin_toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--liu_admin_border_soft);
+  background: #fcfcfd;
+}
+
+.liu_admin_search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.liu_admin_search > i {
+  position: absolute;
+  left: 12px;
+  color: var(--liu_admin_muted);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.liu_admin_search .liu_admin_input {
+  padding-left: 34px;
+  width: 280px;
+}
+
+.liu_admin_input,
+.liu_admin_select,
+.liu_admin_textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--liu_admin_border);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--liu_admin_text);
+  outline: none;
+  transition: border-color var(--liu_admin_transition), box-shadow var(--liu_admin_transition);
+}
+
+.liu_admin_input::placeholder,
+.liu_admin_textarea::placeholder {
+  color: #b5bac2;
+}
+
+.liu_admin_input:focus,
+.liu_admin_select:focus,
+.liu_admin_textarea:focus {
+  border-color: var(--liu_admin_main);
+  box-shadow: 0 0 0 3px rgba(255, 80, 0, 0.12);
+}
+
+.liu_admin_select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238f959e' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+}
+
+.liu_admin_textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* ============================== 按钮 ============================== */
+.liu_admin_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--liu_admin_text);
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: all var(--liu_admin_transition);
+}
+
+.liu_admin_btn i {
+  font-size: 15px;
+}
+
+.liu_admin_btn:hover {
+  transform: translateY(-1px);
+}
+
+.liu_admin_btn:active {
+  transform: translateY(0);
+}
+
+.liu_admin_btn_primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff7a1a, #ff5000);
+  box-shadow: 0 5px 14px rgba(255, 80, 0, 0.24);
+}
+
+.liu_admin_btn_primary:hover {
+  background: linear-gradient(135deg, #ff8a3d, #ff5a10);
+}
+
+.liu_admin_btn_ghost {
+  border-color: var(--liu_admin_border);
+  color: var(--liu_admin_sub);
+}
+
+.liu_admin_btn_ghost:hover {
+  color: var(--liu_admin_main);
+  border-color: #ffd0b3;
+  background: var(--liu_admin_soft);
+}
+
+.liu_admin_btn_danger {
+  color: var(--liu_admin_danger);
+  border-color: #ffd4d4;
+  background: #fff6f6;
+}
+
+.liu_admin_btn_danger:hover {
+  background: #ffecec;
+}
+
+.liu_admin_btn_sm {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.liu_admin_btn_block {
+  width: 100%;
+}
+
+.liu_admin_btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ============================== 表格 ============================== */
+.liu_admin_table_wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.liu_admin_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.liu_admin_table thead th {
+  padding: 12px 16px;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--liu_admin_sub);
+  font-weight: 600;
+  background: #fafbfc;
+  border-bottom: 1px solid var(--liu_admin_border_soft);
+}
+
+.liu_admin_table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--liu_admin_border_soft);
+  vertical-align: middle;
+}
+
+.liu_admin_table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.liu_admin_table tbody tr:hover {
+  background: #fffaf6;
+}
+
+.liu_admin_cover {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #f2f3f5;
+  border: 1px solid var(--liu_admin_border_soft);
+}
+
+.liu_admin_cover_empty {
+  display: grid;
+  place-items: center;
+  color: #c9cdd4;
+  font-size: 20px;
+}
+
+.liu_admin_product_title {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.liu_admin_price {
+  color: var(--liu_admin_main);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.liu_admin_actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.liu_admin_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 180px;
+}
+
+.liu_admin_tag {
+  padding: 1px 7px;
+  border-radius: 4px;
+  color: var(--liu_admin_sub);
+  background: #f2f3f5;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.liu_admin_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--liu_admin_sub);
+  background: #f2f3f5;
+}
+
+.liu_admin_badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.liu_admin_badge_success {
+  color: #059b4c;
+  background: #e8f8ef;
+}
+
+.liu_admin_badge_muted {
+  color: #8f959e;
+  background: #f2f3f5;
+}
+
+.liu_admin_badge_main {
+  color: var(--liu_admin_main);
+  background: var(--liu_admin_soft);
+}
+
+.liu_admin_badge_blue {
+  color: var(--liu_admin_blue);
+  background: #eef3ff;
+}
+
+.liu_admin_table_empty {
+  padding: 48px 16px !important;
+  text-align: center;
+  color: var(--liu_admin_muted);
+}
+
+.liu_admin_table_empty i {
+  display: block;
+  font-size: 40px;
+  color: #c9cdd4;
+  margin-bottom: 6px;
+}
+
+.liu_admin_user_avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-size: 13px;
+  background: linear-gradient(135deg, #ffb27a, #ff7a1a);
+}
+
+.liu_admin_user_cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.liu_admin_user_cell strong {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================== 分页 ============================== */
+.liu_admin_pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid var(--liu_admin_border_soft);
+}
+
+.liu_admin_pager_info {
+  color: var(--liu_admin_muted);
+  font-size: 13px;
+}
+
+.liu_admin_pager_btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.liu_admin_page_btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--liu_admin_border);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--liu_admin_sub);
+  font-size: 13px;
+  transition: all var(--liu_admin_transition);
+}
+
+.liu_admin_page_btn:hover:not(:disabled) {
+  color: var(--liu_admin_main);
+  border-color: #ffd0b3;
+  background: var(--liu_admin_soft);
+}
+
+.liu_admin_page_btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.liu_admin_page_btn_active {
+  color: #ffffff;
+  border-color: var(--liu_admin_main);
+  background: linear-gradient(135deg, #ff7a1a, #ff5000);
+  box-shadow: 0 4px 10px rgba(255, 80, 0, 0.22);
+}
+
+.liu_admin_page_ellipsis {
+  min-width: 24px;
+  text-align: center;
+  color: var(--liu_admin_muted);
+}
+
+/* ============================== 模态框 ============================== */
+.liu_admin_modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 20, 30, 0.45);
+  animation: liu_admin_fade 0.18s ease;
+}
+
+.liu_admin_modal_dialog {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: var(--liu_admin_radius_lg);
+  box-shadow: 0 24px 60px rgba(15, 20, 30, 0.24);
+  animation: liu_admin_pop 0.2s ease;
+}
+
+.liu_admin_modal_dialog_sm {
+  max-width: 460px;
+}
+
+.liu_admin_modal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--liu_admin_border_soft);
+}
+
+.liu_admin_modal_head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.liu_admin_modal_close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--liu_admin_muted);
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  transition: all var(--liu_admin_transition);
+}
+
+.liu_admin_modal_close:hover {
+  color: var(--liu_admin_main);
+  background: var(--liu_admin_soft);
+}
+
+.liu_admin_modal_body {
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+
+.liu_admin_modal_foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--liu_admin_border_soft);
+  background: #fcfcfd;
+  border-radius: 0 0 var(--liu_admin_radius_lg) var(--liu_admin_radius_lg);
+}
+
+.liu_admin_form_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.liu_admin_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.liu_admin_field_full {
+  grid-column: 1 / -1;
+}
+
+.liu_admin_field label {
+  color: var(--liu_admin_sub);
+  font-size: 13px;
+}
+
+.liu_admin_field label .liu_admin_required {
+  color: var(--liu_admin_danger);
+  margin-left: 2px;
+}
+
+.liu_admin_field_hint {
+  color: var(--liu_admin_muted);
+  font-size: 12px;
+}
+
+.liu_admin_switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--liu_admin_sub);
+  font-size: 13px;
+}
+
+.liu_admin_switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.liu_admin_switch_track {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex: 0 0 42px;
+  border-radius: 999px;
+  background: #d9dce1;
+  transition: background var(--liu_admin_transition);
+}
+
+.liu_admin_switch_track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  transition: transform var(--liu_admin_transition);
+}
+
+.liu_admin_switch input:checked + .liu_admin_switch_track {
+  background: linear-gradient(135deg, #ff7a1a, #ff5000);
+}
+
+.liu_admin_switch input:checked + .liu_admin_switch_track::after {
+  transform: translateX(18px);
+}
+
+.liu_admin_switch input:disabled + .liu_admin_switch_track {
+  opacity: 0.5;
+}
+
+/* ============================== 图标预览 ============================== */
+.liu_admin_icon_preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--liu_admin_soft);
+  color: var(--liu_admin_main);
+  font-size: 12px;
+  width: fit-content;
+}
+
+.liu_admin_icon_preview i {
+  font-size: 18px;
+}
+
+/* ============================== 登录页 ============================== */
+.liu_admin_login_page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: #ffffff;
+}
+
+.liu_admin_login_brand {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 56px 64px;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 138, 61, 0.45), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(255, 80, 0, 0.55), transparent 46%),
+    linear-gradient(145deg, #171c28 0%, #232b3b 55%, #2c1a12 100%);
+}
+
+.liu_admin_login_brand::before,
+.liu_admin_login_brand::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.liu_admin_login_brand::before {
+  width: 420px;
+  height: 420px;
+  right: -150px;
+  top: -120px;
+}
+
+.liu_admin_login_brand::after {
+  width: 260px;
+  height: 260px;
+  left: -90px;
+  bottom: -80px;
+}
+
+.liu_admin_login_brand_top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.liu_admin_login_brand_top .liu_admin_logo_badge {
+  width: 42px;
+  height: 42px;
+  flex-basis: 42px;
+  font-size: 22px;
+}
+
+.liu_admin_login_brand_top strong {
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+.liu_admin_login_hero {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+}
+
+.liu_admin_login_hero h1 {
+  margin: 0 0 14px;
+  font-size: 38px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.liu_admin_login_hero h1 em {
+  font-style: normal;
+  color: #ff8a3d;
+}
+
+.liu_admin_login_hero p {
+  margin: 0;
+  max-width: 440px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.liu_admin_login_features {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.liu_admin_login_feature {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+}
+
+.liu_admin_login_feature i {
+  color: #ff8a3d;
+}
+
+.liu_admin_login_panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  background: radial-gradient(circle at 80% 12%, #fff2e8, transparent 40%), #ffffff;
+}
+
+.liu_admin_login_card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.liu_admin_login_card_head {
+  margin-bottom: 28px;
+}
+
+.liu_admin_login_card_head span {
+  color: var(--liu_admin_main);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.liu_admin_login_card_head h2 {
+  margin: 8px 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.liu_admin_login_card_head p {
+  margin: 0;
+  color: var(--liu_admin_muted);
+  font-size: 13px;
+}
+
+.liu_admin_login_form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.liu_admin_login_field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.liu_admin_login_field label {
+  color: var(--liu_admin_sub);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.liu_admin_login_input_wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.liu_admin_login_input_wrap > i {
+  position: absolute;
+  left: 14px;
+  color: var(--liu_admin_muted);
+  font-size: 17px;
+  pointer-events: none;
+}
+
+.liu_admin_login_input_wrap .liu_admin_input {
+  height: 46px;
+  padding-left: 42px;
+  background: #fafbfc;
+}
+
+.liu_admin_login_input_wrap .liu_admin_input:focus {
+  background: #ffffff;
+}
+
+.liu_admin_login_submit {
+  height: 46px;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.liu_admin_login_tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: var(--liu_admin_soft);
+  color: #a35a2a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.liu_admin_login_tip i {
+  color: var(--liu_admin_main);
+  font-size: 15px;
+  margin-top: 1px;
+}
+
+.liu_admin_login_foot {
+  margin-top: 26px;
+  color: #b5bac2;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ============================== Toast ============================== */
+.liu_admin_toast {
+  position: fixed;
+  top: 26px;
+  left: 50%;
+  z-index: 9999;
+  max-width: 80vw;
+  padding: 10px 18px;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #1f2329;
+  box-shadow: 0 10px 30px rgba(15, 20, 30, 0.25);
+  font-size: 13px;
+  opacity: 0;
+  transform: translateX(-50%) translateY(-14px);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.liu_admin_toast_show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.liu_admin_toast_success {
+  background: linear-gradient(135deg, #0ac56a, #07a852);
+}
+
+.liu_admin_toast_error {
+  background: linear-gradient(135deg, #ff5a5a, #e83232);
+}
+
+/* ============================== 动画 ============================== */
+@keyframes liu_admin_fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes liu_admin_pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============================== 响应式 ============================== */
+@media (max-width: 1200px) {
+  .liu_admin_charts_grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .liu_admin_sidebar {
+    width: 72px;
+  }
+
+  .liu_admin_logo {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .liu_admin_logo_text,
+  .liu_admin_nav_group,
+  .liu_admin_nav_item span,
+  .liu_admin_sidebar_footer {
+    display: none;
+  }
+
+  .liu_admin_nav {
+    padding: 14px 10px;
+  }
+
+  .liu_admin_nav_item {
+    justify-content: center;
+    padding: 12px 0;
+    font-size: 0;
+  }
+
+  .liu_admin_nav_item i {
+    font-size: 20px;
+  }
+
+  .liu_admin_main {
+    margin-left: 72px;
+  }
+
+  .liu_admin_login_page {
+    grid-template-columns: 1fr;
+  }
+
+  .liu_admin_login_brand {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .liu_admin_content {
+    padding: 16px;
+  }
+
+  .liu_admin_topbar {
+    padding: 0 16px;
+  }
+
+  .liu_admin_topbar_title p,
+  .liu_admin_user_meta {
+    display: none;
+  }
+
+  .liu_admin_form_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .liu_admin_search .liu_admin_input {
+    width: 200px;
+  }
+
+  .liu_admin_page_card_head,
+  .liu_admin_toolbar,
+  .liu_admin_pager {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

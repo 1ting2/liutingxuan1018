@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03
+  页面：后台管理 - 管理员登录
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理员登录 - 淘宝商城后台</title>
+  <link rel="stylesheet" href="../fonts/remixicon.css">
+  <link rel="stylesheet" href="../css/liutingxuan_admin.css">
+</head>
+<body class="liu_admin_body">
+  <div class="liu_admin_login_page">
+    <section class="liu_admin_login_brand">
+      <div class="liu_admin_login_brand_top">
+        <span class="liu_admin_logo_badge"><i class="ri-store-3-line"></i></span>
+        <strong>淘宝商城 · 后台管理</strong>
+      </div>
+      <div class="liu_admin_login_hero">
+        <h1>经营数据，<br><em>尽在掌握</em></h1>
+        <p>商品、分类、用户与经营趋势一站式管理，让每一次运营决策都有数据支撑。</p>
+      </div>
+      <div class="liu_admin_login_features">
+        <span class="liu_admin_login_feature"><i class="ri-line-chart-line"></i>经营看板</span>
+        <span class="liu_admin_login_feature"><i class="ri-shopping-bag-3-line"></i>商品管理</span>
+        <span class="liu_admin_login_feature"><i class="ri-shield-user-line"></i>权限控制</span>
+      </div>
+    </section>
+
+    <section class="liu_admin_login_panel">
+      <div class="liu_admin_login_card">
+        <div class="liu_admin_login_card_head">
+          <span>ADMIN LOGIN</span>
+          <h2>管理员登录</h2>
+          <p>请使用管理员账号登录后台管理系统</p>
+        </div>
+
+        <form class="liu_admin_login_form" id="liuAdminLoginForm" novalidate>
+          <div class="liu_admin_login_field">
+            <label for="liuAdminPhone">手机号</label>
+            <div class="liu_admin_login_input_wrap">
+              <i class="ri-smartphone-line"></i>
+              <input class="liu_admin_input" id="liuAdminPhone" name="liu_phone" type="tel" maxlength="11" placeholder="请输入管理员手机号" autocomplete="username">
+            </div>
+          </div>
+          <div class="liu_admin_login_field">
+            <label for="liuAdminPassword">密码</label>
+            <div class="liu_admin_login_input_wrap">
+              <i class="ri-lock-password-line"></i>
+              <input class="liu_admin_input" id="liuAdminPassword" name="liu_password" type="password" maxlength="20" placeholder="请输入登录密码" autocomplete="current-password">
+            </div>
+          </div>
+          <button type="submit" class="liu_admin_btn liu_admin_btn_primary liu_admin_btn_block liu_admin_login_submit" id="liuAdminLoginSubmit">
+            <i class="ri-login-box-line"></i><span>登 录</span>
+          </button>
+        </form>
+
+        <div class="liu_admin_login_tip">
+          <i class="ri-information-line"></i>
+          <span>测试管理员账号：13800000001　密码：123456</span>
+        </div>
+        <div class="liu_admin_login_foot">刘庭轩 · 24001011018 · 淘宝移动端模仿课程项目</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../js/liutingxuan_admin_common.js"></script>
+  <script src="js/liutingxuan_admin_login.js"></script>
+</body>
+</html>

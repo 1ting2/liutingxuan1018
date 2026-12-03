@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ff5000">
+<title>购物车 - 淘宝移动端模仿</title>
+<!--
+  姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：购物车页（读取 liu_cart、勾选、数量增减、删除、合计、模拟结算）
+-->
+<link rel="stylesheet" href="fonts/remixicon.css">
+<link rel="stylesheet" href="css/liutingxuan.css">
+<link rel="stylesheet" href="css/liutingxuan_user.css">
+</head>
+<body>
+<div class="liu_app liu_user_app liu_cart_page">
+  <header class="liu_topbar">
+    <a class="liu_topbar_icon" href="index.html" aria-label="返回首页"><i class="ri-arrow-left-s-line"></i></a>
+    <span class="liu_topbar_title">购物车</span>
+    <span class="liu_cart_top_count" id="liu_cart_top_count">共 0 件</span>
+  </header>
+
+  <main>
+    <section class="liu_cart_list" id="liu_cart_list"></section>
+
+    <section class="liu_empty liu_cart_empty" id="liu_cart_empty" hidden>
+      <i class="ri-shopping-cart-2-line"></i>
+      <p>购物车还是空的<br>去挑几件心仪的好物吧</p>
+      <a class="liu_btn" href="index.html">去逛逛</a>
+    </section>
+  </main>
+
+  <div class="liu_cart_bar" id="liu_cart_bar" hidden>
+    <button class="liu_cart_all" id="liu_cart_all" type="button" aria-label="全选">
+      <span class="liu_user_check" id="liu_cart_all_check"><i class="ri-check-line"></i></span>
+      <span>全选</span>
+    </button>
+    <div class="liu_cart_total_box">
+      <p class="liu_cart_total_label">合计 <span class="liu_price" id="liu_cart_total">0.00</span></p>
+      <p class="liu_cart_total_tip" id="liu_cart_selected_tip">已选 0 件</p>
+    </div>
+    <button class="liu_btn liu_cart_checkout" id="liu_cart_checkout" type="button">去结算</button>
+  </div>
+
+  <nav class="liu_tabbar"></nav>
+</div>
+
+<div class="liu_modal" id="liu_cart_modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="确认结算">
+  <div class="liu_modal_box">
+    <h3 class="liu_modal_title">确认结算</h3>
+    <div class="liu_modal_body">
+      <div class="liu_cart_modal_line">
+        <span>已选商品</span>
+        <strong id="liu_cart_modal_count">0 件</strong>
+      </div>
+      <div class="liu_cart_modal_line">
+        <span>合计金额</span>
+        <strong>¥ <span id="liu_cart_modal_total">0.00</span></strong>
+      </div>
+      <p class="liu_cart_modal_note">本页面为课程项目演示，尚未接入真实支付，点击“知道了”即可完成模拟结算。</p>
+    </div>
+    <div class="liu_modal_actions">
+      <button class="liu_btn liu_btn--ghost" id="liu_cart_modal_continue" type="button">继续逛逛</button>
+      <button class="liu_btn" id="liu_cart_modal_close" type="button">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/liutingxuan_common.js"></script>
+<script src="js/liutingxuan_cart.js"></script>
+</body>
+</html>

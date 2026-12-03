@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ff5000">
+<title>AI 导购 - 淘宝移动端模仿</title>
+<!--
+  姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：AI 导购页（粒子背景、聊天气泡、快捷问题、推荐卡片、顶部错误提示条）
+-->
+<link rel="stylesheet" href="fonts/remixicon.css">
+<link rel="stylesheet" href="css/liutingxuan.css">
+<link rel="stylesheet" href="css/liutingxuan_user.css">
+</head>
+<body class="liu_ai_body">
+<canvas class="liu_ai_canvas" id="liu_ai_canvas"></canvas>
+
+<div class="liu_ai_page">
+  <header class="liu_topbar liu_ai_topbar">
+    <a class="liu_topbar_icon" href="index.html" aria-label="返回首页"><i class="ri-arrow-left-s-line"></i></a>
+    <div class="liu_ai_title_box">
+      <strong>淘宝 AI 导购</strong>
+      <small>说出需求，帮你挑好物</small>
+    </div>
+    <button class="liu_topbar_icon liu_ai_clear" id="liu_ai_clear" type="button" aria-label="清空对话">
+      <i class="ri-delete-bin-6-line"></i>
+    </button>
+  </header>
+
+  <div class="liu_ai_notice" id="liu_ai_notice" role="alert" hidden>
+    <i class="ri-error-warning-line"></i>
+    <span class="liu_ai_notice_text" id="liu_ai_notice_text"></span>
+    <button class="liu_ai_notice_close" id="liu_ai_notice_close" type="button" aria-label="关闭提示">
+      <i class="ri-close-line"></i>
+    </button>
+  </div>
+
+  <main class="liu_ai_chat" id="liu_ai_chat"></main>
+
+  <form class="liu_ai_composer" id="liu_ai_form">
+    <input class="liu_ai_input" id="liu_ai_input" type="text" maxlength="100" placeholder="告诉我你想买什么，例如：200元以内的无线鼠标" autocomplete="off">
+    <button class="liu_ai_send" id="liu_ai_send" type="submit" aria-label="发送">
+      <i class="ri-send-plane-2-line"></i>
+    </button>
+  </form>
+</div>
+
+<script src="js/liutingxuan_common.js"></script>
+<script src="js/liutingxuan_ai.js"></script>
+</body>
+</html>

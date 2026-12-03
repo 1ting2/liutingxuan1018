@@ -1,0 +1,448 @@
+/**
+ * 姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：淘宝移动端模仿 - 前端公共层（接口请求、登录态、提示、底部导航、骨架屏、粒子背景）
+ * 约束：原生 ES6，浏览器全局使用，不依赖任何第三方库；函数与常量统一 liu_ / LIU_ 前缀
+ */
+(function (liu_window, liu_document) {
+  'use strict';
+
+  const LIU_API_BASE = (liu_window.location.port === '9325' ? '' : 'http://localhost:9325');
+  const LIU_TOKEN_KEY = 'liu_token';
+  const LIU_USER_KEY = 'liu_user';
+
+  let liu_toast_timer = 0;
+  let liu_toast_el = null;
+
+  /**
+   * 统一接口请求
+   * @param {string} liu_path 接口路径，如 /api/liu_products
+   * @param {{method?: string, body?: object|null, auth?: boolean}} liu_options
+   * @returns {Promise<any>} 返回响应体中的 data
+   */
+  async function liu_api(liu_path, liu_options = {}) {
+    const liu_method = (liu_options.method || 'GET').toUpperCase();
+    const liu_body = liu_options.body == null ? null : liu_options.body;
+    const liu_need_auth = liu_options.auth === true;
+    const liu_token = liu_getToken();
+    const liu_headers = { 'Content-Type': 'application/json' };
+
+    if (liu_token) {
+      liu_headers.Authorization = 'Bearer ' + liu_token;
+    }
+
+    if (liu_need_auth && !liu_token) {
+      liu_toast('请先登录', 'error');
+      throw new Error('未登录');
+    }
+
+    const liu_url = LIU_API_BASE + liu_path;
+
+    try {
+      const liu_res = await fetch(liu_url, {
+        method: liu_method,
+        headers: liu_headers,
+        body: liu_body === null ? null : JSON.stringify(liu_body)
+      });
+
+      let liu_json = null;
+      try {
+        liu_json = await liu_res.json();
+      } catch (liu_parse_error) {
+        liu_json = null;
+      }
+
+      console.log('[liu_api]', liu_method, liu_url, liu_json);
+
+      if (liu_res.status === 401 || (liu_json && Number(liu_json.code) === 401)) {
+        liu_clearToken();
+        liu_setUser(null);
+        liu_toast('登录已过期，请重新登录', 'error');
+        throw new Error((liu_json && liu_json.msg) || '登录已过期');
+      }
+
+      if (!liu_res.ok) {
+        throw new Error((liu_json && liu_json.msg) || '请求失败（' + liu_res.status + '）');
+      }
+
+      if (liu_json && liu_json.code !== undefined && Number(liu_json.code) !== 0) {
+        throw new Error(liu_json.msg || '操作失败');
+      }
+
+      return liu_json && liu_json.data !== undefined ? liu_json.data : liu_json;
+    } catch (liu_error) {
+      console.error('[liu_api] 请求异常：', liu_error);
+      throw liu_error;
+    }
+  }
+
+  function liu_getToken() {
+    try {
+      return liu_window.localStorage.getItem(LIU_TOKEN_KEY) || '';
+    } catch (liu_error) {
+      console.warn('[liu_getToken]', liu_error);
+      return '';
+    }
+  }
+
+  function liu_setToken(liu_token) {
+    try {
+      if (liu_token) {
+        liu_window.localStorage.setItem(LIU_TOKEN_KEY, String(liu_token));
+      } else {
+        liu_window.localStorage.removeItem(LIU_TOKEN_KEY);
+      }
+    } catch (liu_error) {
+      console.warn('[liu_setToken]', liu_error);
+    }
+  }
+
+  function liu_clearToken() {
+    try {
+      liu_window.localStorage.removeItem(LIU_TOKEN_KEY);
+    } catch (liu_error) {
+      console.warn('[liu_clearToken]', liu_error);
+    }
+  }
+
+  function liu_setUser(liu_user) {
+    try {
+      if (liu_user) {
+        liu_window.localStorage.setItem(LIU_USER_KEY, JSON.stringify(liu_user));
+      } else {
+        liu_window.localStorage.removeItem(LIU_USER_KEY);
+      }
+    } catch (liu_error) {
+      console.warn('[liu_setUser]', liu_error);
+    }
+  }
+
+  function liu_getUser() {
+    try {
+      const liu_raw = liu_window.localStorage.getItem(LIU_USER_KEY);
+      return liu_raw ? JSON.parse(liu_raw) : null;
+    } catch (liu_error) {
+      console.warn('[liu_getUser]', liu_error);
+      return null;
+    }
+  }
+
+  function liu_isAdmin() {
+    const liu_user = liu_getUser();
+    if (!liu_user) return false;
+
+    const liu_flag = liu_user.liu_is_admin;
+    return liu_flag === 1 || liu_flag === '1' || liu_flag === true ||
+      liu_user.is_admin === 1 || liu_user.isAdmin === true || liu_user.role === 'admin';
+  }
+
+  function liu_logout() {
+    liu_setToken('');
+    liu_setUser(null);
+    liu_toast('已退出登录', 'success');
+  }
+
+  function liu_money(liu_number) {
+    const liu_value = Number(liu_number);
+    return (Number.isFinite(liu_value) ? liu_value : 0).toFixed(2);
+  }
+
+  function liu_escape(liu_string) {
+    return String(liu_string == null ? '' : liu_string).replace(/[&<>"']/g, function (liu_char) {
+      return {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[liu_char];
+    });
+  }
+
+  function liu_qs(liu_name) {
+    return new URLSearchParams(liu_window.location.search).get(liu_name) || '';
+  }
+
+  function liu_toast(liu_message, liu_type) {
+    const liu_kind = liu_type || 'info';
+
+    if (!liu_toast_el) {
+      liu_toast_el = liu_document.createElement('div');
+      liu_document.body.appendChild(liu_toast_el);
+    }
+
+    liu_toast_el.className = 'liu_toast' + (liu_kind === 'info' ? '' : ' liu_toast--' + liu_kind);
+    liu_toast_el.textContent = String(liu_message == null ? '' : liu_message);
+    liu_toast_el.style.display = 'block';
+    liu_toast_el.style.animation = 'none';
+    void liu_toast_el.offsetWidth;
+    liu_toast_el.style.animation = '';
+
+    liu_window.clearTimeout(liu_toast_timer);
+
+    const liu_delay = liu_kind === 'error' ? 2600 : liu_kind === 'success' ? 1600 : 2000;
+    liu_toast_timer = liu_window.setTimeout(function () {
+      if (liu_toast_el) {
+        liu_toast_el.style.display = 'none';
+      }
+    }, liu_delay);
+  }
+
+  function liu_renderTabbar(liu_active_key) {
+    const liu_container = liu_document.querySelector('.liu_tabbar');
+    if (!liu_container) return;
+
+    const liu_alias = {
+      index: 'home',
+      list: 'category',
+      search: 'home',
+      detail: 'home',
+      profile: 'mine'
+    };
+    const liu_current = liu_alias[liu_active_key] || liu_active_key || 'home';
+
+    const liu_items = [
+      { liu_key: 'home', liu_text: '首页', liu_icon: 'ri-home-5-line', liu_href: 'index.html' },
+      { liu_key: 'category', liu_text: '分类', liu_icon: 'ri-apps-2-line', liu_href: 'list.html' },
+      { liu_key: 'cart', liu_text: '购物车', liu_icon: 'ri-shopping-cart-2-line', liu_href: 'cart.html' },
+      { liu_key: 'mine', liu_text: '我的', liu_icon: 'ri-user-3-line', liu_href: 'profile.html' }
+    ];
+
+    liu_container.innerHTML = liu_items.map(function (liu_item) {
+      const liu_active_class = liu_item.liu_key === liu_current ? ' liu_tabbar_active' : '';
+      return '<a class="liu_tabbar_item' + liu_active_class + '" href="' + liu_item.liu_href + '">' +
+        '<i class="' + liu_item.liu_icon + '"></i>' +
+        '<span>' + liu_item.liu_text + '</span>' +
+        '</a>';
+    }).join('');
+  }
+
+  /**
+   * 粒子网络背景动画
+   * @param {string|HTMLCanvasElement} liu_canvas_id 画布 id 或元素
+   * @returns {{liu_stop: function}|null} 可选停止句柄
+   */
+  function liu_initCanvas(liu_canvas_id) {
+    const liu_canvas = typeof liu_canvas_id === 'string'
+      ? liu_document.getElementById(liu_canvas_id)
+      : liu_canvas_id;
+
+    if (!liu_canvas || typeof liu_canvas.getContext !== 'function') return null;
+
+    const liu_ctx = liu_canvas.getContext('2d');
+    const LIU_LINK_DISTANCE = 120;
+    const LIU_POINTER_DISTANCE = 150;
+
+    const liu_state = {
+      liu_width: 0,
+      liu_height: 0,
+      liu_dpr: Math.min(liu_window.devicePixelRatio || 1, 2),
+      liu_particles: [],
+      liu_pointer: { liu_x: -9999, liu_y: -9999 },
+      liu_raf: 0,
+      liu_stopped: false
+    };
+
+    function liu_build_particles() {
+      const liu_area = liu_state.liu_width * liu_state.liu_height;
+      const liu_count = Math.max(24, Math.min(Math.floor(liu_area / 16000), 70));
+      const liu_particles = [];
+
+      for (let liu_i = 0; liu_i < liu_count; liu_i++) {
+        liu_particles.push({
+          liu_x: Math.random() * liu_state.liu_width,
+          liu_y: Math.random() * liu_state.liu_height,
+          liu_vx: (Math.random() - 0.5) * 0.5,
+          liu_vy: (Math.random() - 0.5) * 0.5,
+          liu_r: Math.random() * 1.6 + 0.8
+        });
+      }
+
+      liu_state.liu_particles = liu_particles;
+    }
+
+    function liu_resize() {
+      const liu_rect = liu_canvas.getBoundingClientRect();
+      const liu_width = Math.max(1, Math.round(liu_rect.width || liu_canvas.offsetWidth || 320));
+      const liu_height = Math.max(1, Math.round(liu_rect.height || liu_canvas.offsetHeight || 200));
+
+      liu_state.liu_width = liu_width;
+      liu_state.liu_height = liu_height;
+      liu_state.liu_dpr = Math.min(liu_window.devicePixelRatio || 1, 2);
+
+      liu_canvas.width = Math.round(liu_width * liu_state.liu_dpr);
+      liu_canvas.height = Math.round(liu_height * liu_state.liu_dpr);
+      liu_canvas.style.width = liu_width + 'px';
+      liu_canvas.style.height = liu_height + 'px';
+      liu_ctx.setTransform(liu_state.liu_dpr, 0, 0, liu_state.liu_dpr, 0, 0);
+
+      liu_build_particles();
+    }
+
+    function liu_update_particles() {
+      const liu_particles = liu_state.liu_particles;
+
+      for (let liu_i = 0; liu_i < liu_particles.length; liu_i++) {
+        const liu_particle = liu_particles[liu_i];
+
+        liu_particle.liu_x += liu_particle.liu_vx;
+        liu_particle.liu_y += liu_particle.liu_vy;
+
+        if (liu_particle.liu_x <= 0 || liu_particle.liu_x >= liu_state.liu_width) {
+          liu_particle.liu_vx *= -1;
+          liu_particle.liu_x = Math.max(0, Math.min(liu_state.liu_width, liu_particle.liu_x));
+        }
+
+        if (liu_particle.liu_y <= 0 || liu_particle.liu_y >= liu_state.liu_height) {
+          liu_particle.liu_vy *= -1;
+          liu_particle.liu_y = Math.max(0, Math.min(liu_state.liu_height, liu_particle.liu_y));
+        }
+      }
+    }
+
+    function liu_draw() {
+      const liu_particles = liu_state.liu_particles;
+      const liu_pointer = liu_state.liu_pointer;
+
+      liu_ctx.clearRect(0, 0, liu_state.liu_width, liu_state.liu_height);
+
+      for (let liu_i = 0; liu_i < liu_particles.length; liu_i++) {
+        const liu_a = liu_particles[liu_i];
+
+        for (let liu_j = liu_i + 1; liu_j < liu_particles.length; liu_j++) {
+          const liu_b = liu_particles[liu_j];
+          const liu_dx = liu_a.liu_x - liu_b.liu_x;
+          const liu_dy = liu_a.liu_y - liu_b.liu_y;
+          const liu_distance = Math.sqrt(liu_dx * liu_dx + liu_dy * liu_dy);
+
+          if (liu_distance < LIU_LINK_DISTANCE) {
+            const liu_alpha = (1 - liu_distance / LIU_LINK_DISTANCE) * 0.32;
+            liu_ctx.beginPath();
+            liu_ctx.moveTo(liu_a.liu_x, liu_a.liu_y);
+            liu_ctx.lineTo(liu_b.liu_x, liu_b.liu_y);
+            liu_ctx.strokeStyle = 'rgba(255, 122, 26, ' + liu_alpha.toFixed(3) + ')';
+            liu_ctx.lineWidth = 1;
+            liu_ctx.stroke();
+          }
+        }
+
+        const liu_pdx = liu_a.liu_x - liu_pointer.liu_x;
+        const liu_pdy = liu_a.liu_y - liu_pointer.liu_y;
+        const liu_pointer_distance = Math.sqrt(liu_pdx * liu_pdx + liu_pdy * liu_pdy);
+
+        if (liu_pointer_distance < LIU_POINTER_DISTANCE) {
+          const liu_pointer_alpha = (1 - liu_pointer_distance / LIU_POINTER_DISTANCE) * 0.5;
+          liu_ctx.beginPath();
+          liu_ctx.moveTo(liu_a.liu_x, liu_a.liu_y);
+          liu_ctx.lineTo(liu_pointer.liu_x, liu_pointer.liu_y);
+          liu_ctx.strokeStyle = 'rgba(255, 80, 0, ' + liu_pointer_alpha.toFixed(3) + ')';
+          liu_ctx.lineWidth = 1;
+          liu_ctx.stroke();
+        }
+      }
+
+      for (let liu_k = 0; liu_k < liu_particles.length; liu_k++) {
+        const liu_particle = liu_particles[liu_k];
+        liu_ctx.beginPath();
+        liu_ctx.arc(liu_particle.liu_x, liu_particle.liu_y, liu_particle.liu_r, 0, Math.PI * 2);
+        liu_ctx.fillStyle = 'rgba(255, 122, 26, 0.75)';
+        liu_ctx.fill();
+      }
+    }
+
+    function liu_loop() {
+      if (liu_state.liu_stopped) return;
+
+      liu_update_particles();
+      liu_draw();
+      liu_state.liu_raf = liu_window.requestAnimationFrame(liu_loop);
+    }
+
+    function liu_move_pointer(liu_event) {
+      const liu_point = liu_event.touches && liu_event.touches.length ? liu_event.touches[0] : liu_event;
+      const liu_rect = liu_canvas.getBoundingClientRect();
+
+      liu_state.liu_pointer.liu_x = liu_point.clientX - liu_rect.left;
+      liu_state.liu_pointer.liu_y = liu_point.clientY - liu_rect.top;
+    }
+
+    function liu_reset_pointer() {
+      liu_state.liu_pointer.liu_x = -9999;
+      liu_state.liu_pointer.liu_y = -9999;
+    }
+
+    function liu_on_visibility() {
+      if (liu_document.hidden) {
+        liu_window.cancelAnimationFrame(liu_state.liu_raf);
+        liu_state.liu_raf = 0;
+      } else if (!liu_state.liu_stopped && !liu_state.liu_raf) {
+        liu_state.liu_raf = liu_window.requestAnimationFrame(liu_loop);
+      }
+    }
+
+    function liu_stop() {
+      liu_state.liu_stopped = true;
+      liu_window.cancelAnimationFrame(liu_state.liu_raf);
+      liu_state.liu_raf = 0;
+
+      liu_window.removeEventListener('resize', liu_resize);
+      liu_document.removeEventListener('visibilitychange', liu_on_visibility);
+      liu_canvas.removeEventListener('pointermove', liu_move_pointer);
+      liu_canvas.removeEventListener('pointerleave', liu_reset_pointer);
+      liu_canvas.removeEventListener('touchmove', liu_move_pointer);
+      liu_canvas.removeEventListener('touchend', liu_reset_pointer);
+      liu_canvas.removeEventListener('touchcancel', liu_reset_pointer);
+    }
+
+    liu_window.addEventListener('resize', liu_resize);
+    liu_document.addEventListener('visibilitychange', liu_on_visibility);
+    liu_canvas.addEventListener('pointermove', liu_move_pointer);
+    liu_canvas.addEventListener('pointerleave', liu_reset_pointer);
+    liu_canvas.addEventListener('touchmove', liu_move_pointer, { passive: true });
+    liu_canvas.addEventListener('touchend', liu_reset_pointer);
+    liu_canvas.addEventListener('touchcancel', liu_reset_pointer);
+
+    liu_resize();
+    liu_state.liu_raf = liu_window.requestAnimationFrame(liu_loop);
+
+    return { liu_stop: liu_stop };
+  }
+
+  function liu_skeleton(liu_count) {
+    const liu_total = Math.max(1, parseInt(liu_count, 10) || 4);
+    let liu_html = '';
+
+    for (let liu_i = 0; liu_i < liu_total; liu_i++) {
+      liu_html +=
+        '<div class="liu_goods_card liu_skeleton_card">' +
+          '<div class="liu_skeleton liu_skeleton--img"></div>' +
+          '<div class="liu_goods_info">' +
+            '<div class="liu_skeleton liu_skeleton--title"></div>' +
+            '<div class="liu_skeleton liu_skeleton--text"></div>' +
+            '<div class="liu_skeleton liu_skeleton--price"></div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    return liu_html;
+  }
+
+  /* 暴露到浏览器全局 */
+  liu_window.LIU_API_BASE = LIU_API_BASE;
+  liu_window.LIU_TOKEN_KEY = LIU_TOKEN_KEY;
+  liu_window.LIU_USER_KEY = LIU_USER_KEY;
+  liu_window.liu_api = liu_api;
+  liu_window.liu_getToken = liu_getToken;
+  liu_window.liu_setToken = liu_setToken;
+  liu_window.liu_clearToken = liu_clearToken;
+  liu_window.liu_setUser = liu_setUser;
+  liu_window.liu_getUser = liu_getUser;
+  liu_window.liu_isAdmin = liu_isAdmin;
+  liu_window.liu_logout = liu_logout;
+  liu_window.liu_money = liu_money;
+  liu_window.liu_escape = liu_escape;
+  liu_window.liu_qs = liu_qs;
+  liu_window.liu_toast = liu_toast;
+  liu_window.liu_renderTabbar = liu_renderTabbar;
+  liu_window.liu_initCanvas = liu_initCanvas;
+  liu_window.liu_skeleton = liu_skeleton;
+})(window, document);

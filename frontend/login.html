@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ff5000">
+<title>登录 - 淘宝移动端模仿</title>
+<!--
+  姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：登录页（手机号 + 密码），登录成功后保存 token 与用户信息并跳转
+-->
+<link rel="stylesheet" href="fonts/remixicon.css">
+<link rel="stylesheet" href="css/liutingxuan.css">
+<link rel="stylesheet" href="css/liutingxuan_user.css">
+</head>
+<body>
+<div class="liu_app liu_user_app liu_user_app--no_tab liu_auth_page">
+  <section class="liu_auth_hero">
+    <a class="liu_auth_back" href="index.html" aria-label="返回首页"><i class="ri-arrow-left-s-line"></i></a>
+    <div class="liu_auth_brand">
+      <span class="liu_auth_mark"><i class="ri-shopping-bag-3-line"></i></span>
+      <span>淘宝</span>
+    </div>
+    <h1 class="liu_auth_brand_title">淘宝移动端模仿</h1>
+    <p class="liu_auth_slogan">淘！我喜欢</p>
+    <i class="ri-sofa-line liu_auth_deco"></i>
+  </section>
+
+  <main class="liu_auth_main">
+    <form class="liu_auth_card" id="liu_login_form" novalidate>
+      <h2 class="liu_auth_card_title">手机号登录</h2>
+      <p class="liu_auth_card_sub">登录后可同步收藏与购物车</p>
+
+      <div class="liu_auth_field">
+        <label class="liu_form_label" for="liu_login_phone">手机号</label>
+        <div class="liu_user_field">
+          <i class="ri-smartphone-line liu_user_field_icon"></i>
+          <input class="liu_input" id="liu_login_phone" name="liu_phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" autocomplete="tel">
+        </div>
+        <p class="liu_form_error liu_user_error" id="liu_login_phone_error"></p>
+      </div>
+
+      <div class="liu_auth_field">
+        <label class="liu_form_label" for="liu_login_password">密码</label>
+        <div class="liu_user_field">
+          <i class="ri-lock-2-line liu_user_field_icon"></i>
+          <input class="liu_input" id="liu_login_password" name="liu_password" type="password" maxlength="20" placeholder="请输入 6-20 位密码" autocomplete="current-password">
+          <button class="liu_user_eye" type="button" data-liu_eye="liu_login_password" aria-label="显示密码"><i class="ri-eye-off-line"></i></button>
+        </div>
+        <p class="liu_form_error liu_user_error" id="liu_login_password_error"></p>
+      </div>
+
+      <div class="liu_auth_alert" id="liu_login_alert" role="alert" hidden></div>
+
+      <button class="liu_btn liu_btn--block liu_auth_submit" id="liu_login_submit" type="submit">登 录</button>
+      <p class="liu_auth_switch">还没有账号？<a href="register.html">立即注册</a></p>
+      <p class="liu_auth_demo">演示账号：13800000001 / 123456</p>
+    </form>
+  </main>
+</div>
+
+<script src="js/liutingxuan_common.js"></script>
+<script src="js/liutingxuan_auth.js"></script>
+</body>
+</html>

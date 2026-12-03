@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ff5000">
+<title>我的 - 淘宝移动端模仿</title>
+<!--
+  姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：个人中心（登录态展示、我的收藏、数据库状态、后台入口、退出登录）
+-->
+<link rel="stylesheet" href="fonts/remixicon.css">
+<link rel="stylesheet" href="css/liutingxuan.css">
+<link rel="stylesheet" href="css/liutingxuan_user.css">
+</head>
+<body>
+<div class="liu_app liu_user_app liu_profile_page">
+  <header class="liu_topbar">
+    <a class="liu_topbar_icon" href="index.html" aria-label="返回首页"><i class="ri-arrow-left-s-line"></i></a>
+    <span class="liu_topbar_title">我的淘宝</span>
+    <a class="liu_topbar_icon liu_topbar_right" href="index.html" aria-label="首页"><i class="ri-home-5-line"></i></a>
+  </header>
+
+  <section class="liu_profile_guest" id="liu_profile_guest" hidden>
+    <div class="liu_profile_guest_icon"><i class="ri-user-3-line"></i></div>
+    <h2>登录后开启更多功能</h2>
+    <p>同步收藏商品、查看购物车，体验淘宝 AI 导购</p>
+    <div class="liu_profile_guest_actions">
+      <a class="liu_btn" href="login.html?liu_redirect=profile.html">登录</a>
+      <a class="liu_btn liu_btn--ghost" href="register.html">注册</a>
+    </div>
+  </section>
+
+  <div id="liu_profile_user" hidden>
+    <section class="liu_profile_hero">
+      <span class="liu_profile_avatar" id="liu_profile_avatar">淘</span>
+      <div class="liu_profile_meta">
+        <h2 class="liu_profile_nickname" id="liu_profile_nickname">淘宝用户</h2>
+        <p class="liu_profile_phone" id="liu_profile_phone">--</p>
+      </div>
+      <span class="liu_profile_tag" id="liu_profile_admin_tag" hidden>管理员</span>
+    </section>
+
+    <section class="liu_profile_card">
+      <div class="liu_profile_section_head">
+        <h3><i class="ri-heart-3-line"></i> 我的收藏</h3>
+        <span class="liu_chip liu_chip--active liu_profile_fav_count" id="liu_fav_count">0 件</span>
+      </div>
+      <div class="liu_profile_fav_scroll" id="liu_fav_scroll">
+        <p class="liu_profile_fav_tip">加载中…</p>
+      </div>
+      <div class="liu_profile_fav_empty" id="liu_fav_empty" hidden>
+        <i class="ri-heart-add-line"></i>
+        <p>还没有收藏商品，去挑几件喜欢的吧</p>
+        <a href="index.html">去逛逛</a>
+      </div>
+    </section>
+
+    <section class="liu_profile_card liu_profile_actions">
+      <a class="liu_profile_row" href="ai-assistant.html">
+        <i class="ri-sparkling-2-line"></i>
+        <span>AI 导购助手</span>
+        <i class="ri-arrow-right-s-line liu_profile_row_arrow"></i>
+      </a>
+      <a class="liu_profile_row" id="liu_profile_admin" href="admin/dashboard.html" hidden>
+        <i class="ri-dashboard-3-line"></i>
+        <span>后台管理</span>
+        <i class="ri-arrow-right-s-line liu_profile_row_arrow"></i>
+      </a>
+      <button class="liu_profile_row liu_profile_row--danger" id="liu_profile_logout" type="button">
+        <i class="ri-logout-box-r-line"></i>
+        <span>退出登录</span>
+      </button>
+    </section>
+  </div>
+
+  <section class="liu_profile_card liu_db_card">
+    <div class="liu_db_head">
+      <i class="ri-database-2-line"></i>
+      <h3>数据库状态</h3>
+      <button class="liu_db_refresh" id="liu_db_refresh" type="button">重新检测</button>
+    </div>
+    <div class="liu_db_row">
+      <span class="liu_db_dot liu_db_dot--loading" id="liu_db_dot"></span>
+      <span class="liu_db_text" id="liu_db_text">正在检测数据库连接…</span>
+    </div>
+    <p class="liu_db_meta" id="liu_db_meta"></p>
+  </section>
+
+  <nav class="liu_tabbar"></nav>
+</div>
+
+<script src="js/liutingxuan_common.js"></script>
+<script src="js/liutingxuan_profile.js"></script>
+</body>
+</html>

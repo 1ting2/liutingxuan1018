@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!--
+  姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03
+  页面：后台管理 - 用户管理（搜索、分页、编辑昵称与管理员权限、删除）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 - 淘宝商城后台</title>
+  <link rel="stylesheet" href="../fonts/remixicon.css">
+  <link rel="stylesheet" href="../css/liutingxuan_admin.css">
+</head>
+<body class="liu_admin_body">
+  <div class="liu_admin_layout">
+    <aside class="liu_admin_sidebar" id="liu_adminSidebar"></aside>
+
+    <div class="liu_admin_main">
+      <header class="liu_admin_topbar" id="liu_adminTopbar"></header>
+
+      <main class="liu_admin_content">
+        <section class="liu_admin_page_card">
+          <div class="liu_admin_page_card_head">
+            <div>
+              <h2><i class="ri-user-settings-line"></i>用户列表</h2>
+              <p id="liuAdminUserSummary">共 0 位用户</p>
+            </div>
+            <span class="liu_admin_badge liu_admin_badge_blue"><i class="ri-shield-check-line"></i>仅展示非敏感字段</span>
+          </div>
+
+          <div class="liu_admin_toolbar">
+            <div class="liu_admin_search">
+              <i class="ri-search-line"></i>
+              <input class="liu_admin_input" id="liuAdminUserKw" type="text" placeholder="输入手机号或昵称">
+            </div>
+            <button type="button" class="liu_admin_btn liu_admin_btn_primary" id="liuAdminUserSearch">
+              <i class="ri-search-line"></i>查询
+            </button>
+            <button type="button" class="liu_admin_btn liu_admin_btn_ghost" id="liuAdminUserReset">
+              <i class="ri-refresh-line"></i>重置
+            </button>
+            <span class="liu_admin_muted">列表不展示密码等敏感字段</span>
+          </div>
+
+          <div class="liu_admin_table_wrap">
+            <table class="liu_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>用户</th>
+                  <th>手机号</th>
+                  <th>身份</th>
+                  <th>注册时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="liuAdminUserTbody">
+                <tr><td class="liu_admin_table_empty" colspan="6">加载中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="liu_admin_pager" id="liuAdminUserPager"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 编辑用户模态框 -->
+  <div class="liu_admin_modal" id="liuAdminUserModal" hidden>
+    <div class="liu_admin_modal_dialog liu_admin_modal_dialog_sm" role="dialog" aria-modal="true" aria-labelledby="liuAdminUserModalTitle">
+      <div class="liu_admin_modal_head">
+        <h3 id="liuAdminUserModalTitle">编辑用户</h3>
+        <button type="button" class="liu_admin_modal_close" data-liu-close="1" aria-label="关闭">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <form id="liuAdminUserForm">
+        <div class="liu_admin_modal_body">
+          <div class="liu_admin_form_grid">
+            <div class="liu_admin_field liu_admin_field_full">
+              <label for="liuAdminUserNickname">昵称<span class="liu_admin_required">*</span></label>
+              <input class="liu_admin_input" id="liuAdminUserNickname" type="text" maxlength="50" placeholder="请输入用户昵称">
+            </div>
+
+            <div class="liu_admin_field liu_admin_field_full">
+              <label>是否管理员</label>
+              <label class="liu_admin_switch">
+                <input type="checkbox" id="liuAdminUserIsAdmin">
+                <span class="liu_admin_switch_track"></span>
+                <span>授予后台管理权限</span>
+              </label>
+              <span class="liu_admin_field_hint" id="liuAdminUserAdminHint">开启后该用户可登录后台管理系统</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="liu_admin_modal_foot">
+          <button type="button" class="liu_admin_btn liu_admin_btn_ghost" data-liu-close="1">取消</button>
+          <button type="submit" class="liu_admin_btn liu_admin_btn_primary" id="liuAdminUserSubmit">
+            <i class="ri-save-3-line"></i>保存
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/liutingxuan_admin_common.js"></script>
+  <script src="js/liutingxuan_admin_user.js"></script>
+</body>
+</html>
