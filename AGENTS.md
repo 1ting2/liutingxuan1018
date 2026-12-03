@@ -1,34 +1,65 @@
-<!--
-姓名：刘庭轩 | 学号：24001011018 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
--->
+# AGENTS.md — 项目规则（淘宝移动端模仿）
 
-# 项目结构与技术栈
+> 姓名：刘庭轩 | 学号：24001011018 | 项目：淘宝网站的模仿与制作（移动端）
+> 本文件为项目开发规则，所有新增代码必须遵守。
 
-- 前端：`frontend/` 目录
-  - 原生 HTML、CSS、JavaScript，禁止使用任何第三方库、框架、CDN 链接（supabase 和 eecharts 可以用）
-  - 目录结构：`frontend/` 下建 `css/`、`js/`、`fonts/`、`images/` 子目录；
-    `fonts/` 存放 iconfont 图标文件（如果有）
-- 后端：`backend/` 目录，Node.js + Express，RESTful + MVC 风格，
-  所有接口以 `/api/` 为前缀，端口固定为 9325，并以 `express.static` 托管 `frontend/` 目录；
-  后端支持所有跨域访问。
-- 后端依赖安装：优先 `cnpm i 包名`；失败或超时则使用 `npm i 包名`
-- 数据库：MySQL（用户名 root），凭据写入 `backend/.env`（变量名：`DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_NAME`），不得出现在代码或 AGENTS.md 中；`.env` 同时加入 `.gitignore`
-- 根据后端的要求自行建立和修改数据库表，每张表建立后，插入至少 8 条有真实业务意义的测试数据
+## 1. 命名约定
 
-# 命名与注释
+- 所有类名、变量名、函数名、表名、字段名统一以 `liu_` 开头，例如 `liu_product`、`liu_renderCard`、`liu_goods_card`。
+- 文件名统一使用 `liutingxuan_` 前缀 + 业务名，全部英文小写与下划线，禁止中文文件名。
+- 接口统一以 `/api/` 为前缀，采用接近 RESTful 的路径。
+- 常量大写并以 `LIU_` 开头（如 `LIU_API_BASE`）。
 
-- CSS 类名、JS 变量名、JS 函数名、数据库表名（及字段相关命名）一律以 `liu_` 开头
-- 每个文件头部包含注释块：
-  `姓名：刘庭轩 | 学号：24001011018 | 时间：yyyy-mm-dd | 大模型：{本次使用的大模型名称}`
+## 2. 目录结构
 
-# 记录文件（一律追加写入，禁止覆盖已有内容）
+```
+frontend/            前台页面（index/list/detail/search/cart/login/register/profile/ai-assistant）
+frontend/admin/      后台管理页面（登录、仪表盘、商品/分类/用户管理）
+frontend/css/        全局样式 liutingxuan.css 与各模块样式
+frontend/js/         公共脚本 liutingxuan_common.js、ECharts 本地文件与页面脚本
+frontend/images/     本地商品图片（product-01.jpg ~ product-12.jpg）
+frontend/fonts/      本地 iconfont 图标字体 remixicon
+backend/             Express 后端（config/routes/controllers/models/services/middleware/utils）
+backend/sql/         建表与测试数据 SQL
+.trae/specs/         规格文档（spec/tasks/checklist）
+```
 
-- `liutingxuan_prompt.md`（项目根目录）：每次向 AI 发出开发指令后，追加记录：时间 | 提示词全文 | 大模型名称
-- `backend/liutingxuan_interface.md`：每次创建或修改接口后，追加：接口路径 | HTTP 方法 | 请求参数（含示例）| 响应格式（含 JSON 示例）| 修改时间
-- `backend/liutingxuan_database.md`：每次建表、改表或插入数据后，按执行顺序追加对应 SQL 语句（含测试数据的 INSERT），要求仅凭此文件即可在新机器上完整重建数据库
-- 统一 JSON 响应格式：`{ "code": 0, "msg": "提示信息", "data": {...} }`，`code=0` 表示成功，非 0 表示失败
+## 3. 技术规范
 
-# 前端约定
+- 前端只使用原生 HTML5 + CSS3 + ES6+，禁止 Vue/React/jQuery/Bootstrap 等框架，禁止任何 CDN 引用；图标、图片、字体、ECharts 全部本地化。
+- 后端使用 Node.js + Express + MySQL（mysql2 连接池），前后端分离，前端通过 fetch 调用 `/api/` 接口。
+- 所有接口统一返回 `{ "code": 0, "msg": "...", "data": {...} }`；成功 `code=0`，未登录 `401`，业务失败为非 0。
+- SQL 必须使用参数化查询；密码使用 scrypt 哈希存储（格式 `liu_scrypt$saltHex$hashHex`），不得存储明文。
+- 登录 token 通过请求头 `Authorization: Bearer <token>` 传递，后台接口需管理员身份。
+- 移动端页面 375–480px 适配，使用 Flex/Grid 与相对单位，禁止 float 布局。
 
-- 服务器返回的数据和错误信息输出到浏览器控制台（`console.log` / `console.error`）
-- 新建 HTML 页面后，在 `frontend/index.html` 中追加超链接入口；文件名包含 `detail` 的页面除外
+## 4. 代码风格与注释
+
+- 每个 HTML/CSS/JS 文件头部必须包含注释：姓名、学号、时间。
+- 函数保持单一职责，关键逻辑写中文注释；接口错误需打印完整原始错误到服务端控制台。
+- CSS 自定义属性统一使用 `--liu_` 前缀；动画关键帧使用 `liu_` 前缀。
+
+## 5. 文档与记录
+
+- `liutingxuan_prompt.md`：每次向 AI 发出指令后追加记录，禁止覆盖历史。
+- `backend/liutingxuan_interface.md`：每次新增/修改接口后追加接口说明（路径、方法、参数、请求/响应示例）。
+- `backend/liutingxuan_database.md`：每次建表/改表/插入数据后追加 SQL，保证可完整重建数据库。
+- 文档仅供追加，不删除历史内容。
+
+## 6. 本地运行
+
+```bash
+# 1. 启动 MySQL（本机 8.0.28，端口 3306）
+# 2. 首次运行导入数据库：backend/sql/liutingxuan_schema.sql
+cd backend
+npm install        # 或 cnpm install
+npm start          # http://localhost:9325
+```
+
+管理员账号：13800000001 / 123456（普通账号 13800000002 / 123456）。
+
+## 7. 其他约定
+
+- 密钥只写在 `backend/.env`，不进入代码与仓库。
+- 提交信息使用 `feat:` / `fix:` / `docs:` / `chore:` 前缀，按功能粒度提交。
+- 页面文字一律用 HTML 与 CSS 实现，禁止用带文字的截图充当页面图片。
