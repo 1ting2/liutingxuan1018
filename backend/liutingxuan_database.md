@@ -239,3 +239,7 @@ INSERT INTO liu_user_behavior (liu_user_id, liu_product_id, liu_behavior_type, l
 5. 验证密码哈希格式：确认 `liu_password_hash` 均以 `liu_scrypt$` 开头，并可用 Node.js `crypto.scryptSync('123456', saltBuffer, 64)` 复算比对。
 6. 重新导出数据库：
    `"C:\Users\user\mysql-server\mysql-8.0.28-winx64\bin\mysqldump.exe" -h 127.0.0.1 -u root -proot --default-character-set=utf8mb4 --single-transaction --set-gtid-purged=OFF --no-tablespaces liu_fullstack > backend\liutingxuan_database_export.sql`
+
+## 2026-12-03 商品与封面一致性修正（追加）
+
+早期测试数据中部分商品标题与 `images/product-xx.jpg` 的内容不一致（如苹果使用运动鞋封面），已按封面图重新对齐标题、分类、卖点与价格。完整语句见 `backend/sql/liutingxuan_schema.sql` 第 5 节，重建数据库时会自动执行，无需单独操作。

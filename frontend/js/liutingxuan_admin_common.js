@@ -280,6 +280,9 @@
           '<h1>' + liu_active_item.liu_label + '</h1>' +
           '<p>' + liu_active_item.liu_desc + '</p>' +
         '</div>' +
+        '<a class="liu_admin_topbar_search" href="product.html" aria-label="前往商品搜索">' +
+          '<i class="ri-search-line"></i><span>搜索商品 / 用户</span>' +
+        '</a>' +
         '<div class="liu_admin_topbar_user">' +
           '<span class="liu_admin_avatar">' + liu_initial + '</span>' +
           '<span class="liu_admin_user_meta">' +

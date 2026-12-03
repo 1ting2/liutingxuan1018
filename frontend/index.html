@@ -17,16 +17,20 @@
   <div class="liu_app liu_index_app">
     <canvas id="liu_index_canvas" class="liu_index_canvas" aria-hidden="true"></canvas>
 
-    <header class="liu_topbar">
-      <a class="liu_shop_logo" href="index.html" aria-label="淘宝首页">
-        <i class="ri-taobao-fill"></i>
-        <span>淘宝</span>
-      </a>
-      <div class="liu_search">
-        <i class="ri-search-line"></i>
-        <input id="liu_index_kw" class="liu_search_input" type="search" placeholder="搜索宝贝 / 品牌 / 分类" autocomplete="off">
-        <button id="liu_index_search_btn" class="liu_search_btn" type="button">搜索</button>
+    <header class="liu_topbar liu_index_topbar">
+      <div class="liu_index_topbar_row">
+        <a class="liu_shop_logo" href="index.html" aria-label="淘宝首页">
+          <i class="ri-taobao-fill"></i>
+          <span>淘宝</span>
+        </a>
+        <div class="liu_search">
+          <i class="ri-search-line"></i>
+          <input id="liu_index_kw" class="liu_search_input" type="search" placeholder="搜索宝贝 / 品牌 / 分类" autocomplete="off">
+          <i class="ri-camera-line liu_search_camera" aria-hidden="true"></i>
+          <button id="liu_index_search_btn" class="liu_search_btn" type="button">搜索</button>
+        </div>
       </div>
+      <p class="liu_index_slogan"><i class="ri-sparkling-2-fill"></i>淘宝好物<span>·</span>每日精选</p>
     </header>
 
     <main class="liu_index_main">
@@ -38,6 +42,7 @@
             <div class="liu_banner_caption">
               <strong>数码焕新季</strong>
               <span>爆款直降 · 低至 5 折</span>
+              <em class="liu_banner_tag">限时秒杀</em>
             </div>
           </div>
           <div class="liu_banner_item">
@@ -45,6 +50,7 @@
             <div class="liu_banner_caption">
               <strong>智能生活馆</strong>
               <span>好物新品 · 限时尝鲜</span>
+              <em class="liu_banner_tag">新品首发</em>
             </div>
           </div>
           <div class="liu_banner_item">
@@ -52,6 +58,7 @@
             <div class="liu_banner_caption">
               <strong>全球好物节</strong>
               <span>产地直发 · 品质保障</span>
+              <em class="liu_banner_tag">全球直采</em>
             </div>
           </div>
         </div>
@@ -67,15 +74,18 @@
       <section class="liu_shop_section">
         <div class="liu_shop_section_head">
           <h2>淘宝好物</h2>
-          <a class="liu_shop_section_more" href="list.html">查看全部 <i class="ri-arrow-right-s-line"></i></a>
+          <a class="liu_shop_section_more" href="list.html">更多 <i class="ri-arrow-right-s-line"></i></a>
         </div>
         <div class="liu_goods_grid" id="liu_goods_grid"></div>
       </section>
 
-      <section class="liu_shop_section">
+      <section class="liu_shop_section liu_shop_section--recommend">
         <div class="liu_shop_section_head">
           <h2>猜你喜欢</h2>
-          <span class="liu_shop_section_tag" id="liu_recommend_tag">为你精选</span>
+          <div class="liu_shop_section_tools">
+            <span class="liu_shop_ai_badge"><i class="ri-sparkling-2-fill"></i>AI 推荐</span>
+            <span class="liu_shop_section_tag" id="liu_recommend_tag">为你精选</span>
+          </div>
         </div>
         <div class="liu_goods_grid" id="liu_recommend_grid"></div>
       </section>

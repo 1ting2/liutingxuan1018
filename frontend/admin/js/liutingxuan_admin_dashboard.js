@@ -11,6 +11,7 @@
 
   const liu_product_total_el = document.getElementById('liuAdminProductTotal');
   const liu_user_total_el = document.getElementById('liuAdminUserTotal');
+  const liu_category_total_el = document.getElementById('liuAdminCategoryTotal');
   const liu_category_chart_el = document.getElementById('liuAdminCategoryChart');
   const liu_user_chart_el = document.getElementById('liuAdminUserChart');
   const liu_category_empty_el = document.getElementById('liuAdminCategoryEmpty');
@@ -174,6 +175,7 @@
 
     if (liu_product_total_el) liu_product_total_el.textContent = String(liu_product_total);
     if (liu_user_total_el) liu_user_total_el.textContent = String(liu_user_total);
+    if (liu_category_total_el) liu_category_total_el.textContent = String(liu_categories.length);
 
     liu_renderCategoryChart(liu_categories);
     liu_renderUserChart(liu_trend);

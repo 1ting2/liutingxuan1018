@@ -197,3 +197,20 @@ INSERT INTO liu_user_behavior (liu_user_id, liu_product_id, liu_behavior_type, l
 -- liu_user：8 | liu_category：8 | liu_product：12
 -- liu_favorite：12 | liu_user_behavior：30
 -- -------------------------------------------------------------
+
+-- -------------------------------------------------------------
+-- 5. 商品标题/分类与封面图一致性修正（2026-12-03 追加）
+-- 说明：早期测试数据中部分商品标题与 images/product-xx.jpg 内容不一致，
+--       此处按封面图重新对齐标题、分类、卖点与价格，保证前后台展示真实可信。
+-- -------------------------------------------------------------
+UPDATE liu_product SET liu_category_id=1, liu_title='轻办公静音无线鼠标', liu_subtitle='2.4G 无线连接 · 静音微动 · 人体工学设计', liu_price=89.00, liu_original_price=129.00, liu_tags='无线鼠标,静音,办公', liu_detail='采用静音微动开关，点击声音低至 30 分贝，适合办公室与图书馆使用。2.4G 无线接收器即插即用，1200DPI 光学引擎定位精准，人体工学弧线贴合掌心，一节电池可用约 12 个月，附赠 Type-C 转接头。' WHERE liu_id=2;
+UPDATE liu_product SET liu_category_id=1, liu_title='87 键机械键盘 白光版', liu_subtitle='热插拔轴体 · 白色背光 · 全键无冲', liu_price=199.00, liu_original_price=259.00, liu_tags='机械键盘,87键,白光', liu_detail='87 键紧凑布局，为鼠标预留更大桌面空间。支持热插拔轴体，可自由更换红轴/茶轴；白色背光多档亮度调节，全键无冲设计，游戏与办公输入都稳定跟手，键线分离便于收纳携带。' WHERE liu_id=3;
+UPDATE liu_product SET liu_category_id=1, liu_title='5G 全面屏智能手机 256G', liu_subtitle='6.7 英寸高刷屏 · 5000mAh · 一亿像素', liu_price=2699.00, liu_original_price=2999.00, liu_tags='智能手机,5G,256G', liu_detail='6.7 英寸 120Hz 高刷全面屏，滑动与游戏画面更顺滑。5000mAh 大电池搭配 67W 快充，重度使用也能安心一天；一亿像素主摄支持夜景模式，256G 大容量存储照片与视频无需频繁清理。' WHERE liu_id=4;
+UPDATE liu_product SET liu_category_id=6, liu_title='轻量缓震跑步鞋', liu_subtitle='透气飞织鞋面 · 回弹中底 · 防滑耐磨', liu_price=259.00, liu_original_price=399.00, liu_tags='跑步鞋,缓震,透气', liu_detail='飞织鞋面轻薄透气，长时间跑步双脚保持干爽。高回弹中底有效缓解落地冲击，橡胶大底纹路加深，湿滑路面也能稳定抓地；单只重量约 230 克，日常通勤与五公里慢跑都适合。' WHERE liu_id=5;
+UPDATE liu_product SET liu_category_id=2, liu_title='纯棉宽松圆领短袖 T 恤', liu_subtitle='260g 重磅纯棉 · 不易变形 · 三色可选', liu_price=59.00, liu_original_price=99.00, liu_tags='T恤,纯棉,短袖', liu_detail='选用 260g 重磅精梳棉，手感厚实不透，水洗后不易变形起球。宽松落肩版型修饰身形，领口双针加固久穿不松垮，白色、黑色、藏青三色可选，单穿或内搭都清爽百搭。' WHERE liu_id=6;
+UPDATE liu_product SET liu_category_id=2, liu_title='轻量防泼水双肩背包', liu_subtitle='15.6 英寸电脑仓 · 防泼水面料 · 大容量', liu_price=169.00, liu_original_price=239.00, liu_tags='双肩包,防泼水,通勤', liu_detail='高密度防泼水面料，小雨天气也能保护包内物品。独立 15.6 英寸电脑仓带减震夹层，主仓可容纳三天的换洗衣物；肩带与背板加厚透气，长时间通勤背负更轻松，侧袋可放水杯与雨伞。' WHERE liu_id=7;
+UPDATE liu_product SET liu_category_id=3, liu_title='云南小粒咖啡豆 500g', liu_subtitle='中度烘焙 · 坚果可可风味 · 新鲜烘焙', liu_price=59.90, liu_original_price=79.00, liu_tags='咖啡豆,中度烘焙,云南', liu_detail='精选云南保山小粒咖啡豆，中度烘焙保留坚果与可可香气，酸度柔和、回甘明显。下单后新鲜烘焙，单向排气阀包装锁住风味，适合手冲、法压壶与意式咖啡机，500g 约可萃取 35 杯。' WHERE liu_id=8;
+UPDATE liu_product SET liu_category_id=4, liu_title='北欧简约护眼台灯', liu_subtitle='无频闪 · 三档色温 · 触控调光', liu_price=129.00, liu_original_price=189.00, liu_tags='台灯,护眼,北欧', liu_detail='采用无频闪 LED 光源，通过国家读写台灯照度标准，长时间阅读眼睛不易疲劳。三档色温与无级调光触控切换，暖光适合睡前阅读，冷光适合办公学习；金属灯臂可多角度调节，底座稳固有配重。' WHERE liu_id=9;
+UPDATE liu_product SET liu_category_id=4, liu_title='现代简约休闲单椅', liu_subtitle='实木框架 · 高回弹坐垫 · 可拆洗', liu_price=399.00, liu_original_price=599.00, liu_tags='休闲椅,单人沙发,简约', liu_detail='白蜡木实木框架搭配高回弹海绵坐垫，久坐不塌陷。弧形靠背贴合腰背曲线，棉麻面料亲肤透气且可拆洗；整体线条简洁，适合客厅、卧室或阳台阅读角，承重可达 150kg。' WHERE liu_id=10;
+UPDATE liu_product SET liu_category_id=2, liu_title='简约石英腕表', liu_subtitle='蓝宝石镜面 · 30 米防水 · 真皮表带', liu_price=299.00, liu_original_price=459.00, liu_tags='手表,石英,简约', liu_detail='蓝宝石玻璃镜面耐磨防刮，日常佩戴不易留下划痕。日本石英机芯走时稳定，30 米生活防水可应对洗手与雨天；头层牛皮表带柔软贴合手腕，表盘直径 38mm，通勤与休闲场合都适合。' WHERE liu_id=11;
+UPDATE liu_product SET liu_category_id=5, liu_title='氨基酸温和洁面乳 120g', liu_subtitle='弱酸性配方 · 绵密泡沫 · 敏感肌适用', liu_price=69.00, liu_original_price=99.00, liu_tags='洁面乳,氨基酸,敏感肌', liu_detail='氨基酸表活复配，pH 值接近肌肤天然弱酸性，清洁同时不紧绷。轻轻揉搓即可产生绵密泡沫，带走多余油脂与淡妆残留；不含皂基与酒精，敏感肌早晚使用都温和，120g 可用约三个月。' WHERE liu_id=12;
