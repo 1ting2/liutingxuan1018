@@ -1,19 +1,22 @@
 {
   "name": "liu-backend",
   "version": "1.0.0",
-  "private": true,
-  "description": "全栈实践项目后端（Node.js + Express + MVC）",
+  "description": "淘宝移动端模仿课程项目后端（刘庭轩 24001011018）",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "start": "node server.js"
   },
+  "keywords": [
+    "liu",
+    "taobao",
+    "express"
+  ],
   "author": "刘庭轩",
   "license": "MIT",
   "dependencies": {
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "mysql2": "^3.26.0"
+    "cors": "2.8.6",
+    "dotenv": "18.0.10",
+    "express": "5.3.0",
+    "mysql2": "3.26.0"
   }
 }

@@ -1,5 +1,5 @@
 /**
- * 姓名：刘庭轩 | 学号：24001011018 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
  * 说明：健康检查接口控制器
  */
 exports.liu_getHealth = (liu_req, liu_res) => {

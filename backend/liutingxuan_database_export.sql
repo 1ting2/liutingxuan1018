@@ -1,0 +1,186 @@
+-- MySQL dump 10.13  Distrib 8.0.28, for Win64 (x86_64)
+--
+-- Host: 127.0.0.1    Database: liu_fullstack
+-- ------------------------------------------------------
+-- Server version	8.0.28
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `liu_category`
+--
+
+DROP TABLE IF EXISTS `liu_category`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `liu_category` (
+  `liu_id` int NOT NULL AUTO_INCREMENT COMMENT '分类主键',
+  `liu_name` varchar(50) COLLATE utf8mb4_general_ci NOT NULL COMMENT '分类名称',
+  `liu_icon` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT 'remixicon 类名',
+  `liu_sort` int DEFAULT '0' COMMENT '排序值',
+  `liu_created_at` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`liu_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='商品分类表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `liu_category`
+--
+
+LOCK TABLES `liu_category` WRITE;
+/*!40000 ALTER TABLE `liu_category` DISABLE KEYS */;
+INSERT INTO `liu_category` VALUES (1,'数码家电','ri-smartphone-line',1,'2026-11-01 09:00:00'),(2,'服饰鞋包','ri-shirt-line',2,'2026-11-01 09:00:00'),(3,'食品生鲜','ri-apple-line',3,'2026-11-01 09:00:00'),(4,'家居日用','ri-home-4-line',4,'2026-11-01 09:00:00'),(5,'美妆个护','ri-magic-line',5,'2026-11-01 09:00:00'),(6,'运动户外','ri-basketball-line',6,'2026-11-01 09:00:00'),(7,'图书文具','ri-book-open-line',7,'2026-11-01 09:00:00'),(8,'母婴玩具','ri-bear-smile-line',8,'2026-11-01 09:00:00');
+/*!40000 ALTER TABLE `liu_category` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `liu_favorite`
+--
+
+DROP TABLE IF EXISTS `liu_favorite`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `liu_favorite` (
+  `liu_id` int NOT NULL AUTO_INCREMENT COMMENT '收藏主键',
+  `liu_user_id` int NOT NULL COMMENT '用户ID',
+  `liu_product_id` int NOT NULL COMMENT '商品ID',
+  `liu_created_at` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '收藏时间',
+  PRIMARY KEY (`liu_id`),
+  UNIQUE KEY `uk_liu_favorite_user_product` (`liu_user_id`,`liu_product_id`),
+  KEY `idx_liu_favorite_product` (`liu_product_id`),
+  CONSTRAINT `fk_liu_favorite_product` FOREIGN KEY (`liu_product_id`) REFERENCES `liu_product` (`liu_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_liu_favorite_user` FOREIGN KEY (`liu_user_id`) REFERENCES `liu_user` (`liu_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='收藏表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `liu_favorite`
+--
+
+LOCK TABLES `liu_favorite` WRITE;
+/*!40000 ALTER TABLE `liu_favorite` DISABLE KEYS */;
+INSERT INTO `liu_favorite` VALUES (1,2,1,'2026-11-20 10:02:00'),(2,2,3,'2026-11-20 10:04:00'),(3,3,2,'2026-11-21 09:16:00'),(4,3,10,'2026-11-21 09:19:00'),(5,4,5,'2026-11-22 11:23:00'),(6,4,7,'2026-11-22 11:31:00'),(7,5,9,'2026-11-23 14:06:00'),(8,5,12,'2026-11-23 14:13:00'),(9,6,4,'2026-11-24 16:31:00'),(10,6,6,'2026-11-24 16:34:00'),(11,7,8,'2026-11-25 19:41:00'),(12,8,11,'2026-11-26 08:51:00');
+/*!40000 ALTER TABLE `liu_favorite` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `liu_product`
+--
+
+DROP TABLE IF EXISTS `liu_product`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `liu_product` (
+  `liu_id` int NOT NULL AUTO_INCREMENT COMMENT '商品主键',
+  `liu_category_id` int NOT NULL COMMENT '分类ID',
+  `liu_title` varchar(120) COLLATE utf8mb4_general_ci NOT NULL COMMENT '商品标题',
+  `liu_subtitle` varchar(200) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '副标题',
+  `liu_price` decimal(10,2) NOT NULL DEFAULT '0.00' COMMENT '售价',
+  `liu_original_price` decimal(10,2) DEFAULT NULL COMMENT '原价',
+  `liu_cover` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '封面图',
+  `liu_images` text COLLATE utf8mb4_general_ci COMMENT '轮播图，英文逗号分隔',
+  `liu_detail` text COLLATE utf8mb4_general_ci COMMENT '商品详情',
+  `liu_sales` int DEFAULT '0' COMMENT '销量',
+  `liu_stock` int DEFAULT '999' COMMENT '库存',
+  `liu_tags` varchar(200) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '标签，英文逗号分隔',
+  `liu_status` tinyint DEFAULT '1' COMMENT '状态：1上架 0下架',
+  `liu_created_at` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`liu_id`),
+  KEY `idx_liu_product_category` (`liu_category_id`),
+  KEY `idx_liu_product_status` (`liu_status`),
+  CONSTRAINT `fk_liu_product_category` FOREIGN KEY (`liu_category_id`) REFERENCES `liu_category` (`liu_id`) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='商品表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `liu_product`
+--
+
+LOCK TABLES `liu_product` WRITE;
+/*!40000 ALTER TABLE `liu_product` DISABLE KEYS */;
+INSERT INTO `liu_product` VALUES (1,1,'智能降噪蓝牙耳机 Pro','主动降噪 长续航 蓝牙5.3',299.00,499.00,'images/product-01.jpg','images/product-01.jpg,images/product-01.jpg','采用新一代主动降噪芯片，可有效屏蔽通勤与办公环境中的低频噪声；双麦克风通话降噪让语音清晰自然。单次续航可达 8 小时，配合充电盒总续航 32 小时，支持快充与蓝牙 5.3 稳定连接，轻巧入耳佩戴舒适。',1280,500,'蓝牙耳机,主动降噪,长续航',1,'2026-11-05 09:12:00'),(2,1,'65W 氮化镓快充充电器','小巧便携 多协议兼容',89.00,129.00,'images/product-02.jpg','images/product-02.jpg,images/product-02.jpg','65W 大功率氮化镓方案，体积比传统充电器缩小约一半，却能同时为手机、平板和轻薄本快速充电。支持 PD3.0、QC4+ 等多种快充协议，内置多重安全保护，折叠插脚便于收纳携带，出差旅行一个就够。',3560,999,'氮化镓,快充,便携',1,'2026-11-08 14:20:00'),(3,2,'纯棉宽松圆领短袖T恤','亲肤透气 不易变形',59.00,99.00,'images/product-03.jpg','images/product-03.jpg,images/product-03.jpg','精选新疆长绒棉，克重适中不透不闷，亲肤柔软且吸汗透气。宽松圆领版型修饰肩颈线条，久穿不易变形起球，水洗后依旧保持挺括。日常通勤、居家休闲都好搭配，多色可选满足不同风格。',2140,800,'纯棉,T恤,宽松',1,'2026-11-10 11:05:00'),(4,2,'轻量防泼水双肩背包','电脑隔层 减压背负',169.00,259.00,'images/product-04.jpg','images/product-04.jpg,images/product-04.jpg','轻量化防泼水面料搭配合理分仓设计，15.6 英寸笔记本电脑拥有独立缓震隔层。肩带加宽减压，背部透气网面久背不闷；侧袋可放水杯雨伞，隐藏防盗口袋守护贵重物品，通勤出差与短途旅行皆适用。',960,420,'双肩包,防泼水,电脑包',1,'2026-11-13 16:40:00'),(5,3,'新疆阿克苏冰糖心苹果 5斤','产地直发 脆甜多汁',39.90,59.90,'images/product-05.jpg','images/product-05.jpg,images/product-05.jpg','产自新疆阿克苏核心产区，昼夜温差大、日照充足，果肉细腻脆甜，切开可见晶莹冰糖心。全程人工精选，单果大小均匀，皮薄多汁入口清甜。产地直发减少中转，坏果包赔，是家庭日常分享的优选水果。',5820,1200,'苹果,冰糖心,产地直发',1,'2026-11-16 08:30:00'),(6,3,'云南高山现摘蓝莓 2盒','冷链锁鲜 果粉完整',49.90,79.90,'images/product-06.jpg','images/product-06.jpg,images/product-06.jpg','来自云南高山种植基地的当季蓝莓，海拔高、光照足，果实饱满紧实，表面果粉完整。入口酸甜平衡、汁水丰盈，富含花青素。全程冷链配送锁住新鲜，开盒即可食用，适合早餐、酸奶与烘焙搭配。',1860,600,'蓝莓,新鲜水果,冷链',1,'2026-11-18 15:10:00'),(7,4,'北欧简约陶瓷马克杯','高温烧制 细腻釉面',29.90,49.90,'images/product-07.jpg','images/product-07.jpg,images/product-07.jpg','选用优质陶瓷高温烧制，釉面细腻光滑，色泽温润自然。杯身线条简约，握感舒适，容量适中，适合咖啡、牛奶与日常饮水。杯口圆润不割嘴，清洗方便，可放入洗碗机，为桌面增添一份北欧质感。',3240,1500,'马克杯,陶瓷,北欧风',1,'2026-11-21 10:25:00'),(8,4,'抗菌加厚珊瑚绒浴巾','柔软吸水 不易掉毛',45.00,69.00,'images/product-08.jpg','images/product-08.jpg,images/product-08.jpg','加厚珊瑚绒面料柔软亲肤，吸水迅速且不易掉毛，沐浴后轻轻一裹即可快速吸干水分。抗菌工艺减少异味与细菌滋生，包边细密牢固，多次洗涤依然蓬松。尺寸宽大包裹性好，四季皆可使用。',1420,900,'浴巾,珊瑚绒,抗菌',1,'2026-11-23 17:05:00'),(9,5,'氨基酸温和洁面乳 120g','温和清洁 洗后不紧绷',69.00,99.00,'images/product-09.jpg','images/product-09.jpg,images/product-09.jpg','采用氨基酸温和清洁体系，泡沫细腻绵密，能带走多余油脂与日常污垢，同时保留肌肤水分。洗后不紧绷不假滑，敏感肌也可安心使用。添加舒缓保湿成分，早晚清洁一步到位，帮助维持肌肤清爽稳定状态。',2760,700,'氨基酸,洁面乳,温和',1,'2026-11-25 13:45:00'),(10,6,'专业减震跑步鞋','高回弹中底 透气耐磨',259.00,399.00,'images/product-10.jpg','images/product-10.jpg,images/product-10.jpg','中底采用高回弹缓震材料，有效吸收落地冲击，长时间跑步双脚依然轻松。鞋面透气网布包裹贴合，排汗不闷脚；橡胶大底纹路抓地耐磨，湿滑路面也稳步前行。适合日常慢跑、健身与城市通勤多种场景。',1180,360,'跑步鞋,减震,透气',1,'2026-11-28 09:55:00'),(11,7,'A5 硬壳方格笔记本','180度平摊 护眼纸张',19.90,29.90,'images/product-11.jpg','images/product-11.jpg,images/product-11.jpg','A5 尺寸硬壳方格笔记本，封面耐磨抗压，内页选用护眼米白纸张，书写顺滑不易洇墨。方格布局适合做笔记、画表格与手账排版，180 度平摊设计让记录更顺手。附赠书签带与松紧绑带，随身携带方便。',4380,2000,'笔记本,方格,学生文具',1,'2026-11-30 18:15:00'),(12,8,'儿童益智积木套装 120粒','大颗粒 安全圆角',79.00,119.00,'images/product-12.jpg','images/product-12.jpg,images/product-12.jpg','120 粒大颗粒益智积木，边角圆润无毛刺，食品级安全材质让家长更放心。多种颜色与形状自由拼搭，锻炼孩子动手能力、空间想象与逻辑思维。配有收纳盒与图示手册，亲子互动与独立玩耍都合适。',890,650,'积木,益智,儿童玩具',1,'2026-12-02 10:05:00');
+/*!40000 ALTER TABLE `liu_product` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `liu_user`
+--
+
+DROP TABLE IF EXISTS `liu_user`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `liu_user` (
+  `liu_id` int NOT NULL AUTO_INCREMENT COMMENT '用户主键',
+  `liu_phone` varchar(20) COLLATE utf8mb4_general_ci NOT NULL COMMENT '手机号',
+  `liu_nickname` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '昵称',
+  `liu_password_hash` varchar(255) COLLATE utf8mb4_general_ci NOT NULL COMMENT '密码哈希',
+  `liu_avatar` varchar(255) COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '头像地址',
+  `liu_is_admin` tinyint DEFAULT '0' COMMENT '是否管理员：0否 1是',
+  `liu_created_at` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`liu_id`),
+  UNIQUE KEY `uk_liu_user_phone` (`liu_phone`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='用户表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `liu_user`
+--
+
+LOCK TABLES `liu_user` WRITE;
+/*!40000 ALTER TABLE `liu_user` DISABLE KEYS */;
+INSERT INTO `liu_user` VALUES (1,'13800000001','测试用户1','liu_scrypt$11093cd9e3b31b47bfd4944bb0eaee9f$6275ee0b8c2a469682f9b091928988588e7762f7c6cc97a0d78880abca5a4637b8ca0d0b6f95cb3bede100478f9d22264c188e6c25f55faf826d9e4be8fb6d4a','',1,'2026-11-01 09:00:00'),(2,'13800000002','测试用户2','liu_scrypt$f0a5c7c540f4b7a47e7f1b6656f64eec$204a6efda422488e20a756eed1744a27562df235b2f6a780afafabd73cd16dcdf13e5ddec3a74ab9ed5ffdd649ad49494833556d8aeb794d76c5a757f121bae9','',0,'2026-11-01 10:10:00'),(3,'13800000003','测试用户3','liu_scrypt$87422bec009ad8f1650f19a16c913662$7b0633f4b5e8c7a833e15ae940fe42b27e5a171a44708aac062edd1051e95b067a780bcd69e46c98a9570c3d5b4d6ef18af05007bc430e13b74198780793d9f3','',0,'2026-11-02 11:20:00'),(4,'13800000004','测试用户4','liu_scrypt$493cebad9551be93881962fc56ad9144$b931ff4abbf5762416e95fff049bcc3249cde64b4ff72e9370536075a91f42810e0b3ccf9221c987b73c49e9e7d3ddcbe1184bc7b2b9d50dabeece8e4e606d16','',0,'2026-11-03 12:30:00'),(5,'13800000005','测试用户5','liu_scrypt$4ebce695ee6b6dfecdf997b7d1d89686$823ed0ea59f934110da25f90c0f403da1880df41824a89cbc3804f83586dc2c67ce23ff3477e1aa4051e315274798ca3d91f79ca3b73f678c91cb0cfdbbd15f7','',0,'2026-11-04 13:40:00'),(6,'13800000006','测试用户6','liu_scrypt$c6de2e93981ddb9b13b79e07f6db9956$55d89db2ec6b33946bf9a7b53bc26275b7ee152025ce2a01f01e496c78d0e50da67483af8cd3064bbff4091ea6f0d749a5887e860dcd6aa6c5c2b0ceeb66e681','',0,'2026-11-05 14:50:00'),(7,'13800000007','测试用户7','liu_scrypt$9783f27068812c1f95323cd96a56483c$b9eb5a694bd3f953f6bc5abb6a5d23163d4e776f468b8d0007a4b26315a960fda6fb4fc62820506e6346350d06dfc075052cd81a94166ed0e33e4a4f37fe6ad4','',0,'2026-11-06 15:00:00'),(8,'13800000008','测试用户8','liu_scrypt$96a1d492c10484d189ae0d8059f22901$87e1049e8d34d2bda7430018415800b9330d0eb472de9e86a97e99c7f1217277c0bfb9c16b6bfd0124a7b1dd447f8b0133723cd867a360bd99229e2aa5105d6f','',0,'2026-11-07 16:10:00');
+/*!40000 ALTER TABLE `liu_user` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `liu_user_behavior`
+--
+
+DROP TABLE IF EXISTS `liu_user_behavior`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `liu_user_behavior` (
+  `liu_id` int NOT NULL AUTO_INCREMENT COMMENT '行为主键',
+  `liu_user_id` int NOT NULL COMMENT '用户ID',
+  `liu_product_id` int NOT NULL COMMENT '商品ID',
+  `liu_behavior_type` tinyint NOT NULL COMMENT '行为类型：1浏览 2收藏 3加购',
+  `liu_weight` int NOT NULL COMMENT '行为权重：1/3/5',
+  `liu_created_at` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '行为时间',
+  PRIMARY KEY (`liu_id`),
+  KEY `idx_liu_behavior_user` (`liu_user_id`),
+  KEY `idx_liu_behavior_product` (`liu_product_id`),
+  KEY `idx_liu_behavior_type` (`liu_behavior_type`),
+  CONSTRAINT `fk_liu_behavior_product` FOREIGN KEY (`liu_product_id`) REFERENCES `liu_product` (`liu_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_liu_behavior_user` FOREIGN KEY (`liu_user_id`) REFERENCES `liu_user` (`liu_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='用户行为表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `liu_user_behavior`
+--
+
+LOCK TABLES `liu_user_behavior` WRITE;
+/*!40000 ALTER TABLE `liu_user_behavior` DISABLE KEYS */;
+INSERT INTO `liu_user_behavior` VALUES (1,2,1,1,1,'2026-11-20 10:01:00'),(2,2,3,2,3,'2026-11-20 10:03:00'),(3,3,2,1,1,'2026-11-21 09:15:00'),(4,3,10,3,5,'2026-11-21 09:18:00'),(5,4,5,1,1,'2026-11-22 11:22:00'),(6,4,5,3,5,'2026-11-22 11:25:00'),(7,4,7,2,3,'2026-11-22 11:30:00'),(8,5,9,1,1,'2026-11-23 14:05:00'),(9,5,9,3,5,'2026-11-23 14:08:00'),(10,5,12,2,3,'2026-11-23 14:12:00'),(11,6,4,1,1,'2026-11-24 16:30:00'),(12,6,6,2,3,'2026-11-24 16:33:00'),(13,6,10,3,5,'2026-11-24 16:38:00'),(14,7,8,1,1,'2026-11-25 19:40:00'),(15,7,8,3,5,'2026-11-25 19:44:00'),(16,8,11,1,1,'2026-11-26 08:50:00'),(17,8,11,2,3,'2026-11-26 08:53:00'),(18,1,1,1,1,'2026-11-27 12:10:00'),(19,1,2,3,5,'2026-11-27 12:15:00'),(20,2,5,1,1,'2026-11-28 15:20:00'),(21,2,8,2,3,'2026-11-28 15:23:00'),(22,3,7,1,1,'2026-11-29 10:35:00'),(23,3,12,3,5,'2026-11-29 10:39:00'),(24,4,6,2,3,'2026-11-30 09:05:00'),(25,5,4,1,1,'2026-11-30 13:18:00'),(26,6,3,2,3,'2026-12-01 11:00:00'),(27,7,10,3,5,'2026-12-01 18:25:00'),(28,8,9,1,1,'2026-12-02 09:30:00'),(29,1,12,2,3,'2026-12-02 16:45:00'),(30,2,11,3,5,'2026-12-03 08:20:00');
+/*!40000 ALTER TABLE `liu_user_behavior` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-12-03 16:43:20

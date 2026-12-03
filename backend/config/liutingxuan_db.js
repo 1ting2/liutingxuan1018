@@ -1,5 +1,5 @@
 /**
- * 姓名：刘庭轩 | 学号：24001011018 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
  * 说明：MySQL 连接池配置，凭据全部来自 backend/.env，不硬编码
  */
 const mysql = require('mysql2/promise');
@@ -12,7 +12,8 @@ const liu_pool = mysql.createPool({
   database: process.env.DB_NAME || 'liu_fullstack',
   waitForConnections: true,
   connectionLimit: 10,
-  queueLimit: 0
+  queueLimit: 0,
+  charset: 'utf8mb4'
 });
 
 module.exports = liu_pool;

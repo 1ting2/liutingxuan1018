@@ -1,23 +1,26 @@
 /**
- * 姓名：刘庭轩 | 学号：24001011018 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
- * 说明：数据库连接测试控制器
+ * 姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：数据库连通性检查控制器
  */
-const liu_dbModel = require('../models/liutingxuan_db_model');
+const liu_pool = require('../config/liutingxuan_db');
+const { liu_ok, liu_fail } = require('../utils/liutingxuan_response');
 
-exports.liu_connectDatabase = async (liu_req, liu_res) => {
-  const liu_user = String(liu_req.body.liu_user || '').trim();
-  const liu_password = String(liu_req.body.liu_password || '');
-
-  if (!liu_user) {
-    return liu_res.json({ code: 1, msg: '请输入用户名', data: null });
-  }
-
+// GET /api/liu_db/ping
+exports.liu_ping = async (liu_req, liu_res) => {
   try {
-    const liu_data = await liu_dbModel.liu_testConnection({ liu_user, liu_password });
-    console.log('数据库连接成功：', liu_data);
-    liu_res.json({ code: 0, msg: '数据库连接成功', data: liu_data });
+    const [liu_rows] = await liu_pool.query('SELECT 1 AS liu_ok');
+    const [liu_verRows] = await liu_pool.query('SELECT VERSION() AS liu_version');
+    return liu_ok(
+      liu_res,
+      {
+        liu_connected: Number(liu_rows[0].liu_ok) === 1,
+        liu_database: process.env.DB_NAME || 'liu_fullstack',
+        liu_version: liu_verRows[0].liu_version
+      },
+      '数据库连接正常'
+    );
   } catch (liu_err) {
-    console.error('数据库连接失败：', liu_err.message);
-    liu_res.json({ code: 1, msg: '数据库连接失败：' + liu_err.message, data: null });
+    console.error('[liu_db.ping] 数据库连接失败：', liu_err);
+    return liu_fail(liu_res, '数据库连接失败');
   }
 };
