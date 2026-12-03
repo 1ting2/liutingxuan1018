@@ -1,6 +1,6 @@
 /**
  * 姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-03
- * 说明：后台管理 - 用户管理逻辑（手机号/昵称搜索分页、昵称与管理员权限编辑、删除确认）
+ * 说明：后台管理 - 用户管理逻辑（手机号/昵称搜索分页、新增、昵称与管理员权限编辑、删除确认）
  */
 (function () {
   'use strict';
@@ -31,6 +31,14 @@
   const liu_nickname_input = document.getElementById('liuAdminUserNickname');
   const liu_admin_checkbox = document.getElementById('liuAdminUserIsAdmin');
   const liu_admin_hint = document.getElementById('liuAdminUserAdminHint');
+
+  const liu_new_modal = document.getElementById('liuAdminUserNewModal');
+  const liu_new_form = document.getElementById('liuAdminUserNewForm');
+  const liu_new_submit_btn = document.getElementById('liuAdminUserNewSubmit');
+  const liu_new_phone_input = document.getElementById('liuAdminUserNewPhone');
+  const liu_new_nickname_input = document.getElementById('liuAdminUserNewNickname');
+  const liu_new_password_input = document.getElementById('liuAdminUserNewPassword');
+  const liu_new_admin_checkbox = document.getElementById('liuAdminUserNewIsAdmin');
 
   function liu_renderLoading() {
     liu_tbody.innerHTML = '<tr><td class="liu_admin_table_empty" colspan="6"><i class="ri-loader-4-line"></i>正在加载用户数据...</td></tr>';
@@ -134,6 +142,70 @@
     liu_state.liu_editing_id = 0;
   }
 
+  function liu_openCreateModal() {
+    if (liu_new_form) liu_new_form.reset();
+    if (liu_new_admin_checkbox) liu_new_admin_checkbox.checked = false;
+    if (liu_new_modal) liu_new_modal.hidden = false;
+    if (liu_new_phone_input) liu_new_phone_input.focus();
+  }
+
+  function liu_closeCreateModal() {
+    if (liu_new_modal) liu_new_modal.hidden = true;
+  }
+
+  async function liu_submitCreateForm(liu_event) {
+    liu_event.preventDefault();
+
+    const liu_phone = liu_new_phone_input ? liu_new_phone_input.value.trim() : '';
+    const liu_nickname = liu_new_nickname_input ? liu_new_nickname_input.value.trim() : '';
+    const liu_password = liu_new_password_input ? liu_new_password_input.value : '';
+
+    if (!/^1[3-9]\d{9}$/.test(liu_phone)) {
+      liu_adminToast('请输入正确的 11 位手机号', 'error');
+      if (liu_new_phone_input) liu_new_phone_input.focus();
+      return;
+    }
+    if (!liu_nickname) {
+      liu_adminToast('请输入用户昵称', 'error');
+      if (liu_new_nickname_input) liu_new_nickname_input.focus();
+      return;
+    }
+    if (liu_password && (liu_password.length < 6 || liu_password.length > 20)) {
+      liu_adminToast('密码长度需为 6-20 位', 'error');
+      if (liu_new_password_input) liu_new_password_input.focus();
+      return;
+    }
+
+    const liu_payload = {
+      liu_phone: liu_phone,
+      liu_nickname: liu_nickname,
+      liu_is_admin: liu_new_admin_checkbox && liu_new_admin_checkbox.checked ? 1 : 0
+    };
+    if (liu_password) liu_payload.liu_password = liu_password;
+
+    const liu_original_html = liu_new_submit_btn ? liu_new_submit_btn.innerHTML : '';
+
+    if (liu_new_submit_btn) {
+      liu_new_submit_btn.disabled = true;
+      liu_new_submit_btn.innerHTML = '<i class="ri-loader-4-line"></i>保存中...';
+    }
+
+    try {
+      await liu_adminApi('/api/liu_admin/users', { method: 'POST', body: liu_payload });
+      liu_adminToast('用户新增成功', 'success');
+      liu_closeCreateModal();
+      liu_state.liu_page = 1;
+      liu_loadList();
+    } catch (liu_error) {
+      liu_adminToast(liu_error && liu_error.message ? liu_error.message : '用户新增失败', 'error');
+    } finally {
+      if (liu_new_submit_btn) {
+        liu_new_submit_btn.disabled = false;
+        liu_new_submit_btn.innerHTML = liu_original_html || '<i class="ri-save-3-line"></i>保存';
+      }
+    }
+  }
+
   function liu_findItem(liu_id) {
     return liu_state.liu_list.filter(function (liu_item) {
       return Number(liu_item.liu_id) === Number(liu_id);
@@ -207,8 +279,13 @@
   }
 
   function liu_bindEvents() {
+    const liu_add_btn = document.getElementById('liuAdminUserAdd');
     const liu_search_btn = document.getElementById('liuAdminUserSearch');
     const liu_reset_btn = document.getElementById('liuAdminUserReset');
+
+    if (liu_add_btn) {
+      liu_add_btn.addEventListener('click', liu_openCreateModal);
+    }
 
     if (liu_search_btn) {
       liu_search_btn.addEventListener('click', function () {
@@ -264,14 +341,31 @@
       });
     }
 
+    if (liu_new_modal) {
+      liu_new_modal.addEventListener('click', function (liu_event) {
+        if (liu_event.target === liu_new_modal || liu_event.target.closest('[data-liu-new-close]')) {
+          liu_closeCreateModal();
+        }
+      });
+    }
+
     document.addEventListener('keydown', function (liu_event) {
-      if (liu_event.key === 'Escape' && liu_modal && !liu_modal.hidden) {
+      if (liu_event.key !== 'Escape') return;
+      if (liu_new_modal && !liu_new_modal.hidden) {
+        liu_closeCreateModal();
+        return;
+      }
+      if (liu_modal && !liu_modal.hidden) {
         liu_closeModal();
       }
     });
 
     if (liu_form) {
       liu_form.addEventListener('submit', liu_submitForm);
+    }
+
+    if (liu_new_form) {
+      liu_new_form.addEventListener('submit', liu_submitCreateForm);
     }
   }
 

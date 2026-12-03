@@ -27,6 +27,7 @@ liu_router.delete('/liu_admin/categories/:id', liu_categoryController.liu_remove
 
 // 用户
 liu_router.get('/liu_admin/users', liu_userController.liu_list);
+liu_router.post('/liu_admin/users', liu_userController.liu_create);
 liu_router.put('/liu_admin/users/:id', liu_userController.liu_update);
 liu_router.delete('/liu_admin/users/:id', liu_userController.liu_remove);
 

@@ -39,6 +39,9 @@
             <button type="button" class="liu_admin_btn liu_admin_btn_ghost" id="liuAdminUserReset">
               <i class="ri-refresh-line"></i>重置
             </button>
+            <button type="button" class="liu_admin_btn liu_admin_btn_primary" id="liuAdminUserAdd">
+              <i class="ri-add-line"></i>新增用户
+            </button>
             <span class="liu_admin_muted">列表不展示密码等敏感字段</span>
           </div>
 
@@ -99,6 +102,57 @@
         <div class="liu_admin_modal_foot">
           <button type="button" class="liu_admin_btn liu_admin_btn_ghost" data-liu-close="1">取消</button>
           <button type="submit" class="liu_admin_btn liu_admin_btn_primary" id="liuAdminUserSubmit">
+            <i class="ri-save-3-line"></i>保存
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 新增用户模态框 -->
+  <div class="liu_admin_modal" id="liuAdminUserNewModal" hidden>
+    <div class="liu_admin_modal_dialog liu_admin_modal_dialog_sm" role="dialog" aria-modal="true" aria-labelledby="liuAdminUserNewModalTitle">
+      <div class="liu_admin_modal_head">
+        <h3 id="liuAdminUserNewModalTitle">新增用户</h3>
+        <button type="button" class="liu_admin_modal_close" data-liu-new-close="1" aria-label="关闭">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <form id="liuAdminUserNewForm">
+        <div class="liu_admin_modal_body">
+          <div class="liu_admin_form_grid">
+            <div class="liu_admin_field liu_admin_field_full">
+              <label for="liuAdminUserNewPhone">手机号<span class="liu_admin_required">*</span></label>
+              <input class="liu_admin_input" id="liuAdminUserNewPhone" type="text" maxlength="11" placeholder="请输入 11 位手机号">
+            </div>
+
+            <div class="liu_admin_field liu_admin_field_full">
+              <label for="liuAdminUserNewNickname">昵称<span class="liu_admin_required">*</span></label>
+              <input class="liu_admin_input" id="liuAdminUserNewNickname" type="text" maxlength="50" placeholder="请输入用户昵称">
+            </div>
+
+            <div class="liu_admin_field liu_admin_field_full">
+              <label for="liuAdminUserNewPassword">密码</label>
+              <input class="liu_admin_input" id="liuAdminUserNewPassword" type="password" maxlength="20" placeholder="留空默认 123456">
+              <span class="liu_admin_field_hint">密码长度 6-20 位，留空将使用默认密码 123456</span>
+            </div>
+
+            <div class="liu_admin_field liu_admin_field_full">
+              <label>是否管理员</label>
+              <label class="liu_admin_switch">
+                <input type="checkbox" id="liuAdminUserNewIsAdmin">
+                <span class="liu_admin_switch_track"></span>
+                <span>授予后台管理权限</span>
+              </label>
+              <span class="liu_admin_field_hint">开启后该用户可登录后台管理系统</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="liu_admin_modal_foot">
+          <button type="button" class="liu_admin_btn liu_admin_btn_ghost" data-liu-new-close="1">取消</button>
+          <button type="submit" class="liu_admin_btn liu_admin_btn_primary" id="liuAdminUserNewSubmit">
             <i class="ri-save-3-line"></i>保存
           </button>
         </div>

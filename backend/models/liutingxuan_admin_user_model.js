@@ -55,6 +55,35 @@ async function liu_list(liu_params = {}) {
 }
 
 /**
+ * 按手机号查询用户（不含密码）
+ * @param {string} liu_phone
+ */
+async function liu_findByPhone(liu_phone) {
+  const [liu_rows] = await liu_pool.query(
+    'SELECT ' + liu_FIELDS + ' FROM liu_user WHERE liu_phone = ? LIMIT 1',
+    [String(liu_phone)]
+  );
+  return liu_rows.length ? liu_rows[0] : null;
+}
+
+/**
+ * 新增用户，返回新用户 id
+ * @param {object} liu_data { liu_phone, liu_nickname, liu_password_hash, liu_is_admin }
+ */
+async function liu_create(liu_data) {
+  const [liu_result] = await liu_pool.query(
+    'INSERT INTO liu_user (liu_phone, liu_nickname, liu_password_hash, liu_is_admin) VALUES (?, ?, ?, ?)',
+    [
+      String(liu_data.liu_phone),
+      String(liu_data.liu_nickname),
+      String(liu_data.liu_password_hash),
+      Number(liu_data.liu_is_admin) === 1 ? 1 : 0
+    ]
+  );
+  return liu_result.insertId;
+}
+
+/**
  * 按 id 查询用户（不含密码）
  * @param {number} liu_id
  */
@@ -122,6 +151,8 @@ async function liu_remove(liu_id) {
 
 module.exports = {
   liu_list,
+  liu_findByPhone,
+  liu_create,
   liu_findById,
   liu_update,
   liu_countAdmins,

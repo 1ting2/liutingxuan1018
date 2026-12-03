@@ -1091,3 +1091,70 @@
 ```
 
 - 修改时间：2026-12-03
+
+## 后台管理 - 新增用户（2026-12-03）
+
+### POST /api/liu_admin/users
+
+- 接口路径：`/api/liu_admin/users`
+- HTTP 方法：`POST`
+- 鉴权：需管理员 token，请求头 `Authorization: Bearer <token>`
+- 请求参数：
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| liu_phone | string | 是 | 手机号，需满足 `^1[3-9]\d{9}$`，且全局唯一 |
+| liu_nickname | string | 是 | 昵称，1-50 个字符 |
+| liu_password | string | 否 | 密码，6-20 位；留空默认 `123456` |
+| liu_is_admin | number | 否 | 是否管理员：0 否（默认）/ 1 是 |
+
+- 请求示例：
+
+```http
+POST http://localhost:9325/api/liu_admin/users
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "liu_phone": "13900001111", "liu_nickname": "测试新增用户", "liu_password": "abc123", "liu_is_admin": 0 }
+```
+
+- 成功响应（返回新用户，不含密码哈希）：
+
+```json
+{
+  "code": 0,
+  "msg": "用户新增成功",
+  "data": {
+    "liu_id": 10,
+    "liu_phone": "13900001111",
+    "liu_nickname": "测试新增用户",
+    "liu_avatar": "",
+    "liu_is_admin": 0,
+    "liu_created_at": "2026-12-03T09:00:00.000Z"
+  }
+}
+```
+
+- 失败响应：
+
+```json
+{ "code": 1, "msg": "手机号格式不正确", "data": null }
+```
+
+```json
+{ "code": 1, "msg": "该手机号已存在", "data": null }
+```
+
+```json
+{ "code": 1, "msg": "密码长度需为 6-20 位", "data": null }
+```
+
+```json
+{ "code": 1, "msg": "管理员标记仅允许 0 或 1", "data": null }
+```
+
+```json
+{ "code": 1, "msg": "昵称不能为空", "data": null }
+```
+
+- 修改时间：2026-12-03
