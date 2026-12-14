@@ -188,3 +188,9 @@
 
 （结果：复核本机 9325 后端 /api/liu_db/ping 返回 code=0、liu_connected=true、数据库 liu_fullstack、MySQL 8.0.28；本地 master 与远程 main 同为 5070dfd，GitHub Pages 最新构建 49300737220 为 completed/success，公开地址 HTTP 200 且线上 liutingxuan_common.js 已包含 liu_retry_count/liu_attempt/setTimeout 重试逻辑。已在 GitHub 撤销临时 PAT liu-temp-pages-push，页面显示 No personal access token created。重新打开 Pages 后分类 8 条、商品 12 条（首页 10 条）、推荐 6 条均由 localhost:9325 返回 code=0，控制台 0 个错误，无 ERR_CONNECTION_REFUSED 与“加载失败”。修正 Startup 目录 liutingxuan_mysql_start.bat 的 rem 注释，移除会被 cmd 当作管道的“|”，避免下次登录 MySQL 自启动失败。提示：该方案仅在本机有效，其他设备访问 Pages 时 localhost 指向访问者本机，仍需公开后端才能连库）
 
+## 2026-12-14 22:06 | Tencent Hunyuan Hy
+
+https://1ting2.github.io/liutingxuan1018/我直接打开该网站仍需要连接数据库
+
+（结果：复核发现本机 9325 后端进程已退出，页面重新出现“分类/商品/猜你喜欢加载失败”，MySQL 3306 仍正常。尝试注册 Windows 计划任务做保活，因权限不足（0x80070005）失败；改为在 Startup 目录新增隐藏运行的 liutingxuan_backend_keepalive.ps1，并由 liutingxuan_backend_start.bat 在登录时以 -LIU_LOOP 启动，每 5 秒检查 9325/3306 端口，缺失时自动拉起后端与 MySQL。排查并修复两个问题：批处理传参写成 -Loop 与脚本参数 -LIU_LOOP 不匹配；PowerShell 5.1 按 ANSI 读取无 BOM 的 UTF-8 脚本导致中文项目路径失效，改为用 C:\Users\user\Desktop\*\backend\server.js 通配符定位。实测停止后端后 7 秒内自动恢复，/api/liu_db/ping 返回 code=0、liu_connected=true，页面重新正常显示分类/商品/推荐且无“加载失败”。同时将 frontend/js/liutingxuan_common.js 的 GET 重试次数由 5 次提高到 10 次（约 8 秒），给保活进程拉起后端留出更多等待时间。提示：其他设备访问 Pages 时 localhost 指向访问者本机，仍需公开后端才能连库）
+

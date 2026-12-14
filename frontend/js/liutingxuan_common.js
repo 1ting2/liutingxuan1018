@@ -37,7 +37,7 @@
 
     const liu_url = LIU_API_BASE + liu_path;
     // GitHub Pages 打开时后端可能刚启动：GET 请求自动重试，等待后端连接数据库就绪
-    const liu_retry_count = liu_method === 'GET' ? 5 : 0;
+    const liu_retry_count = liu_method === 'GET' ? 10 : 0;
 
     for (let liu_attempt = 0; liu_attempt <= liu_retry_count; liu_attempt += 1) {
       let liu_res = null;
