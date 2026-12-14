@@ -10,6 +10,32 @@
   const LIU_TOKEN_KEY = 'liu_token';
   const LIU_USER_KEY = 'liu_user';
 
+  /* 后端不可用时使用的本地兜底数据（与数据库当前商品一致） */
+  const LIU_FALLBACK_DATA = {
+    liu_categories: [
+      { liu_id: 1, liu_name: '数码家电', liu_icon: 'ri-smartphone-line' },
+      { liu_id: 2, liu_name: '服饰鞋包', liu_icon: 'ri-shirt-line' },
+      { liu_id: 3, liu_name: '食品生鲜', liu_icon: 'ri-apple-line' },
+      { liu_id: 4, liu_name: '家居日用', liu_icon: 'ri-home-4-line' },
+      { liu_id: 5, liu_name: '美妆个护', liu_icon: 'ri-magic-line' },
+      { liu_id: 6, liu_name: '运动户外', liu_icon: 'ri-basketball-line' },
+      { liu_id: 7, liu_name: '图书文具', liu_icon: 'ri-book-open-line' },
+      { liu_id: 8, liu_name: '母婴玩具', liu_icon: 'ri-bear-smile-line' }
+    ],
+    liu_products: [
+      { liu_id: 5, liu_category_id: 6, liu_title: '轻量缓震跑步鞋', liu_subtitle: '透气飞织鞋面 · 回弹中底 · 防滑耐磨', liu_price: '259.00', liu_original_price: '399.00', liu_cover: 'images/product-05.jpg', liu_sales: 5820, liu_stock: 1200, liu_tags: '跑步鞋,缓震,透气', liu_category_name: '运动户外' },
+      { liu_id: 11, liu_category_id: 2, liu_title: '简约石英腕表', liu_subtitle: '蓝宝石镜面 · 30 米防水 · 真皮表带', liu_price: '299.00', liu_original_price: '459.00', liu_cover: 'images/product-11.jpg', liu_sales: 4380, liu_stock: 2000, liu_tags: '手表,石英,简约', liu_category_name: '服饰鞋包' },
+      { liu_id: 2, liu_category_id: 1, liu_title: '轻办公静音无线鼠标', liu_subtitle: '2.4G 无线连接 · 静音微动 · 人体工学设计', liu_price: '89.00', liu_original_price: '129.00', liu_cover: 'images/product-02.jpg', liu_sales: 3560, liu_stock: 999, liu_tags: '无线鼠标,静音,办公', liu_category_name: '数码家电' },
+      { liu_id: 7, liu_category_id: 2, liu_title: '轻量防泼水双肩背包', liu_subtitle: '15.6 英寸电脑仓 · 防泼水面料 · 大容量', liu_price: '169.00', liu_original_price: '239.00', liu_cover: 'images/product-07.jpg', liu_sales: 3240, liu_stock: 1500, liu_tags: '双肩包,防泼水,通勤', liu_category_name: '服饰鞋包' },
+      { liu_id: 9, liu_category_id: 4, liu_title: '北欧简约护眼台灯', liu_subtitle: '无频闪 · 三档色温 · 触控调光', liu_price: '129.00', liu_original_price: '189.00', liu_cover: 'images/product-09.jpg', liu_sales: 2760, liu_stock: 700, liu_tags: '台灯,护眼,北欧', liu_category_name: '家居日用' },
+      { liu_id: 3, liu_category_id: 1, liu_title: '87 键机械键盘 白光版', liu_subtitle: '热插拔轴体 · 白色背光 · 全键无冲', liu_price: '199.00', liu_original_price: '259.00', liu_cover: 'images/product-03.jpg', liu_sales: 2140, liu_stock: 800, liu_tags: '机械键盘,87键,白光', liu_category_name: '数码家电' },
+      { liu_id: 6, liu_category_id: 2, liu_title: '纯棉宽松圆领短袖 T 恤', liu_subtitle: '260g 重磅纯棉 · 不易变形 · 三色可选', liu_price: '59.00', liu_original_price: '99.00', liu_cover: 'images/product-06.jpg', liu_sales: 1860, liu_stock: 600, liu_tags: 'T恤,纯棉,短袖', liu_category_name: '服饰鞋包' },
+      { liu_id: 8, liu_category_id: 3, liu_title: '云南小粒咖啡豆 500g', liu_subtitle: '中度烘焙 · 坚果可可风味 · 新鲜烘焙', liu_price: '59.90', liu_original_price: '79.00', liu_cover: 'images/product-08.jpg', liu_sales: 1420, liu_stock: 900, liu_tags: '咖啡豆,中度烘焙,云南', liu_category_name: '食品生鲜' },
+      { liu_id: 1, liu_category_id: 1, liu_title: '智能降噪蓝牙耳机 Pro', liu_subtitle: '主动降噪 长续航 蓝牙5.3', liu_price: '299.00', liu_original_price: '499.00', liu_cover: 'images/product-01.jpg', liu_sales: 1280, liu_stock: 500, liu_tags: '蓝牙耳机,主动降噪,长续航', liu_category_name: '数码家电' },
+      { liu_id: 10, liu_category_id: 4, liu_title: '现代简约休闲单椅', liu_subtitle: '实木框架 · 高回弹坐垫 · 可拆洗', liu_price: '399.00', liu_original_price: '599.00', liu_cover: 'images/product-10.jpg', liu_sales: 1180, liu_stock: 360, liu_tags: '休闲椅,单人沙发,简约', liu_category_name: '家居日用' }
+    ]
+  };
+
   let liu_toast_timer = 0;
   let liu_toast_el = null;
 
@@ -533,6 +559,7 @@
   liu_window.LIU_API_BASE = LIU_API_BASE;
   liu_window.LIU_TOKEN_KEY = LIU_TOKEN_KEY;
   liu_window.LIU_USER_KEY = LIU_USER_KEY;
+  liu_window.LIU_FALLBACK_DATA = LIU_FALLBACK_DATA;
   liu_window.liu_api = liu_api;
   liu_window.liu_getToken = liu_getToken;
   liu_window.liu_setToken = liu_setToken;

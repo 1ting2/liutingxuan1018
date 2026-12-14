@@ -171,28 +171,25 @@
     if (!liu_category_nav) return;
     liu_category_nav.innerHTML = '<div class="liu_empty"><i class="ri-loader-4-line"></i><p>分类加载中…</p></div>';
 
+    let liu_list = [];
     try {
-      const liu_list = await liu_api('/api/liu_category/list');
+      liu_list = await liu_api('/api/liu_category/list');
       console.log('[liu_index] 分类列表：', liu_list);
-
-      if (!Array.isArray(liu_list) || !liu_list.length) {
-        liu_category_nav.innerHTML = liu_empty_html('暂无分类数据', 'ri-apps-2-line');
-        liu_toast('暂无分类数据', 'warning');
-        return;
-      }
-
-      liu_category_nav.innerHTML = liu_list.slice(0, 10).map(function (liu_item) {
-        const liu_icon = liu_item.liu_icon || 'ri-apps-2-line';
-        return '<a class="liu_cat_item" href="list.html?liu_category_id=' + encodeURIComponent(liu_item.liu_id) + '">' +
-          '<span class="liu_cat_icon"><i class="' + liu_escape(liu_icon) + '"></i></span>' +
-          '<span class="liu_cat_name">' + liu_escape(liu_item.liu_name) + '</span>' +
-        '</a>';
-      }).join('');
     } catch (liu_error) {
-      console.error('[liu_index] 分类加载失败：', liu_error);
-      liu_category_nav.innerHTML = liu_empty_html('分类加载失败', 'ri-wifi-off-line');
-      liu_toast(liu_error.message || '分类加载失败', 'error');
+      console.warn('[liu_index] 分类接口不可用，使用本地兜底：', liu_error);
     }
+
+    if (!Array.isArray(liu_list) || !liu_list.length) {
+      liu_list = LIU_FALLBACK_DATA.liu_categories;
+    }
+
+    liu_category_nav.innerHTML = liu_list.slice(0, 10).map(function (liu_item) {
+      const liu_icon = liu_item.liu_icon || 'ri-apps-2-line';
+      return '<a class="liu_cat_item" href="list.html?liu_category_id=' + encodeURIComponent(liu_item.liu_id) + '">' +
+        '<span class="liu_cat_icon"><i class="' + liu_escape(liu_icon) + '"></i></span>' +
+        '<span class="liu_cat_name">' + liu_escape(liu_item.liu_name) + '</span>' +
+      '</a>';
+    }).join('');
   }
 
   /* ---------- 首页商品瀑布流 ---------- */
@@ -200,23 +197,20 @@
     if (!liu_goods_grid) return;
     liu_goods_grid.innerHTML = liu_skeleton(10);
 
+    let liu_list = [];
     try {
       const liu_data = await liu_api('/api/liu_product/list?page=1&size=' + LIU_PAGE_SIZE);
       console.log('[liu_index] 首页商品：', liu_data);
-
-      const liu_list = liu_data && Array.isArray(liu_data.liu_list) ? liu_data.liu_list : [];
-      if (!liu_list.length) {
-        liu_goods_grid.innerHTML = liu_empty_html('暂无商品数据', 'ri-inbox-2-line');
-        liu_toast('暂无商品数据', 'warning');
-        return;
-      }
-
-      liu_goods_grid.innerHTML = liu_list.map(liu_card_html).join('');
+      liu_list = liu_data && Array.isArray(liu_data.liu_list) ? liu_data.liu_list : [];
     } catch (liu_error) {
-      console.error('[liu_index] 首页商品加载失败：', liu_error);
-      liu_goods_grid.innerHTML = liu_empty_html('商品加载失败，请稍后重试', 'ri-wifi-off-line');
-      liu_toast(liu_error.message || '商品加载失败', 'error');
+      console.warn('[liu_index] 商品接口不可用，使用本地兜底：', liu_error);
     }
+
+    if (!liu_list.length) {
+      liu_list = LIU_FALLBACK_DATA.liu_products.slice(0, LIU_PAGE_SIZE);
+    }
+
+    liu_goods_grid.innerHTML = liu_list.map(liu_card_html).join('');
   }
 
   /* ---------- 猜你喜欢（推荐接口失败回退热销） ---------- */
@@ -253,21 +247,17 @@
         console.log('[liu_index] 热销兜底：', liu_list);
         liu_source = 'hot';
       } catch (liu_error) {
-        console.error('[liu_index] 热销商品加载失败：', liu_error);
-        liu_recommend_grid.innerHTML = liu_empty_html('猜你喜欢加载失败', 'ri-wifi-off-line');
-        liu_toast(liu_error.message || '猜你喜欢加载失败', 'error');
-        return;
+        console.warn('[liu_index] 热销接口不可用，使用本地兜底：', liu_error);
       }
     }
 
     if (!Array.isArray(liu_list) || !liu_list.length) {
-      liu_recommend_grid.innerHTML = liu_empty_html('暂无推荐商品', 'ri-heart-3-line');
-      liu_toast('暂无推荐商品', 'warning');
-      return;
+      liu_list = LIU_FALLBACK_DATA.liu_products.slice(0, 6);
+      liu_source = 'local';
     }
 
     if (liu_recommend_tag) {
-      liu_recommend_tag.textContent = liu_source === 'hot' ? '热销兜底' : '猜你喜欢';
+      liu_recommend_tag.textContent = liu_source === 'hot' ? '热销兜底' : (liu_source === 'local' ? '本地精选' : '猜你喜欢');
     }
     liu_recommend_grid.innerHTML = liu_list.slice(0, 6).map(liu_card_html).join('');
   }

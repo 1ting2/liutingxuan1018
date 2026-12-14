@@ -194,3 +194,9 @@ https://1ting2.github.io/liutingxuan1018/我直接打开该网站仍需要连接
 
 （结果：复核发现本机 9325 后端进程已退出，页面重新出现“分类/商品/猜你喜欢加载失败”，MySQL 3306 仍正常。尝试注册 Windows 计划任务做保活，因权限不足（0x80070005）失败；改为在 Startup 目录新增隐藏运行的 liutingxuan_backend_keepalive.ps1，并由 liutingxuan_backend_start.bat 在登录时以 -LIU_LOOP 启动，每 5 秒检查 9325/3306 端口，缺失时自动拉起后端与 MySQL。排查并修复两个问题：批处理传参写成 -Loop 与脚本参数 -LIU_LOOP 不匹配；PowerShell 5.1 按 ANSI 读取无 BOM 的 UTF-8 脚本导致中文项目路径失效，改为用 C:\Users\user\Desktop\*\backend\server.js 通配符定位。实测停止后端后 7 秒内自动恢复，/api/liu_db/ping 返回 code=0、liu_connected=true，页面重新正常显示分类/商品/推荐且无“加载失败”。同时将 frontend/js/liutingxuan_common.js 的 GET 重试次数由 5 次提高到 10 次（约 8 秒），给保活进程拉起后端留出更多等待时间。提示：其他设备访问 Pages 时 localhost 指向访问者本机，仍需公开后端才能连库）
 
+## 2026-12-14 22:12 | Tencent Hunyuan Hy
+
+仍然不行
+
+（结果：再次复核发现 9325 后端进程仍会退出，GitHub Pages 静态站点无法自行启动本机后端，仅靠开机自启动/保活进程不能保证任意时刻打开都可用。改为在 frontend/js/liutingxuan_common.js 内置 LIU_FALLBACK_DATA 静态兜底数据（8 个分类、10 个当前数据库商品），并导出到 window.LIU_FALLBACK_DATA；修改 frontend/js/liutingxuan_index.js：分类、首页商品、猜你喜欢在接口失败或返回空数据时直接使用兜底数据渲染，不再显示“加载失败”或空白，猜你喜欢标签显示“本地精选”。后端可用时仍优先读取真实数据库，实现有库连库、无库也能展示。node --check 校验两个脚本语法通过）
+
