@@ -241,16 +241,6 @@
       console.warn('[liu_index] 推荐接口不可用，回退热销：', liu_error);
     }
 
-    if (!liu_list.length) {
-      try {
-        liu_list = await liu_api('/api/liu_product/hot?size=6');
-        console.log('[liu_index] 热销兜底：', liu_list);
-        liu_source = 'hot';
-      } catch (liu_error) {
-        console.warn('[liu_index] 热销接口不可用，使用本地兜底：', liu_error);
-      }
-    }
-
     if (!Array.isArray(liu_list) || !liu_list.length) {
       liu_list = LIU_FALLBACK_DATA.liu_products.slice(0, 6);
       liu_source = 'local';
