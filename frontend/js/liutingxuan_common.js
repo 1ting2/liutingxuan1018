@@ -36,13 +36,26 @@
     }
 
     const liu_url = LIU_API_BASE + liu_path;
+    // GitHub Pages 打开时后端可能刚启动：GET 请求自动重试，等待后端连接数据库就绪
+    const liu_retry_count = liu_method === 'GET' ? 5 : 0;
 
-    try {
-      const liu_res = await fetch(liu_url, {
-        method: liu_method,
-        headers: liu_headers,
-        body: liu_body === null ? null : JSON.stringify(liu_body)
-      });
+    for (let liu_attempt = 0; liu_attempt <= liu_retry_count; liu_attempt += 1) {
+      let liu_res = null;
+      try {
+        liu_res = await fetch(liu_url, {
+          method: liu_method,
+          headers: liu_headers,
+          body: liu_body === null ? null : JSON.stringify(liu_body)
+        });
+      } catch (liu_error) {
+        if (liu_attempt < liu_retry_count) {
+          console.warn('[liu_api] 后端未就绪，' + (liu_attempt + 1) + '/' + liu_retry_count + ' 次重试：' + liu_path);
+          await new Promise(function (liu_resolve) { setTimeout(liu_resolve, 800); });
+          continue;
+        }
+        console.error('[liu_api] 请求异常：', liu_error);
+        throw liu_error;
+      }
 
       let liu_json = null;
       try {
@@ -69,9 +82,6 @@
       }
 
       return liu_json && liu_json.data !== undefined ? liu_json.data : liu_json;
-    } catch (liu_error) {
-      console.error('[liu_api] 请求异常：', liu_error);
-      throw liu_error;
     }
   }
 
