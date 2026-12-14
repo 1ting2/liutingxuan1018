@@ -105,3 +105,62 @@
 根据模版完成报告（附《高级网页设计I 三级项目报告2026.doc》）。
 
 （结果：按模板栏目生成 20 页 Word 报告，含封面信息表、首页原图与实现图、列表/详情/我的/登录注册/AI 页面截图、目录结构/提示词/数据库/接口/Git/AI 使用等 7 项佐证截图，以及 AI 使用说明与项目总结、参考文献；并修正仪表盘近 7 天趋势数据）
+
+## 2026-12-07 13:40 | DeepSeek-V4.1-Flash
+
+连接数据库。
+
+（结果：修复 node_modules 指向旧路径的失效软链接并重装依赖；恢复 C:\Users\user\mysql-server 的 MySQL 8.0.28 实例（root/root、库 liu_fullstack、5 表 70 条数据）并后台运行；/api/liu_db/ping 返回 liu_connected=true，后端 9325 运行正常）
+
+## 2026-12-07 13:48 | DeepSeek-V4.1-Flash
+
+连接数据库。
+
+（结果：上一会话结束后 MySQL 与后端进程被回收；改用 WMI 脱离会话启动 MySQL 8.0.28（库 liu_fullstack，root/root）与后端 9325；将登录自启动脚本改为隐藏窗口启动，避免误关控制台导致数据库退出；/api/liu_db/ping 返回 liu_connected=true）
+
+## 2026-12-07 15:52 | DeepSeek-V4.1-Flash
+
+给这个项目报告评价一下分值，如果得不到满分，哪里需要修改并修改。
+
+（结果：按《高级网页设计I 三级项目实验指导书》表 5 的 20 项评分标准逐项自评；在报告中新增 2.1.7 JavaScript 效果与动画实现（6 个效果的用途/触发方式/关键实现、3 处动画的触发条件/时长/缓动），修正接口总数 28、提示词 19 条、Git 提交说明与 MySQL 自启动描述，补充 AI 接口请求/响应示例与图表数据来源说明；修订后报告共 22 页）
+
+## 2026-12-10 09:05 | DeepSeek-V4.1-Flash
+
+连接数据库。
+
+（结果：MySQL 已由登录自启动脚本正常运行；后端 9325 未运行，已用 WMI 脱离会话启动；/api/liu_db/ping 返回 liu_connected=true、库 liu_fullstack、版本 8.0.28）
+
+## 2026-12-10 15:28 | DeepSeek-V4.1-Flash
+
+改成 PC 端全屏 100% 参照：https://www.taobao.com/
+
+（结果：新增 frontend/css/liutingxuan_pc.css，取消原 480px 移动端容器，改为 100% 通栏 + 1190px 居中内容区；公共层 liu_renderTabbar 改为渲染 PC 站点头栏（淘宝 Logo、首页/全部商品/购物车/我的淘宝/AI 导购、橙色搜索框、登录态账号与退出）及页脚，并隐藏底部 tabbar；首页改为左侧纵向分类 + 右侧大轮播 + 5 列商品网格（猜你喜欢 6 列）；列表页分类/排序改为卡片式并 5 列展示；详情页改为左图右信息两栏 + 底部固定操作栏；搜索、购物车、个人中心、登录注册、AI 导购均适配桌面布局；9 个前台页面接入 PC 样式并调整 viewport 与标题）
+
+
+## 2026-12-10 16:05 | DeepSeek-V4.1-Flash
+
+两边不要留有空白重新修改 并修改项目报告。
+
+（结果：liutingxuan_pc.css 取消 1190px 居中容器，改为 100% 全宽 + 左右 24px 内边距；站点头栏/页脚/列表/详情/搜索/购物车/个人中心/AI 面板全部铺满；商品网格改为 repeat(auto-fill, minmax(230px, 1fr))，随屏宽自动增减列数；首页 Banner 与左侧分类高度使用 clamp(320px, 22vw, 520px)；修复登录页横向溢出；报告同步更新为全宽布局描述并替换全部 PC 截图）
+
+
+## 2026-12-14 10:20 | DeepSeek-V4.1-Flash
+
+连接数据库
+
+（结果：MySQL 8.0.28 于 127.0.0.1:3306 正常运行；backend/config/liutingxuan_db.js 增加 allowPublicKeyRetrieval: true 以兼容 MySQL 8 的 caching_sha2_password；启动 Express（9325），验证 5 张表 76 条数据可读，接口 /api/liu_product/list 返回 code=0 与商品数据）
+
+
+## 2026-12-14 10:35 | DeepSeek-V4.1-Flash
+
+将项目报告转成pdf
+
+（结果：调用本机 WPS 的 COM 接口 KWPS.Application，以 ExportAsFixedFormat 将 24001011018-刘庭轩-项目报告.docx 导出为同目录 PDF；共 21 页 A4，文字、表格与全部截图正常）
+
+
+## 2026-12-14 10:50 | DeepSeek-V4.1-Flash
+
+仅源码
+
+（结果：新增 backend/.env.example 环境变量模板；打包纯源码压缩包 24001011018-刘庭轩-高级网页设计I-三级项目-源码.zip，含 frontend 与 backend 源码、SQL 建表脚本、package.json/lock，排除 node_modules、.env、日志、Markdown 文档与数据库导出副本）
+

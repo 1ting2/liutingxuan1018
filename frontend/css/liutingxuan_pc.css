@@ -1,0 +1,1047 @@
+/*
+姓名：刘庭轩 | 学号：24001011018 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+说明：淘宝网站模仿 - PC 端样式（100% 全宽 + 左右 24px 内边距、站点头部/页脚、桌面端各页面布局）
+约束：仅原生 CSS3，覆盖 liutingxuan.css / shop.css / user.css 的移动端外壳；类名统一 liu_ 前缀，无 CDN
+*/
+
+/* ============================================================
+   1. 全局外壳：取消 480px 移动端容器，改为 100% 通栏
+   ============================================================ */
+html {
+  background: #f5f6f8;
+}
+
+body {
+  min-height: 100vh;
+  padding-top: 64px;
+  overflow-x: hidden;
+  background: #f5f6f8;
+  font-size: 14px;
+}
+
+body.liu_ai_body,
+body:has(.liu_auth_page) {
+  padding-top: 0;
+}
+
+.liu_app {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding-bottom: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 站点头部存在时，隐藏各页面原有的移动端标题栏 */
+.liu_pc_header + .liu_app .liu_topbar {
+  display: none;
+}
+
+/* 底部移动端 tabbar 在 PC 端不再显示 */
+.liu_tabbar {
+  display: none !important;
+}
+
+/* ============================================================
+   2. 站点头部（Logo + 主导航 + 搜索 + 账号）
+   ============================================================ */
+.liu_pc_header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 300;
+  height: 64px;
+  background: #fff;
+  border-bottom: 1px solid #eef0f3;
+  box-shadow: 0 2px 12px rgba(31, 31, 31, 0.04);
+}
+
+.liu_pc_header_inner {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  padding: 0 24px;
+}
+
+.liu_pc_logo {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  color: var(--liu_main);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.liu_pc_logo i {
+  font-size: 33px;
+  line-height: 1;
+}
+
+.liu_pc_logo span {
+  background: var(--liu_grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.liu_pc_links {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  height: 64px;
+}
+
+.liu_pc_header .liu_tabbar_item {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  gap: 0;
+  align-items: center;
+  height: 64px;
+  padding: 0 15px;
+  color: #333;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.liu_pc_header .liu_tabbar_item:hover {
+  color: var(--liu_main);
+}
+
+.liu_pc_header .liu_tabbar_item.liu_tabbar_active {
+  color: var(--liu_main);
+  font-weight: 700;
+}
+
+.liu_pc_header .liu_tabbar_item.liu_tabbar_active::after {
+  position: absolute;
+  right: 15px;
+  bottom: 0;
+  left: 15px;
+  width: auto;
+  height: 3px;
+  background: var(--liu_grad);
+  border-radius: 3px 3px 0 0;
+  content: "";
+  transform: none;
+  animation: none;
+}
+
+.liu_pc_header .liu_badge {
+  position: absolute;
+  top: 12px;
+  right: 2px;
+  left: auto;
+  transform: translateX(40%);
+}
+
+.liu_pc_search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 180px;
+  max-width: 430px;
+  height: 38px;
+  margin-left: auto;
+  overflow: hidden;
+  background: #f4f5f7;
+  border: 2px solid var(--liu_main);
+  border-radius: 999px;
+  box-shadow: 0 3px 12px rgba(255, 80, 0, 0.1);
+  transition: box-shadow 0.2s ease;
+}
+
+.liu_pc_search:focus-within {
+  box-shadow: 0 4px 16px rgba(255, 80, 0, 0.2);
+}
+
+.liu_pc_search_input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 16px;
+  color: var(--liu_text);
+  font-size: 14px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.liu_pc_search_input::placeholder {
+  color: #b5b5b5;
+}
+
+.liu_pc_search_btn {
+  display: inline-flex;
+  flex: 0 0 86px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--liu_grad);
+  border: 0;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.liu_pc_search_btn:hover {
+  filter: brightness(1.06);
+}
+
+.liu_pc_search_btn i {
+  font-size: 15px;
+}
+
+.liu_pc_user {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  color: #999;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.liu_pc_user_link,
+.liu_pc_user_name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #666;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.liu_pc_user_link:hover,
+.liu_pc_user_name:hover {
+  color: var(--liu_main);
+}
+
+.liu_pc_user_name i {
+  color: var(--liu_main);
+  font-size: 15px;
+}
+
+.liu_pc_user_split {
+  color: #d0d3d9;
+}
+
+.liu_pc_user_logout {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ============================================================
+   3. 站点页脚
+   ============================================================ */
+.liu_pc_footer {
+  padding: 40px 0 26px;
+  margin-top: 48px;
+  background: #fff;
+  border-top: 1px solid #eef0f3;
+}
+
+.liu_pc_footer_inner {
+  width: 100%;
+  max-width: none;
+  padding: 0 24px;
+}
+
+.liu_pc_footer_cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 60px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid #f2f3f5;
+}
+
+.liu_pc_footer_col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 150px;
+}
+
+.liu_pc_footer_col h4 {
+  margin: 0 0 4px;
+  color: #1f1f1f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.liu_pc_footer_col a,
+.liu_pc_footer_col span {
+  color: #8a9099;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.liu_pc_footer_col a:hover {
+  color: var(--liu_main);
+}
+
+.liu_pc_footer_copy {
+  padding-top: 20px;
+  color: #a6abb4;
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   4. 通用商品网格：桌面端 5 列（猜你喜欢 6 列）
+   ============================================================ */
+.liu_goods_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  padding: 0;
+  column-count: unset;
+  column-gap: 14px;
+}
+
+.liu_goods_grid > .liu_empty {
+  grid-column: 1 / -1;
+}
+
+.liu_goods_card {
+  display: block;
+  width: auto;
+  margin: 0;
+}
+
+.liu_goods_title {
+  font-size: 13.5px;
+}
+
+.liu_goods_meta .liu_price {
+  font-size: 19px;
+}
+
+/* 悬浮按钮：固定在浏览器右侧，而非跟随 480px 容器 */
+.liu_fab {
+  right: 24px;
+  bottom: 40px;
+}
+
+.liu_backtop {
+  right: 31px;
+  bottom: 106px;
+}
+
+/* ============================================================
+   5. 首页
+   ============================================================ */
+.liu_index_app {
+  background: transparent;
+}
+
+.liu_index_canvas {
+  width: 100%;
+  max-width: none;
+  opacity: 0.16;
+}
+
+.liu_index_main {
+  display: grid;
+  grid-template-columns: 234px minmax(0, 1fr);
+  gap: 14px;
+  width: 100%;
+  max-width: none;
+  margin: 18px 0 0;
+  padding: 0 24px;
+}
+
+.liu_index_main .liu_banner {
+  grid-row: 1;
+  grid-column: 2;
+  height: clamp(320px, 22vw, 520px);
+  margin: 0;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(255, 120, 30, 0.14);
+}
+
+.liu_banner_badge {
+  top: 16px;
+  left: 16px;
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.liu_banner_caption {
+  padding: 0 28px 30px;
+}
+
+.liu_banner_caption strong {
+  font-size: 30px;
+}
+
+.liu_banner_caption span {
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.liu_banner_tag {
+  height: 22px;
+  padding: 0 10px;
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+.liu_banner_dots {
+  right: auto;
+  bottom: 18px;
+  left: 28px;
+  justify-content: flex-start;
+  animation: none;
+}
+
+/* 首页左侧分类导航（由金刚区改为纵向菜单） */
+.liu_index_main .liu_grid_nav {
+  display: flex;
+  flex-direction: column;
+  grid-row: 1;
+  grid-column: 1;
+  gap: 0;
+  height: clamp(320px, 22vw, 520px);
+  margin: 0;
+  padding: 8px 0;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(31, 31, 31, 0.05);
+}
+
+.liu_index_main .liu_cat_item {
+  flex: 1;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 0;
+  padding: 0 16px;
+  font-size: 13px;
+  text-align: left;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.liu_index_main .liu_cat_item:hover {
+  color: var(--liu_main);
+  background: #fff6f0;
+}
+
+.liu_index_main .liu_cat_icon {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  background: transparent;
+}
+
+.liu_index_main .liu_cat_name {
+  width: auto;
+  font-size: 13px;
+}
+
+.liu_index_main .liu_shop_section {
+  grid-column: 1 / -1;
+  margin-top: 26px;
+}
+
+.liu_shop_section_head {
+  padding: 0 0 12px;
+}
+
+.liu_shop_section_head h2 {
+  padding-left: 14px;
+  font-size: 22px;
+}
+
+.liu_shop_section_head h2::before {
+  width: 5px;
+  height: 20px;
+  margin-top: -10px;
+}
+
+.liu_shop_section_more {
+  font-size: 13px;
+}
+
+.liu_shop_section--recommend {
+  padding: 22px 22px 26px;
+  margin-top: 26px;
+  background: linear-gradient(180deg, #fff7ef 0%, #ffffff 100%);
+  border-radius: 14px;
+}
+
+.liu_shop_section--recommend .liu_shop_section_head {
+  padding: 0 0 14px;
+}
+
+.liu_shop_section--recommend .liu_goods_grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.liu_shop_section--recommend .liu_goods_grid .liu_goods_card {
+  background: #fff;
+}
+
+/* ============================================================
+   6. 商品列表
+   ============================================================ */
+.liu_list_main {
+  width: 100%;
+  max-width: none;
+  margin: 18px 0 0;
+  padding: 0 24px;
+}
+
+.liu_cat_tabs {
+  position: static;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  overflow: visible;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(31, 31, 31, 0.05);
+}
+
+.liu_cat_tab {
+  height: 34px;
+  padding: 0 18px;
+  font-size: 13px;
+  background: #f4f5f7;
+}
+
+.liu_sortbar {
+  position: static;
+  gap: 8px;
+  padding: 10px 18px;
+  margin-bottom: 12px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(31, 31, 31, 0.05);
+}
+
+.liu_sort_btn {
+  flex: 0 0 auto;
+  width: 100px;
+  height: 32px;
+  font-size: 13px;
+}
+
+.liu_list_summary {
+  padding: 2px 4px 12px;
+  font-size: 12.5px;
+}
+
+.liu_pager {
+  padding: 24px 0 8px;
+}
+
+/* ============================================================
+   7. 商品详情：左图右信息
+   ============================================================ */
+.liu_detail_app {
+  padding-bottom: 96px;
+}
+
+.liu_detail_main {
+  width: 100%;
+  max-width: none;
+  margin: 18px 0 0;
+  padding: 0 24px;
+}
+
+#liu_detail_skeleton {
+  display: grid;
+  grid-template-columns: minmax(360px, 460px) minmax(0, 1fr);
+  gap: 16px 24px;
+}
+
+#liu_detail_skeleton > :first-child {
+  grid-row: span 2;
+}
+
+.liu_detail_sk_gallery {
+  width: 100%;
+  height: 440px;
+  border-radius: 14px;
+}
+
+.liu_detail_sk_block {
+  margin: 0;
+  padding: 22px;
+}
+
+#liu_detail_content {
+  display: grid;
+  grid-template-columns: minmax(360px, 460px) minmax(0, 1fr);
+  gap: 16px 24px;
+  align-items: start;
+}
+
+#liu_detail_content .liu_detail_gallery {
+  position: relative;
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  align-self: start;
+  margin: 0;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(31, 31, 31, 0.08);
+}
+
+#liu_detail_content .liu_detail_price_card {
+  grid-row: 1;
+  grid-column: 2;
+  margin: 0;
+  padding: 24px 26px 20px;
+}
+
+#liu_detail_content .liu_detail_section {
+  margin: 0;
+  padding: 22px 26px;
+}
+
+#liu_detail_content .liu_detail_section:not(.liu_detail_rec) {
+  grid-row: 2;
+  grid-column: 2;
+}
+
+#liu_detail_content .liu_detail_rec {
+  grid-row: 3;
+  grid-column: 1 / -1;
+}
+
+.liu_detail_rec .liu_goods_grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.liu_detail_price_row .liu_price {
+  font-size: 34px;
+}
+
+.liu_detail_title {
+  font-size: 20px;
+}
+
+.liu_detail_stats {
+  gap: 28px;
+  font-size: 12.5px;
+}
+
+.liu_detail_section_head {
+  font-size: 16px;
+}
+
+.liu_detail_desc {
+  font-size: 14px;
+}
+
+.liu_detail_actionbar {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  gap: 12px;
+  width: 100%;
+  max-width: none;
+  padding: 10px 24px;
+  border-radius: 0;
+  box-shadow: 0 -8px 26px rgba(31, 31, 31, 0.1);
+  transform: none;
+}
+
+.liu_detail_actionbar .liu_detail_action {
+  flex: 0 0 58px;
+  font-size: 11px;
+}
+
+.liu_detail_actionbar .liu_btn {
+  flex: 0 0 156px;
+  height: 44px;
+  font-size: 14px;
+}
+
+.liu_detail_actionbar .liu_btn--plain {
+  margin-left: auto;
+}
+
+/* 详情页底部固定操作栏较高，页脚留出安全距离 */
+.liu_detail_app + .liu_pc_footer {
+  padding-bottom: 110px;
+}
+
+/* ============================================================
+   8. 搜索页
+   ============================================================ */
+.liu_search_main {
+  width: 100%;
+  max-width: none;
+  margin: 18px 0 0;
+  padding: 0 24px;
+}
+
+.liu_search_panel {
+  margin: 0 0 16px;
+  padding: 20px 22px;
+}
+
+.liu_search_panel_head h2 {
+  font-size: 17px;
+}
+
+.liu_search_hint {
+  padding: 64px 24px 56px;
+  margin-bottom: 16px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(31, 31, 31, 0.05);
+}
+
+.liu_search_hint strong {
+  font-size: 18px;
+}
+
+.liu_search_hint > span {
+  font-size: 13px;
+}
+
+.liu_search_hot {
+  margin-top: 22px;
+}
+
+.liu_search_hot_item {
+  height: 32px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.liu_search_pager {
+  padding-bottom: 0;
+}
+
+/* ============================================================
+   9. 购物车
+   ============================================================ */
+.liu_cart_page {
+  width: 100%;
+  max-width: none;
+  margin: 18px 0 0;
+  padding: 0 24px;
+  background: transparent;
+}
+
+.liu_cart_list {
+  gap: 12px;
+  padding: 0;
+}
+
+.liu_cart_item {
+  padding: 18px 20px;
+  border-radius: 14px;
+}
+
+.liu_cart_cover {
+  flex-basis: 104px;
+  width: 104px;
+  height: 104px;
+}
+
+.liu_cart_title {
+  font-size: 15px;
+  -webkit-line-clamp: 1;
+}
+
+.liu_cart_price_row {
+  margin-top: 16px;
+}
+
+.liu_cart_price {
+  font-size: 20px;
+}
+
+.liu_cart_bar {
+  position: sticky;
+  right: auto;
+  bottom: 16px;
+  left: auto;
+  width: 100%;
+  max-width: none;
+  padding: 14px 20px;
+  margin-top: 16px;
+  border: 1px solid #f0f0f0;
+  border-radius: 14px;
+  box-shadow: 0 12px 34px rgba(31, 35, 41, 0.1);
+  transform: none;
+}
+
+.liu_cart_total_label .liu_price {
+  font-size: 26px;
+}
+
+.liu_cart_empty {
+  padding-top: 90px;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.liu_modal_box {
+  max-width: 420px;
+}
+
+/* ============================================================
+   10. 个人中心
+   ============================================================ */
+.liu_profile_page {
+  width: 100%;
+  max-width: none;
+  margin: 18px 0 0;
+  padding: 0 24px;
+  background: transparent;
+}
+
+.liu_profile_hero {
+  padding: 34px 36px 52px;
+  margin: 0;
+  border-radius: 16px;
+}
+
+.liu_profile_avatar {
+  flex-basis: 76px;
+  width: 76px;
+  height: 76px;
+  font-size: 32px;
+}
+
+.liu_profile_nickname {
+  font-size: 22px;
+}
+
+.liu_profile_phone {
+  font-size: 13.5px;
+}
+
+.liu_profile_stats {
+  margin: -32px 36px 0;
+  padding: 18px 4px;
+}
+
+.liu_profile_stats_num,
+.liu_profile_fav_count {
+  font-size: 20px;
+}
+
+.liu_profile_card {
+  padding: 22px 24px;
+  margin: 16px 0;
+  border-radius: 14px;
+}
+
+.liu_profile_section_head h3 {
+  font-size: 16px;
+}
+
+.liu_profile_fav_scroll {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+  overflow: visible;
+}
+
+.liu_profile_fav_card {
+  flex: none;
+  width: auto;
+}
+
+.liu_profile_guest {
+  max-width: 680px;
+  margin: 40px auto;
+  padding: 48px 40px 40px;
+}
+
+.liu_profile_guest_actions {
+  justify-content: center;
+}
+
+.liu_profile_guest_actions .liu_btn {
+  flex: 0 0 160px;
+}
+
+.liu_profile_actions {
+  padding: 10px 18px;
+}
+
+/* ============================================================
+   11. 登录 / 注册：左品牌右表单
+   ============================================================ */
+body:has(.liu_auth_page) {
+  background: linear-gradient(145deg, #ff9000 0%, #ff6a00 46%, #ff5000 100%);
+}
+
+.liu_auth_page {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 70px;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  padding: 70px 40px;
+}
+
+.liu_auth_hero {
+  flex: 0 0 360px;
+  padding: 0;
+  text-align: center;
+}
+
+.liu_auth_back {
+  top: -10px;
+  left: -10px;
+}
+
+.liu_auth_mark {
+  width: 76px;
+  height: 76px;
+  font-size: 38px;
+}
+
+.liu_auth_brand_title {
+  margin-top: 16px;
+  font-size: 30px;
+}
+
+.liu_auth_slogan {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.liu_auth_deco {
+  right: -10px;
+  bottom: 10px;
+  font-size: 92px;
+  opacity: 0.14;
+}
+
+.liu_auth_main {
+  flex: 0 0 420px;
+  width: 420px;
+  max-width: 420px;
+  margin: 0;
+}
+
+.liu_auth_card {
+  padding: 34px 30px 28px;
+  border-radius: 20px;
+}
+
+.liu_auth_card_title {
+  font-size: 21px;
+}
+
+.liu_auth_card_sub {
+  font-size: 13px;
+}
+
+.liu_auth_foot {
+  position: absolute;
+  right: 0;
+  bottom: 26px;
+  left: 0;
+  margin: 0;
+  font-size: 12px;
+}
+
+/* ============================================================
+   12. AI 导购：居中大面板
+   ============================================================ */
+.liu_ai_body {
+  background: linear-gradient(135deg, #fff4ea 0%, #f7f7f8 52%, #eef0f3 100%);
+}
+
+.liu_ai_canvas {
+  width: 100%;
+  max-width: none;
+  opacity: 0.32;
+}
+
+.liu_ai_page {
+  width: calc(100% - 48px);
+  max-width: none;
+  height: calc(100vh - 48px);
+  margin: 24px auto;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(20, 22, 28, 0.14);
+}
+
+.liu_ai_topbar {
+  height: 62px;
+  border-radius: 20px 20px 0 0;
+}
+
+.liu_ai_title_box strong {
+  font-size: 17px;
+}
+
+.liu_ai_chat {
+  gap: 16px;
+  padding: 24px 32px;
+}
+
+.liu_ai_chat .liu_bubble {
+  max-width: min(62%, 760px);
+}
+
+.liu_ai_chat .liu_chat_avatar {
+  width: 38px;
+  height: 38px;
+  flex-basis: 38px;
+}
+
+.liu_ai_quick {
+  padding-left: 46px;
+}
+
+.liu_ai_card {
+  flex: 0 0 176px;
+}
+
+.liu_ai_card_cover {
+  height: 88px;
+}
+
+.liu_ai_composer {
+  padding: 14px 24px;
+  border-radius: 0 0 20px 20px;
+}
+
+.liu_ai_input {
+  height: 46px;
+  font-size: 14px;
+}
+
+.liu_ai_send {
+  flex-basis: 46px;
+  width: 46px;
+  height: 46px;
+}

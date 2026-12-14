@@ -187,33 +187,126 @@
     }, liu_delay);
   }
 
+  /**
+   * 渲染 PC 端站点头部与页脚（底部 tabbar 保留在 DOM 中但隐藏）
+   * @param {string} liu_active_key 当前页面标识：index/list/search/detail/cart/profile
+   */
   function liu_renderTabbar(liu_active_key) {
     const liu_container = liu_document.querySelector('.liu_tabbar');
     if (!liu_container) return;
 
+    /* PC 端不再使用底部导航 */
+    liu_container.hidden = true;
+    liu_container.style.display = 'none';
+
+    if (liu_document.querySelector('.liu_pc_header')) return;
+
     const liu_alias = {
-      index: 'home',
-      list: 'category',
-      search: 'home',
-      detail: 'home',
-      profile: 'mine'
+      index: 'index',
+      list: 'list',
+      search: 'list',
+      detail: 'index',
+      cart: 'cart',
+      profile: 'profile'
     };
-    const liu_current = liu_alias[liu_active_key] || liu_active_key || 'home';
+    const liu_current = liu_alias[liu_active_key] || 'index';
 
     const liu_items = [
-      { liu_key: 'home', liu_text: '首页', liu_icon: 'ri-home-5-line', liu_href: 'index.html' },
-      { liu_key: 'category', liu_text: '分类', liu_icon: 'ri-apps-2-line', liu_href: 'list.html' },
-      { liu_key: 'cart', liu_text: '购物车', liu_icon: 'ri-shopping-cart-2-line', liu_href: 'cart.html' },
-      { liu_key: 'mine', liu_text: '我的', liu_icon: 'ri-user-3-line', liu_href: 'profile.html' }
+      { liu_key: 'index', liu_text: '首页', liu_href: 'index.html' },
+      { liu_key: 'list', liu_text: '全部商品', liu_href: 'list.html' },
+      { liu_key: 'cart', liu_text: '购物车', liu_href: 'cart.html' },
+      { liu_key: 'profile', liu_text: '我的淘宝', liu_href: 'profile.html' },
+      { liu_key: 'ai', liu_text: 'AI 导购', liu_href: 'ai-assistant.html' }
     ];
 
-    liu_container.innerHTML = liu_items.map(function (liu_item) {
+    const liu_link_html = liu_items.map(function (liu_item) {
       const liu_active_class = liu_item.liu_key === liu_current ? ' liu_tabbar_active' : '';
-      return '<a class="liu_tabbar_item' + liu_active_class + '" href="' + liu_item.liu_href + '">' +
-        '<i class="' + liu_item.liu_icon + '"></i>' +
-        '<span>' + liu_item.liu_text + '</span>' +
-        '</a>';
+      return '<a class="liu_pc_link liu_tabbar_item' + liu_active_class + '" href="' + liu_item.liu_href + '">' +
+        liu_item.liu_text + '</a>';
     }).join('');
+
+    const liu_user = liu_getUser();
+    let liu_user_html = '<a class="liu_pc_user_link" href="login.html">登录</a>' +
+      '<span class="liu_pc_user_split">/</span>' +
+      '<a class="liu_pc_user_link" href="register.html">注册</a>';
+
+    if (liu_user) {
+      const liu_name = liu_user.liu_nickname || liu_user.liu_phone || '淘宝用户';
+      liu_user_html = '<a class="liu_pc_user_name" href="profile.html"><i class="ri-user-3-line"></i>' +
+        liu_escape(liu_name) + '</a>' +
+        '<button class="liu_pc_user_link liu_pc_user_logout" type="button">退出</button>';
+    }
+
+    const liu_kw = liu_qs('kw');
+    const liu_header = liu_document.createElement('header');
+    liu_header.className = 'liu_pc_header';
+    liu_header.innerHTML =
+      '<div class="liu_pc_header_inner">' +
+        '<a class="liu_pc_logo" href="index.html" aria-label="淘宝首页"><i class="ri-taobao-fill"></i><span>淘宝</span></a>' +
+        '<nav class="liu_pc_links" aria-label="主导航">' + liu_link_html + '</nav>' +
+        '<form class="liu_pc_search" role="search">' +
+          '<input class="liu_pc_search_input" type="search" placeholder="搜索宝贝 / 品牌 / 分类" autocomplete="off" value="' + liu_escape(liu_kw) + '">' +
+          '<button class="liu_pc_search_btn" type="submit"><i class="ri-search-line"></i><span>搜索</span></button>' +
+        '</form>' +
+        '<div class="liu_pc_user">' + liu_user_html + '</div>' +
+      '</div>';
+
+    liu_document.body.insertBefore(liu_header, liu_document.body.firstChild);
+
+    /* 头部搜索 */
+    const liu_form = liu_header.querySelector('.liu_pc_search');
+    if (liu_form) {
+      liu_form.addEventListener('submit', function (liu_event) {
+        liu_event.preventDefault();
+        const liu_input = liu_header.querySelector('.liu_pc_search_input');
+        const liu_value = liu_input ? liu_input.value.trim() : '';
+        if (!liu_value) {
+          liu_toast('请输入搜索关键词', 'warning');
+          if (liu_input) liu_input.focus();
+          return;
+        }
+        liu_window.location.href = 'search.html?kw=' + encodeURIComponent(liu_value);
+      });
+    }
+
+    /* 退出登录 */
+    const liu_logout_btn = liu_header.querySelector('.liu_pc_user_logout');
+    if (liu_logout_btn) {
+      liu_logout_btn.addEventListener('click', function () {
+        liu_logout();
+        liu_window.setTimeout(function () {
+          liu_window.location.reload();
+        }, 500);
+      });
+    }
+
+    liu_renderPcFooter();
+  }
+
+  /**
+   * 渲染 PC 端站点页脚
+   */
+  function liu_renderPcFooter() {
+    if (liu_document.querySelector('.liu_pc_footer')) return;
+
+    const liu_footer = liu_document.createElement('footer');
+    liu_footer.className = 'liu_pc_footer';
+    liu_footer.innerHTML =
+      '<div class="liu_pc_footer_inner">' +
+        '<div class="liu_pc_footer_cols">' +
+          '<div class="liu_pc_footer_col"><h4>购物指南</h4>' +
+            '<a href="list.html">全部商品</a><a href="search.html">搜索宝贝</a><a href="cart.html">购物车</a></div>' +
+          '<div class="liu_pc_footer_col"><h4>账户服务</h4>' +
+            '<a href="login.html">登录</a><a href="register.html">注册</a><a href="profile.html">个人中心</a></div>' +
+          '<div class="liu_pc_footer_col"><h4>特色功能</h4>' +
+            '<a href="ai-assistant.html">AI 导购</a><a href="list.html?sort=sales">热销榜单</a><a href="profile.html">我的收藏</a></div>' +
+          '<div class="liu_pc_footer_col"><h4>关于项目</h4>' +
+            '<span>淘宝网站模仿</span><span>原生前端 + Express</span><span>课程实践作品</span></div>' +
+        '</div>' +
+        '<p class="liu_pc_footer_copy">刘庭轩 · 24001011018 · 淘宝网站模仿课程项目</p>' +
+      '</div>';
+
+    liu_document.body.appendChild(liu_footer);
   }
 
   /**
